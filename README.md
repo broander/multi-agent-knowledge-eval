@@ -14,6 +14,7 @@ A complete, independently examined and bibliographically audited scholarly compa
 * **12 Per-Question Historiographical Guides + Master Index** ([historiography/index.md](historiography/index.md)) — comparing all 3–5 interpretive lines per question, explaining why each is valid (including exam caveats), tracing its scholarly genealogy, and providing independently verified **primary and secondary** citations linked to every certified essay (**100% independently audited CLEAN**).
 * **Recommended Reading Guide** ([READING_GUIDE.md](READING_GUIDE.md)) — curated directly from the corpus, starting with six high-craft general-reader panoramic histories and progressing topic by topic (Q1–Q12) from accessible overviews to classic scholarly monographs and lively primary sources.
 * **Multi-Agent Replication Runbook** ([REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)) — full methodology, sharded examiner/auditor architecture, grading rubric, failure-mode checklist, and Python verification scripts enabling a fresh team of agents to repeat this workflow on any comparable examination paper.
+* **Cross-Model Blind Benchmark** ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)) — follow-up blind re-scoring of all 48 essays by Anthropic’s **`claude-fable-5-2`** (`--effort high`, isolated in `/tmp` with anonymized scripts, zero filesystem access, and live web verification), plus raw JSON results and reproducible harness in [benchmark/](benchmark/results.json).
 
 ---
 
@@ -22,10 +23,16 @@ A complete, independently examined and bibliographically audited scholarly compa
 ```text
 civil-service-history-exam/
 ├── README.md                                       # This overview
+├── CROSS_MODEL_BENCHMARK.md                        # Blind Claude vs. Neon 48-essay re-scoring report
 ├── READING_GUIDE.md                                # General-reader & topic-by-topic reading roadmap
 ├── REPLICATION_BRIEF.md                            # Complete multi-agent workflow & verification runbook
 ├── general_modern_history_period_iii_answers.md    # 12 certified First-Class baseline essays (indexed)
 ├── general_modern_history_period_iii_variants.md   # 36 certified First-Class variant essays (indexed)
+├── benchmark/
+│   ├── results.json                                # Full 48-essay structured blind evaluation dataset
+│   ├── blind_key.json                              # Exact Script X.Y -> essay ID anonymization key
+│   ├── build_blind_packets.py                      # Reproducible anonymized packet generator
+│   └── run_blind_eval.sh                           # Isolated /tmp Claude CLI blind grading runner
 └── historiography/
     ├── index.md                                    # Master index of all 12 historiographical guides
     ├── q01_charles_v_spain.md                      # 4 lines (A–D)
@@ -96,4 +103,23 @@ All drafting, examination, and bibliographic auditing in this run executed insid
 
 Independence was enforced through **separate conversation contexts, strict read-only tool sandboxing, adversarial examiner personas, and independent live web searches**—keeping every verifier at full frontier reasoning strength rather than downgrading examiners or auditors to a lighter model.
 
-**Methodological Note & Limitations:** While context isolation, read-only sandboxing, and independent web searches gave examiners genuine adversarial teeth (rejecting 12/13 expansion drafts and 12/12 initial historiography guides on Round 1), this run still had known residual bias vectors: author and examiners shared the same underlying model (`gemini-4-neon-xhigh`), multi-round revisions reused the same subagent with edit-summary prompts (creating anchoring risk), and variant headers were graded non-blind. See [REPLICATION_BRIEF.md](REPLICATION_BRIEF.md) for the full anti-pollution breakdown and concrete improvements for future replications (cold-start blind final gates, zero-hint re-submissions, cross-model adversarial grading, and canary calibration checks).
+**Methodological Note & Limitations:** While context isolation, read-only sandboxing, and independent web searches gave examiners genuine adversarial teeth (rejecting 12/13 expansion drafts and 12/12 initial historiography guides on Round 1), the initial build still had known residual bias vectors: author and examiners shared the same underlying model (`gemini-4-neon-xhigh`), multi-round revisions reused the same subagent with edit-summary prompts (creating anchoring risk), and variant headers were graded non-blind. See [REPLICATION_BRIEF.md](REPLICATION_BRIEF.md) for the full anti-pollution breakdown and concrete improvements for future replications.
+
+---
+
+## Cross-Model Blind Benchmark (`claude-fable-5-2` vs. `gemini-4-neon-xhigh`)
+
+To test those exact residual bias vectors empirically, all 48 unmodified essays were stripped of titles, Baseline/Variant headers, Q3 map subtitles, and prior scores, shuffled within each question, and graded completely blind in `/tmp` by Anthropic’s **`claude-fable-5-2`** (`--effort high`, zero filesystem tools, 20 live `WebSearch` checks routed via `claude-haiku-5-5`, total cost USD 6.41).
+
+| Cohort | Count | Neon Mean (`gemini-4-neon-xhigh`) | Blind Claude Mean (`claude-fable-5-2`) | Mean Delta | Claude ≥90 PASS |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **All Essays** | **48** | **92.58** (90–96) | **86.38** (80–91) | **−6.21** | **11 / 48 (22.9%)** |
+| Baselines (Phase 1) | 12 | 92.58 | 88.50 | −4.08 | 4 / 12 (33.3%) |
+| Initial Variants (Phase 2) | 23 | 91.91 | 87.09 | −4.83 | 5 / 23 (21.7%) |
+| Expansion Variants (Phase 4) | 13 | **93.77** | **83.15** | **−10.62** | 2 / 13 (15.4%) |
+
+**Three headline findings** (full 48-essay table, itemized critiques, and reproducible scripts in [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md) and [benchmark/results.json](benchmark/results.json)):
+
+1. **Negative rank correlation (`r = −0.305`, `ρ = −0.338`) driven by non-blind Criterion-6 inflation:** Neon rewarded specialized Phase 4 expansion variants most highly (**93.77** mean) for historiographical distinctiveness, whereas Blind Claude judged every script strictly as a standalone 30-minute answer to the literal exam prompt—penalizing narrow-lens variants that omitted core prompt clauses (**83.15** mean, −10.62). The only two Phase 4 variants to pass Claude’s ≥90 gate—`q8-c` (91) and `q11-d` (90, #1 for both models)—sustained a specialist thesis across the prompt’s *full* chronological or topical scope.
+2. **Real objective errors caught by cross-model blinding:** Independent of scope disagreements, Blind Claude surfaced concrete factual, chronological, and cartographic slips Neon missed (e.g., `q2-d` crediting Marignano 1515 to *hired Swiss* when the Swiss were the enemy; `q3-b` misattributing the 13-canton closure to Stans 1481; `q5-d` attributing Estienne’s 1550 exile to Francis I; `q9-b` conflating Bahadur Shah I and Jahandar Shah over Zulfiqar Khan; `q9-d` calling Ebussuud’s Buda *kanunname* fatwas; `q11-a`’s garbled Borromini/Bernini colonnade clause; `q11-c` crediting Clavius rather than Lilius with designing the 1582 calendar; `q12-d` grouping prosperous *fermiers* as dispossessed leaseholders). The 48 essays are intentionally preserved unmodified at this commit so readers can inspect the exact snapshot that was tested.
+3. **Symmetrical limits on the second model:** Claude also displayed a stricter baseline ceiling (max 91 across all 48 scripts) and occasional false alarms despite web search (notably penalizing `q12-a`/`q12-b`/`q12-c` for Sully’s rejection of double-entry bookkeeping, which Barbiche and Buisseret confirm Sully actually rejected after Simon Stevin’s c. 1607 proposal).

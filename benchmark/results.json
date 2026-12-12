@@ -1,0 +1,1140 @@
+{
+  "experiment": {
+    "name": "Cross-Model Blind Re-Scoring Benchmark",
+    "date_utc": "2026-12-12",
+    "corpus_commit_tested": "3be6602",
+    "author_and_original_examiner_model": "gemini-4-neon-xhigh",
+    "blind_examiner_model": "claude-fable-5-2",
+    "blind_examiner_effort": "high",
+    "web_search_helper_model": "claude-haiku-5-5",
+    "isolation": "4 parallel shards executed in /tmp with --safe-mode, zero filesystem tools, strict MCP isolation, --no-session-persistence, anonymized/shuffled script IDs, stripped Baseline/Variant labels and prior scores",
+    "total_essays": 48,
+    "total_web_search_requests": 20,
+    "total_cost_usd": 6.41,
+    "shards": [
+      {
+        "shard": "q01_q03",
+        "scripts_evaluated": 11,
+        "models_invoked": [
+          "claude-fable-5-2",
+          "claude-haiku-5-5"
+        ],
+        "web_search_requests": 4,
+        "duration_ms": 211504,
+        "cost_usd": 1.5922,
+        "num_turns": 6
+      },
+      {
+        "shard": "q04_q06",
+        "scripts_evaluated": 12,
+        "models_invoked": [
+          "claude-fable-5-2",
+          "claude-haiku-5-5"
+        ],
+        "web_search_requests": 5,
+        "duration_ms": 189568,
+        "cost_usd": 1.4667,
+        "num_turns": 7
+      },
+      {
+        "shard": "q07_q09",
+        "scripts_evaluated": 13,
+        "models_invoked": [
+          "claude-fable-5-2",
+          "claude-haiku-5-5"
+        ],
+        "web_search_requests": 6,
+        "duration_ms": 215489,
+        "cost_usd": 1.7353,
+        "num_turns": 8
+      },
+      {
+        "shard": "q10_q12",
+        "scripts_evaluated": 12,
+        "models_invoked": [
+          "claude-fable-5-2",
+          "claude-haiku-5-5"
+        ],
+        "web_search_requests": 5,
+        "duration_ms": 209840,
+        "cost_usd": 1.615,
+        "num_turns": 7
+      }
+    ]
+  },
+  "summary_statistics": {
+    "overall": {
+      "count": 48,
+      "neon_mean": 92.58,
+      "neon_median": 93.0,
+      "neon_min": 90,
+      "neon_max": 96,
+      "neon_stdev": 1.4,
+      "claude_mean": 86.38,
+      "claude_median": 87.0,
+      "claude_min": 80,
+      "claude_max": 91,
+      "claude_stdev": 3.32,
+      "delta_mean": -6.21,
+      "delta_median": -6.0,
+      "delta_min": -15,
+      "delta_max": 0,
+      "claude_pass_count": 11,
+      "claude_pass_rate": 0.2292
+    },
+    "by_cohort": {
+      "baseline": {
+        "count": 12,
+        "neon_mean": 92.58,
+        "neon_median": 93.0,
+        "neon_min": 91,
+        "neon_max": 95,
+        "neon_stdev": 1.24,
+        "claude_mean": 88.5,
+        "claude_median": 88.0,
+        "claude_min": 85,
+        "claude_max": 91,
+        "claude_stdev": 1.93,
+        "delta_mean": -4.08,
+        "delta_median": -4.0,
+        "delta_min": -8,
+        "delta_max": 0,
+        "claude_pass_count": 4,
+        "claude_pass_rate": 0.3333
+      },
+      "initial_variant": {
+        "count": 23,
+        "neon_mean": 91.87,
+        "neon_median": 92,
+        "neon_min": 90,
+        "neon_max": 94,
+        "neon_stdev": 1.14,
+        "claude_mean": 87.04,
+        "claude_median": 87,
+        "claude_min": 82,
+        "claude_max": 91,
+        "claude_stdev": 2.5,
+        "delta_mean": -4.83,
+        "delta_median": -5,
+        "delta_min": -10,
+        "delta_max": -1,
+        "claude_pass_count": 5,
+        "claude_pass_rate": 0.2174
+      },
+      "expansion_variant": {
+        "count": 13,
+        "neon_mean": 93.85,
+        "neon_median": 94,
+        "neon_min": 92,
+        "neon_max": 96,
+        "neon_stdev": 1.07,
+        "claude_mean": 83.23,
+        "claude_median": 82,
+        "claude_min": 80,
+        "claude_max": 91,
+        "claude_stdev": 3.52,
+        "delta_mean": -10.62,
+        "delta_median": -12,
+        "delta_min": -15,
+        "delta_max": -1,
+        "claude_pass_count": 2,
+        "claude_pass_rate": 0.1538
+      }
+    },
+    "correlation": {
+      "pearson_r": -0.305,
+      "spearman_rho": -0.338,
+      "top_essay_agreement_questions": "1/12"
+    }
+  },
+  "evaluations": [
+    {
+      "essay_id": "q1-a",
+      "question": 1,
+      "line": "A",
+      "cohort": "baseline",
+      "anonymous_script_id": "Script 1.4",
+      "shard": "q01_q03",
+      "neon_score": 93,
+      "claude_score": 91,
+      "delta": -2,
+      "claude_verdict_90_gate": "PASS",
+      "distinct_angle": "Balanced chronological and thematic survey with a clear thesis: Spain converted into an orderly, Catholic, fiscally productive base for empire through partnership with Castile's governing classes, paid for by Castile's economy. Less original than its siblings (it is effectively the synthesis of 1.1–1.3) but the only one that defines the policy on every front.",
+      "factual_or_map_issues": [
+        "No substantive errors found.",
+        "'German and Genoese bankers (the Fuggers and Welsers)': the parenthesis names only the Germans.",
+        "'After Gonzalo Pizarro's Peruvian revolt' for the 1545 revocation: the revolt was still in progress (1544–48); a minor looseness.",
+        "'Incipient Protestantism' was chiefly a matter of 1557–59, after the abdication, though Charles urged its repression from Yuste."
+      ],
+      "brief_critique": "The most complete answer to the question as set. It covers the alien beginning (Chièvres, Croÿ, Santiago–La Coruña), the two revolts, Hispanisation, the taming of the Castilian Cortes (1538), the councils, finance and the Mesta, the Indies, and religious uniformity with Mediterranean crusade. All of it is tied to one stated purpose and a balanced verdict. Dates and names are reliable throughout. It is more a well-ordered survey than a provocative thesis, and the religious paragraph is brisk. For 'Define the policy', though, this breadth with accuracy and a clear judgement is what is wanted. First-class."
+    },
+    {
+      "essay_id": "q1-b",
+      "question": 1,
+      "line": "B",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 1.3",
+      "shard": "q01_q03",
+      "neon_score": 93,
+      "claude_score": 90,
+      "delta": -3,
+      "claude_verdict_90_gate": "PASS",
+      "distinct_angle": "Constitutional thesis: governing a composite monarchy by respecting Aragonese pactismo while building a negotiated partnership with Castile's towns and nobility, with the unintended result of a Castile-centred Hispanic Monarchy. Distinct from 1.1 and 1.2; overlaps in content with 1.4 but has a sharper organising argument.",
+      "factual_or_map_issues": [
+        "No substantive errors found.",
+        "The 1536 encabezamiento is presented as part of the bargain 'crystallised' at the 1538 Cortes; the chronology is slightly compressed but defensible.",
+        "Council of State is dated 1526 (often given as 1522, reorganised 1526), which is acceptable.",
+        "The Crown of Aragon is listed as Aragon, Catalonia and Valencia; Majorca appears only via the Germanías.",
+        "Finance, bankers and the Indies get only a passing mention, a minor omission."
+      ],
+      "brief_critique": "A real argument, sustained throughout: differentiation between the two crowns, co-optation rather than tyranny in Castile, and the councils as the answer to absenteeism. The detail is exact, including Adrian's proxy mission to Valencia in 1520, the personal oath of May 1528, the Monzón Cortes of 1528–1552, Toledo 1538, the eighteen towns and Valdés's Diálogo. Counter-evidence is handled well, with early missteps set against later Hispanisation. The ideological paragraph is compressed and fiscal policy is thin, but the conclusion is pointed and the length is realistic. It just reaches first-class distinction."
+    },
+    {
+      "essay_id": "q1-c",
+      "question": 1,
+      "line": "C",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 1.2",
+      "shard": "q01_q03",
+      "neon_score": 92,
+      "claude_score": 84,
+      "delta": -8,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Fiscal-economic and colonial thesis: Spanish policy as imperial resource mobilisation (servicios, encabezamiento, Mesta, asientos and juros, American silver, regulation of the Indies) at the long-term cost of Castile's economy. Distinct from its siblings.",
+      "factual_or_map_issues": [
+        "Scope: the Comuneros/Germanías settlement, Hispanisation, the 1538 Cortes of Toledo, the conciliar system and religious policy (Inquisition, Moriscos) are almost wholly absent.",
+        "The 1552 cloth-export ban (except to the Indies), protested in 1555 and repealed by 1558, matches the standard account but could not be confirmed by search; attributing it to the '1552 Cortes of Madrid' is slightly loose.",
+        "The encabezamiento general is dated 1536; it was agreed in 1534 and took effect in 1536, which is acceptable.",
+        "'Price Revolution' is a modern label, tolerable as analysis.",
+        "Editorial square-bracket glosses ('[opened 1528]', '[opened 1544]') are out of place in an examination script.",
+        "'Peripheral kingdom' understates Castile's standing before Charles."
+      ],
+      "brief_critique": "Impressively exact on finance and the Indies: the New Laws of November 1542, the 1545 revocation, the Valladolid debate, Potosí, and juros versus asientos are all right. The thesis of short-term mobilisation against long-term damage is clear, and the fiscal-realism counterpoint is well handled. But this is an essay on Charles's fiscal and colonial policy, not a definition of his policy in Spain. The political and constitutional settlement and the religious programme are barely touched, and a third of the script is spent on America. Over-dense for thirty minutes. Strong but unbalanced."
+    },
+    {
+      "essay_id": "q1-d",
+      "question": 1,
+      "line": "D",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 1.1",
+      "shard": "q01_q03",
+      "neon_score": 94,
+      "claude_score": 82,
+      "delta": -12,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Religious-ideological thesis: Spain turned from Erasmian universalism (Gattinara, Valdés) into the confessional and crusading bastion of Christendom, via royal control of the Church, Morisco policy, Mediterranean holy war and the triumph of Inquisitorial orthodoxy. Genuinely distinct from the fiscal (1.2), constitutional (1.3) and survey (1.4) scripts.",
+      "factual_or_map_issues": [
+        "Scope: no treatment of the Comuneros settlement, the Cortes, the councils or finance, so 'the policy in Spain' is defined only in part.",
+        "'Patronato real' is used loosely for Adrian VI's 1523 grant of presentation to Spanish bishoprics; the grant itself is correctly dated.",
+        "'Forced Mudéjar conversion' is presented without noting that the Castilian conversion (1502) pre-dated Charles; the 1525–26 Valencia/Aragon measures are correct.",
+        "Tripoli (1551) and Bougie (1555) fell to Sinan/Dragut and Salah Rais; 'Barbarossa's successors' is loose but defensible.",
+        "The 80,000-ducat, forty-year Granada suspension matches the commonly cited figure.",
+        "Trent, the 1548 Interim and Philip II's 1556 backing of the Toledo statute drift away from Charles's Spanish policy proper."
+      ],
+      "brief_critique": "Learned and precise on its chosen ground (Valladolid 1527, Manrique, Vergara 1533, Silíceo 1547, Tunis and Algiers), with a real thesis and some balance in the 'never a narrow fanatic' close. But it deliberately sets aside the constitutional and fiscal core of the question, so the examiner gets one strand of policy rather than a definition of it. There is no account of how Spain was actually governed or taxed, or of the post-1521 settlement. Dense with bolded names, and it runs slightly long. A solid high Upper Second / low First: accurate but too partial for distinction."
+    },
+    {
+      "essay_id": "q2-a",
+      "question": 2,
+      "line": "A",
+      "cohort": "baseline",
+      "anonymous_script_id": "Script 2.3",
+      "shard": "q01_q03",
+      "neon_score": 91,
+      "claude_score": 91,
+      "delta": 0,
+      "claude_verdict_90_gate": "PASS",
+      "distinct_angle": "Balanced multi-causal account: Habsburg encirclement and resources, diplomatic isolation, French domestic weakness (Semblançay, Bourbon), tactical defeat and royal blunders, carried through to 1544. The least novel thesis of the four, but the only one that integrates all the factors.",
+      "factual_or_map_issues": [
+        "No substantive errors found.",
+        "'Francis's confiscation' of the Bourbon estates simplifies Louise of Savoy's lawsuit and the sequestration.",
+        "'Driven completely from Lombardy and Naples' is loose, as France never held Naples in this period, only campaigned against it.",
+        "'Far from fearing French encirclement…' is awkwardly argued.",
+        "The final paragraph on 1536–44 is compressed."
+      ],
+      "brief_critique": "A disciplined, comprehensive and accurate answer. It gives the 1519 election and Milan as the Habsburg hinge, Leo X in May 1521, Bruges, Venice in 1523, Doria in 1528, Semblançay and Bourbon, Bicocca, the Sesia, Pavia with the Albany detachment and the masked artillery, Landriano, Cambrai, then Piedmont, Ceresole and Crépy with the voiding of its terms in 1545. Each factor is weighed and the chronology is exact. The argument is conventional and the causes are listed rather than ranked sharply, and it sits at the top of the realistic length. But it answers 'account for' fully and without error. First-class."
+    },
+    {
+      "essay_id": "q2-b",
+      "question": 2,
+      "line": "B",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 2.4",
+      "shard": "q01_q03",
+      "neon_score": 92,
+      "claude_score": 89,
+      "delta": -3,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Structural thesis: France lacked the credit, sea power and logistics, and the frontier security, to sustain war beyond the Alps against a multi-regional Habsburg fiscal-military network; the dramatic episodes were only accelerants. Distinct in emphasis from 2.3, though it covers much the same events.",
+      "factual_or_map_issues": [
+        "Doria's French service is dated '1524–1526, 1527–1528'; he entered French service in 1522 after the sack of Genoa, left after Pavia for papal service (1526–27), and returned to France in 1527.",
+        "'Coordinating seamlessly' with Ferdinand overstates: Charles's hold on Lombardy was repeatedly hampered by unpaid, mutinous armies, as in 1527.",
+        "'An isolated territorial kingdom' ignores France's intermittent Italian, Swiss and later Ottoman alliances.",
+        "The explicit downgrading of contingency (Pavia, Bourbon) is asserted rather than tested against counter-evidence.",
+        "Checked and correct: Imperial Genoa May 1522–August 1527, the rentes of October 1522, Mézières/Tournai 1521, Bruges August 1521, and the English raids of 1522–23."
+      ],
+      "brief_critique": "The sharpest thesis of the set, with excellent supporting detail: the rentes sur l'Hôtel de Ville, Bicocca as a liquidity crisis, the Savoyard passes and Charles III, the Barcelona–Genoa–Lombardy lifeline, and the northern front in 1521–23 and 1544. The reasoning is tight and largely accurate. It misses distinction on three counts. Doria's service dates are wrong. The structural determinism is overstated ('seamlessly', 'structural law'), with little attention to Italian politics or to the Imperial side's own financial breakdowns. And the long parentheses make it over-dense for a thirty-minute script. Very strong, just under the gate."
+    },
+    {
+      "essay_id": "q2-c",
+      "question": 2,
+      "line": "C",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 2.1",
+      "shard": "q01_q03",
+      "neon_score": 94,
+      "claude_score": 86,
+      "delta": -8,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Italian-political thesis: Francis lost Italy by alienating Lombard opinion, the Papacy, Venice and Genoa, and finally by the Ottoman alliance, while Charles co-opted Italian elites in the Barcelona–Cambrai–Bologna settlement. Clearly distinct from the military (2.2), multi-causal (2.3) and structural (2.4) scripts.",
+      "factual_or_map_issues": [
+        "'Shut France out for the rest of the century' overstates: France held Savoy-Piedmont until 1559 and campaigned in Italy under Henry II.",
+        "'Alienated every major peninsula power' is an exaggeration given the League of Cognac (1526), when the Pope, Venice, Florence and Sforza allied with France.",
+        "Doria's defection is put in 'June–July 1528'; his French contract lapsed at the end of June and the fleet left Naples in early July, but the agreement with Charles came in August. Slightly loose.",
+        "'Guaranteed Venice's mainland borders' glosses over Venice's surrender of the Apulian ports and Ravenna/Cervia in 1529.",
+        "Omits Bourbon, Landriano, the collapse before Naples and the northern-front pressure almost entirely, and the Habsburg resource disparity is not weighed."
+      ],
+      "brief_critique": "A fresh and well-evidenced angle. Lautrec's misrule, Leo X's treaty of May 1521, Venice in 1523, Savona and Doria, the abandonment of allies at Cambrai, Nice and Toulon are all accurate, and the settlement of 1529–30 (Sforza, Gonzaga, the Medici dukedom) is correctly dated. The contrast between Francis's neglect and Charles's co-optation of elites is a sharp thesis. But it under-explains the expulsion itself: Bicocca and Pavia appear as givens, and money, the tercios and the two-front problem are waved away in an opening clause. Some claims are overstated. Solid First/Upper Second border, not distinction."
+    },
+    {
+      "essay_id": "q2-d",
+      "question": 2,
+      "line": "D",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 2.2",
+      "shard": "q01_q03",
+      "neon_score": 93,
+      "claude_score": 83,
+      "delta": -10,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Military-revolution thesis: the expulsion was decided by Imperial-Spanish arquebus firepower from entrenchments, permanent tercios set against the failed French légions, and bastion fortification. Distinct from its siblings.",
+      "factual_or_map_issues": [
+        "The opening says French success from 1494 through Marignano rested on 'hired Swiss pikemen'; at Marignano the Swiss were the enemy and Francis's foot were chiefly Landsknechts and Gascons.",
+        "Chronological logic: the tercios were formalised in 1536 and the trace italienne spread mainly after 1530, both after the decisive expulsion of 1521–29, so they cannot explain it.",
+        "Bastioned fortresses such as Turin equally helped France hold Piedmont until 1559, which cuts against the argument.",
+        "Lautrec's failure at Naples (1528) was a blockade ruined by disease and Doria's defection, not a case of bastioned defences defeating siege trains.",
+        "'Staggered volley fire' at Bicocca follows Oman's traditional account, which is now disputed; '(fossa)' is glossed as the rampart when it means the ditch.",
+        "Ceresole is dated 14 April 1544, the usual date (some sources give 11 April); 'pike-and-pistol formations' is an odd description of the Imperial Landsknechts.",
+        "Finance, diplomacy and Bourbon are effectively ignored."
+      ],
+      "brief_critique": "Vivid and technically well-informed: Colonna and Pescara at Bicocca, Mirabello Park, the Ordinance of Genoa of 15 November 1536, the legion edict of 24 July 1534 with correct figures, and Carignano holding to June 1544. But the thesis is mono-causal and anachronistic, since two of its three pillars post-date the events of 1521–29 they are meant to explain. The Marignano slip and the forcing of Naples 1528 into a fortification argument are real blemishes. Ceresole, a French open-field victory, fits awkwardly, though the script does see the difficulty. Over-dense and jargon-heavy for thirty minutes. Solid high Upper Second."
+    },
+    {
+      "essay_id": "q3-a",
+      "question": 3,
+      "line": "A",
+      "cohort": "baseline",
+      "anonymous_script_id": "Script 3.3",
+      "shard": "q01_q03",
+      "neon_score": 93,
+      "claude_score": 87,
+      "delta": -6,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Straightforward constitutional taxonomy: Eight Old and Five New cantons, then allied states, then joint subject bailiwicks, with the western neighbours 'in transition'. Accurate but the least distinctive; it shares its structure and much of its phrasing and map with 3.2 and offers no argument beyond description.",
+      "factual_or_map_issues": [
+        "No substantive factual errors found in the prose.",
+        "'Under Zwingli's Reformation influence' for Zurich's 1521 refusal is slightly anticipatory, since his opposition was to mercenary service and the formal Reformation came in 1523, though it is defensible.",
+        "The Ten Jurisdictions League is not named.",
+        "The different groups of ruling cantons for the Italian and other bailiwicks are not specified, apart from Bern–Fribourg and Schwyz–Glarus.",
+        "Map: adjacencies are broadly correct, but no Alpine crest is shown and only the Gotthard is marked; Leventina is absent though named in the text.",
+        "Map: Valais is drawn on Lake Geneva, though the Chablais shore was Savoyard until 1536.",
+        "Map: the Neuchâtel asterisk conflicts with the key's 'Asterisks = Foreign Powers'.",
+        "Map: the Zug/'(Uznach)'/Schwyz cluster is cramped and the Unterwalden–Uri–Three Leagues line is over-compressed."
+      ],
+      "brief_critique": "Clear, orderly and reliable: the thirteen cantons are correctly grouped and dated, the allies properly listed (Abbey 1451, City 1454, Mulhouse 1515, Rottweil 1519), and the status of Neuchâtel, Geneva and Vaud in 1521 is exactly stated. The bailiwicks are accurately listed with dates. It does what 'describe' asks, at a realistic length. But it stays a catalogue. There is little on how the Diet or the bailiwick rotation actually worked, the rural–urban tension is not developed, and the map is thinner than its siblings'. Solid First/high Upper Second, not distinction."
+    },
+    {
+      "essay_id": "q3-b",
+      "question": 3,
+      "line": "B",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 3.2",
+      "shard": "q01_q03",
+      "neon_score": 93,
+      "claude_score": 88,
+      "delta": -5,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Geostrategic thesis: the Confederation as an Alpine-pass coalition organised along three north–south corridors (the central Gotthard spine, the western Burgundian–Savoyard flank with Great St Bernard and Simplon, and the eastern Rhaetian flank with Splügen and Septimer), closing on four internal fault lines. Distinct in organisation from 3.1 and 3.3, though it shares much factual wording with 3.3.",
+      "factual_or_map_issues": [
+        "The Covenant of Stans (1481) is said to have 'locked' full membership at thirteen; Stans admitted Fribourg and Solothurn and settled the town–country quarrel, but Basel, Schaffhausen and Appenzell joined afterwards, so this misattributes the closure.",
+        "The Splügen and Septimer passes are said to descend into Chiavenna, Valtellina and Bormio; they lead to Chiavenna (the Septimer via the Bregaglia), while Valtellina and Bormio were reached by the Bernina and Umbrail routes.",
+        "'Free de facto from the Empire' is slightly overstated; formal membership continued until 1648.",
+        "The Zurich-to-Lucerne-to-Waldstätte 'spine' is schematic geography, and the subject status of the Italian bailiwicks by ruling cantons (three versus twelve) is not distinguished.",
+        "Map: generally accurate and clear, with the passes in correct west-to-east order, Valais giving on to Aosta and Val d'Ossola, Bernese Aargau west of Baden/Freie Ämter, and the Grisons subject lands.",
+        "Map: Valais is drawn touching Lake Geneva, but in 1521 the Chablais shore was still Savoyard (until 1536).",
+        "Map: the Neuchâtel asterisk clashes with the key's 'Asterisks = Neighbours'."
+      ],
+      "brief_critique": "An intelligent organising idea, well matched to a map that actually shows the passes and the crest; this is the best cartography of the three. The coverage of cantons, allies and bailiwicks is full and the dates are mostly exact. It loses marks for the muddled claim about Stans and the imprecise pass geography on the Rhaetian side. The corridor scheme also flattens constitutional distinctions (who ruled which bailiwick, the nature of the Diet) into a list of places. The 'fault lines' close is apt but only asserted. Solid First, just short of distinction."
+    },
+    {
+      "essay_id": "q3-c",
+      "question": 3,
+      "line": "C",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 3.1",
+      "shard": "q01_q03",
+      "neon_score": 91,
+      "claude_score": 90,
+      "delta": -1,
+      "claude_verdict_90_gate": "PASS",
+      "distinct_angle": "Corporate-regime thesis: the Confederation as a late-medieval league of sworn communal oligarchies held together by collective lordship over subject lands and by the mercenary and pension business. Cantons are classed as rural Landsgemeinde or urban republic, allies as ecclesiastical or civic, and bailiwicks by layer of acquisition. Distinct from the pass-corridor (3.2) and Old/New taxonomy (3.3) scripts.",
+      "factual_or_map_issues": [
+        "No substantive factual errors found in the prose; checked correct are Sargans 1483 from Count Georg, Rheintal 1490, Schwarzenburg 1423, Bellinzona/Riviera/Blenio under Uri, Schwyz and Nidwalden, Neuchâtel 1512–29, and the 5 May 1521 treaty at Lucerne.",
+        "Zug is classed simply as a rural Landsgemeinde canton; it was a hybrid of town and outer districts, though conventionally counted among the Länder.",
+        "The Ten Jurisdictions League is not named, only implied by 'of which…'.",
+        "'Subject Territories (Gemeine Herrschaften)' conflates joint bailiwicks with subject lands generally, though individual cantonal subjects are mentioned elsewhere.",
+        "Map: adjacencies are essentially sound (Basel–Baden/Freie Ämter–Zürich–Thurgau–St Gallen; Schwyz–Glarus–Sargans; Uri to the Ticino bailiwicks; Leagues to Valtellina; Vaud and Geneva unbracketed as foreign).",
+        "Map: over-annotated with dates and commentary ('Sole 1521 dissent!'), which is cluttered for a rough map.",
+        "Map: Valais sits rather centrally under the Bern–Lucerne column with the Alpine crest drawn only to its east; Zug is shown in line between Lucerne and Schwyz rather than to the north.",
+        "Map: Milan is labelled 'Habsburg/Valois prize' although it was French-held at the opening of 1521."
+      ],
+      "brief_critique": "The most analytically ambitious of the three, and also the most exact. It gives a real constitutional characterisation: still formally within the Empire, no central executive, instructed delegates, two kinds of cantonal regime. Allies are classified by type and the common bailiwicks by date and ruling cantons, and Geneva, Vaud and Neuchâtel are placed correctly as of 1521. The prose is compressed and list-like, with heavy parentheses and some German jargon. The map is busy but geographically reliable, and its legend carries the argument. Realistic length. A narrow but deserved first-class mark."
+    },
+    {
+      "essay_id": "q4-a",
+      "question": 4,
+      "line": "A",
+      "cohort": "baseline",
+      "anonymous_script_id": "Script 4.4",
+      "shard": "q04_q06",
+      "neon_score": 95,
+      "claude_score": 87,
+      "delta": -8,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Orthodox tripartite survey (worship and doctrine; social and political order; culture and education) under the formula 'theological revolutionary, institutional conservative'. The least distinctive thesis of the set, overlapping with 4.3 on liturgy and 4.2 on politics, but the most directly responsive to the prompt.",
+      "factual_or_map_issues": [
+        "No substantive errors found.",
+        "Twelve Articles detail (small tithe to go, great tithe kept) is correct.",
+        "Dates check out: Invocavit sermons 1522, Deutsche Messe 1526, Marburg 1529, Augsburg Confession 1530, Speyer 1526, visitations 1527-28, Münster 1534-35.",
+        "'Stripped away every ceremonial practice lacking explicit biblical warrant' is a slight simplification of Zwingli and Calvin."
+      ],
+      "brief_critique": "Clear, balanced, accurate and properly proportioned for 30 minutes. It defines the sense of the proposition directly and illustrates each head with correct evidence. The limitations are analytical. The thesis is the textbook one; the third (cultural) section is perfunctory and asserted rather than shown; and there is little testing of the proposition against counter-evidence beyond the opening paragraph. A sound, reliable First-borderline script that lacks the edge needed for distinction."
+    },
+    {
+      "essay_id": "q4-b",
+      "question": 4,
+      "line": "B",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 4.3",
+      "shard": "q04_q06",
+      "neon_score": 92,
+      "claude_score": 91,
+      "delta": -1,
+      "claude_verdict_90_gate": "PASS",
+      "distinct_angle": "Relational, intellectual-history thesis: Luther was conservative relative to the era's other dynamic currents (Erasmian humanism, Swiss Reformed thought, Radical sectarianism). He appears as a medieval-Augustinian thinker in anthropology, sacramental realism, creedal fidelity and social-economic ethic. Distinct from siblings in the Erasmus/Servetus/usury material and the 'medieval Luther' framing.",
+      "factual_or_map_issues": [
+        "No substantive errors found.",
+        "Dates check out: De libero arbitrio 1524, De servo arbitrio December 1525, Marburg 1529, Augsburg Confession 1530, Deutsche Messe 1526, On Trade and Usury 1524, Münster 1534-35.",
+        "Minor looseness: calling the territorial parish church 'medieval' blurs the difference between the medieval parish and the post-1526 Landeskirche."
+      ],
+      "brief_critique": "The best-conceived answer to 'in what sense'. It defines the vantage point at once (a destroyer to Rome, a conservative relative to humanists, Swiss and radicals) and holds it through anthropology, sacrament and worship, and social ethic. Counter-evidence is handled economically (the breach with Rome; Beruf dismantling monastic hierarchy; the 1530-31 resistance concession). Accurate throughout. Weaknesses are stylistic: heavy parenthetical density, and the historians' names add little. Just clears the distinction line."
+    },
+    {
+      "essay_id": "q4-c",
+      "question": 4,
+      "line": "C",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 4.1",
+      "shard": "q04_q06",
+      "neon_score": 92,
+      "claude_score": 84,
+      "delta": -8,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Revisionist limitation: Luther was conservative only in a narrow, tactical sense (liturgy, civil order); his 'conservative' reliance on princes in fact revolutionised church-state relations, family, welfare and vernacular culture. Genuinely distinct from siblings, being the only script that argues chiefly against the proposition.",
+      "factual_or_map_issues": [
+        "'Abolishing canon law and ecclesiastical courts' is overstated: Luther burned the canon law in 1520, but Lutheran consistories kept using much of it, especially in marriage cases.",
+        "'Under Lutheran cuius regio settlements' is loosely anachronistic for Luther's lifetime: the principle dates from Augsburg 1555 and the phrase from later still.",
+        "'Imperial survival' in the Torgau sentence is a slip; evangelical or princely survival is meant.",
+        "Dates check out: Invocavit sermons 1522, Marburg 1529, Augsburg Confession 1530, Torgau 1530, Warning 1531, Leisnig 1523, New Testament 1522, Bible 1534, Münster 1534-35."
+      ],
+      "brief_critique": "Vigorous, well-informed and accurately dated, with a clear thesis. But the question asks in what sense the proposition is true, and the script gives one paragraph to that and three to showing how Luther was revolutionary. This inverts the question rather than answering it. Some overstatement (abolition of canon law; princes gaining 'unprecedented' sovereignty as a direct product of Luther), and the long-run consequences are attributed to Luther's influence without discrimination. Good use of Leisnig and Torgau. Solid First/high Upper Second, not distinction."
+    },
+    {
+      "essay_id": "q4-d",
+      "question": 4,
+      "line": "D",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 4.2",
+      "shard": "q04_q06",
+      "neon_score": 93,
+      "claude_score": 83,
+      "delta": -10,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "View 'from below': Luther's conservatism as socio-political and patriarchal. He diverted the communal Reformation into a princely one, sanctioned agrarian repression, taught obedience, enforced household patriarchy and endorsed confessional intolerance. Clearly distinct from the liturgical-doctrinal emphasis of 4.3 and 4.4.",
+      "factual_or_map_issues": [
+        "The Three Estates are given as Lehrstand, Wehrstand and Hausstand, which mixes two schemes: Luther's own triad is ecclesia, politia, oeconomia, and the Lehr-/Wehr-/Nährstand wording is the medieval and later formulation.",
+        "'Active obedience even when unjust' slightly hardens Luther's position.",
+        "The claim that 1525 'crushed peasant political participation and communal constitutionalism' across south Germany is stated more absolutely than the evidence allows.",
+        "Dates check out: Twelve Articles March 1525, Admonition April 1525, Against the Hordes May 1525, Temporal Authority 1523, To the Councilmen 1524, 1536 Wittenberg memorandum, Magdeburg Confession 1550, On the Jews 1543."
+      ],
+      "brief_critique": "Forceful and accurately documented, with commendable acknowledgement of counter-evidence (Torgau, girls' schooling, rejection of the crude Luther-to-totalitarianism line). But it deliberately sets aside theology and liturgy, the most obvious sense in which the proposition is true, so it answers only half of 'in what sense'. The tone is prosecutorial, the vocabulary (Untertanengeist, Obrigkeitsstaat) reads back later categories, and it runs long for 30 minutes. The intolerance and anti-Jewish material is accurate but only loosely tied to 'conservative'. Strong but partial."
+    },
+    {
+      "essay_id": "q5-a",
+      "question": 5,
+      "line": "A",
+      "cohort": "baseline",
+      "anonymous_script_id": "Script 5.4",
+      "shard": "q04_q06",
+      "neon_score": 91,
+      "claude_score": 90,
+      "delta": -1,
+      "claude_verdict_90_gate": "PASS",
+      "distinct_angle": "Balanced synthesis: the French Renaissance as a fusion of Italian impulse with Gallic form, courtly-monarchical in setting and Christian-humanist, juridical and vernacular in content. Francis was a real accelerator in art and philology but a 'capricious guardian' of freer thought. A middle position between 5.1 and 5.2, and the most complete on both limbs.",
+      "factual_or_map_issues": [
+        "No substantive errors found.",
+        "'Throughout the 1520s' he shielded evangelicals is slightly loose: protection lapsed during his 1525-26 captivity and Berquin was burned in 1529.",
+        "Dates check out: Leonardo 1516, Lecteurs Royaux 1530, Estienne 1539 and 1550, Villers-Cotterêts 1539, Placards October 1534, 1543 Articles and 1544 Index, Dolet 1546, Bodin 1576, Essais 1580-88."
+      ],
+      "brief_critique": "The only script that treats both halves of the question in proportion. It gives a clear typology of characteristics across architecture, painting, scholarship, law and letters, then a measured assessment of Francis that credits his foundations while marking the limits (prior origins, posthumous climax, vanity, post-1534 repression). Accurate, lucid and of realistic length. The thesis is conventional rather than striking, and the Bodin/Montaigne sentence is something of an appendix. But command, precision and balance meet the distinction threshold, narrowly."
+    },
+    {
+      "essay_id": "q5-b",
+      "question": 5,
+      "line": "B",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 5.2",
+      "shard": "q04_q06",
+      "neon_score": 91,
+      "claude_score": 87,
+      "delta": -4,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Revisionist decentring: the movement's special traits were native continuity, provincial and urban print culture (Lyon), non-royal patronage (Gaillon, Chenonceau, Écouen) and evangelical humanism (Meaux, Nérac). Francis's role was selective, prestige-driven and often constraining. A minimal estimate of the king, the mirror image of 5.1.",
+      "factual_or_map_issues": [
+        "Écouen is attributed wholesale to Jean Bullant for 1538-1555; Bullant's documented work there dates from about 1550 onward, with earlier phases by others.",
+        "Francis's active protection of Lefèvre, Berquin and the Meaux group in the 1520s is under-acknowledged, though implied by the 1525 captivity point.",
+        "Dates check out: Gaillon 1502-10, Chenonceau 1513-21, Meaux 1521-25, Marguerite Queen of Navarre 1527, Pantagruel (Lyon) 1532, Délie 1544, Placards October 1534, printing ban January 1535, 1543 Articles and 1544 Index, Dolet 1546, Estienne to Geneva 1550."
+      ],
+      "brief_critique": "Impressively evidenced and almost wholly accurate, with a real argument and well-chosen particulars (Gaillon, the Meaux circle, Lyon, the January 1535 printing ban). It answers both limbs of the question. Its weakness is the opposite of 5.1's. 'Often constrained rather than liberated' and 'owed far more to...' push the revision further than the script's own evidence supports, since it lists the Lecteurs Royaux, Fontainebleau, Villers-Cotterêts and the protection of Estienne. The courtly-monarchical character of the movement is underplayed. High-quality, but slightly unbalanced and with one architectural imprecision."
+    },
+    {
+      "essay_id": "q5-c",
+      "question": 5,
+      "line": "C",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 5.1",
+      "shard": "q04_q06",
+      "neon_score": 90,
+      "claude_score": 85,
+      "delta": -5,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Statist-nationalist thesis: the French Renaissance's special character was its alliance with centralising Valois monarchy and cultural nationalism, with Francis I as its indispensable institutional architect. A maximal estimate of the king's role, directly opposed to 5.2.",
+      "factual_or_map_issues": [
+        "The contrast with an Italian Renaissance of 'civic republics' ignores the princely courts of Milan, Mantua, Urbino, Ferrara and papal Rome.",
+        "Montaigne's Essais as 'anchored in civic and state stability' is strained.",
+        "Cartier's 1534 voyage is of doubtful relevance to the Renaissance as a cultural movement.",
+        "Dates check out: Field of the Cloth of Gold 1520, Leonardo 1516, Lecteurs Royaux 1530, Estienne 1539, Villers-Cotterêts 1539, Placards 1534, Dolet 1546, Défense 1549, Bodin 1576."
+      ],
+      "brief_critique": "A sharp, sustained thesis with accurate dates, and it answers 'how far' decisively. But it overdrives its case. Evangelical Christian humanism, arguably the most distinctive French feature, is reduced to a subordinate clause. Provincial and non-royal centres (Lyon, Meaux, Nérac, noble patrons) are ignored, which makes 'indispensable architect' look asserted rather than tested. The concession paragraph is turned too neatly into further proof of the thesis, and the Versailles teleology is facile. Strong but one-sided."
+    },
+    {
+      "essay_id": "q5-d",
+      "question": 5,
+      "line": "D",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 5.3",
+      "shard": "q04_q06",
+      "neon_score": 94,
+      "claude_score": 80,
+      "delta": -14,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "History-of-ideas thesis: the truly special traits were juridical historicism (mos gallicus), critical historiography, sovereignty theory and scepticism, maturing after 1547 in the Wars of Religion. Francis was a 'philological incubator' whose patronage and failed religious policy prepared it. Highly distinct, but narrow.",
+      "factual_or_map_issues": [
+        "Francis is said to have ended by 'driving even Robert Estienne's family to Geneva'; Estienne left in 1550 under Henry II, after Francis, who protected him, had died.",
+        "Art, architecture and vernacular literature of Francis's own reign are entirely absent: Rabelais, Marot, Fontainebleau, Leonardo and the châteaux are not discussed.",
+        "'Medieval scholastic glossators (mos italicus)' conflates the Glossators with the Bartolist Commentators.",
+        "Dates check out: Budé's Annotationes 1508, Alciati at Bourges 1529, Pasquier 1560, Methodus 1566, Francogallia 1573, Vindiciae 1579, République 1576, Henri Estienne's Sextus 1562, Baïf's Académie 1570."
+      ],
+      "brief_critique": "Learned and precisely dated, with an original argument. But it answers a question other than the one set. It moves the 'French Renaissance' almost wholly into 1560-1598, dismisses art, architecture and literature in an opening clause, and so omits most of what an examiner expects under 'special characteristics' and most of what Francis actually promoted. The second limb is confined to a final paragraph and leans on an ingenious but speculative causal irony (repression produced Bodin and Montaigne). Over-dense, catalogue-like and long. Erudition cannot fully compensate for the imbalance of coverage."
+    },
+    {
+      "essay_id": "q6-a",
+      "question": 6,
+      "line": "A",
+      "cohort": "baseline",
+      "anonymous_script_id": "Script 6.1",
+      "shard": "q04_q06",
+      "neon_score": 93,
+      "claude_score": 91,
+      "delta": -2,
+      "claude_verdict_90_gate": "PASS",
+      "distinct_angle": "The classic 'fatal dualism' reading: austere reformer and inquisitor versus Neapolitan anti-Spanish prince. The temporal vendetta is shown undermining the spiritual programme on each front in turn (reform, war, England, Empire, nepotism). The baseline interpretation against which the siblings define themselves, executed most fully and most directly on the prompt.",
+      "factual_or_map_issues": [
+        "No substantive errors found.",
+        "Dates check out: election May 1555 aged 78, Cum nimis absurdum 1555, French alliance December 1555, Vaucelles February 1556, St Quentin August 1557, Cave September 1557, Morone 31 May 1557, legations revoked April 1557, Peto 14 June 1557, England's war declaration 7 June 1557, deaths of Mary and Pole 17 November 1558, nephews banished January 1559.",
+        "The 20 June recall brief and the 'c. 26 June' arrival of news in Rome could not be independently confirmed and are over-precise for an exam script, though consistent with the known sequence."
+      ],
+      "brief_critique": "Does exactly what the question asks: illustrates the conflict by concrete episodes, each accurately dated, each tied back to the tension between spiritual mission and temporal politics. The ironies are well chosen (Lutheran mercenaries, Ottoman overtures, the nepotism of the anti-nepotist, Pole and Morone). Notes the nuance on English monastic lands and Elizabeth, and closes with a pointed judgement on Pius IV. Faults: the England paragraph is overloaded with parenthetical minutiae, and the length is at the upper limit. Distinction standard."
+    },
+    {
+      "essay_id": "q6-b",
+      "question": 6,
+      "line": "B",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 6.2",
+      "shard": "q04_q06",
+      "neon_score": 91,
+      "claude_score": 88,
+      "delta": -3,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Hierocratic reinterpretation: Paul IV saw no conflict, since as a Gregorian-Bonifacian theocrat he held the expulsion of Spain to be itself the supreme ecclesiastical interest (libertas ecclesiae). The conflict lay in the worldly means that corrupted the end, and in the obsolescence of medieval theocracy. Clearly distinct from 6.1's hypocrisy/dualism reading.",
+      "factual_or_map_issues": [
+        "'Imperial Lombardy' is imprecise: Milan was held by Philip II of Spain, as an imperial fief.",
+        "The reform programme proper (residence, simony, curial discipline) gets only a clause, so the 'ecclesiastical interest' side is thinly illustrated.",
+        "Dates check out: Sack 1527, Interim 1548, Peace of Augsburg September 1555, French alliance December 1555, Vaucelles February 1556, Cave September 1557, Morone 31 May 1557, Cum ex apostolatus officio February 1559, refusal to recognise Ferdinand 1558."
+      ],
+      "brief_critique": "The most intellectually interesting thesis of the set, and well sustained: the Sack of Rome, the Interim and Augsburg as the papalist's grounds for fear; Ferdinand, Trent, Morone and Cum ex apostolatus as expressions of one hierocratic logic. Accurate apart from a small geographical looseness. It falls just short of distinction on three counts. It partly dissolves the conflict the question asks to be illustrated, and the damage to ecclesiastical interests is told rather than shown. The England paragraph reproduces a block of chronology without much analytical gain. The personal Neapolitan animus is too readily subsumed under principle."
+    },
+    {
+      "essay_id": "q6-c",
+      "question": 6,
+      "line": "C",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 6.4",
+      "shard": "q04_q06",
+      "neon_score": 90,
+      "claude_score": 85,
+      "delta": -5,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Structural-institutional thesis: the conflict was inherent in the papacy's double nature as Italian fiscal-territorial state and universal arbiter, facing Catholic monarchs bent on controlling their own churches (exequatur, Gallicanism, English Parliament). Paul IV drove it to breaking point, and Pius IV 'domesticated' the territorial papacy. Distinct from the personal (6.1), ideological (6.2) and curial (6.3) readings.",
+      "factual_or_map_issues": [
+        "Presenting the Colonna confiscations and the French alliance as products of 'fiscal-territorial necessity' rationalises what was largely personal and dynastic choice; earlier popes under the same structure did not go to war with Spain.",
+        "Henry VIII's Royal Supremacy is called 'Protestant', which is a loose label.",
+        "'Parliamentary safeguards' is left vague.",
+        "The opening ('Beyond... archaic theocracy') presupposes interpretations not set out in the script.",
+        "Dates check out: repeal of the Supremacy January 1555, Pole's legation revoked 9 April 1557, Peto 14 June 1557, Morone 31 May 1557, Cave September 1557, Cateau-Cambrésis 1559, Tridentine Index 1564."
+      ],
+      "brief_critique": "A thoughtful structural argument. The second section, on Catholic crowns' control of their churches, is original and well illustrated by the English monastic-lands episode and Mary's defiance over Pole. Dates are accurate. The first section's determinism is unconvincing, since necessity did not compel the war. Paul's positive reform aims, the 'ecclesiastical interest' itself, scarcely appear except as autocracy. The closing paragraph on Pius IV, though apt, takes space from illustration within the reign. Long and schematic. A good First-borderline script, not distinction."
+    },
+    {
+      "essay_id": "q6-d",
+      "question": 6,
+      "line": "D",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 6.3",
+      "shard": "q04_q06",
+      "neon_score": 94,
+      "claude_score": 82,
+      "delta": -12,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Internal-curial thesis: the real conflict lay inside Rome, where Carafa turned the Inquisition into a weapon of curial power politics against the pro-imperial spirituali (Soranzo, Morone, Pole, Carnesecchi). The paradox is that the external war failed while the inquisitorial revolution triumphed under Pius V. Very distinct, but oblique to the prompt.",
+      "factual_or_map_issues": [
+        "The July 1556 consistorial proceedings (Pallantieri) are described as 'for schism and heresy' against Charles V and Philip II; they are better described as a process to deprive Philip of Naples as a rebellious vassal, and the characterisation could not be confirmed.",
+        "'To block his papacy', as the motive for Morone's arrest, is one modern interpretation stated as fact.",
+        "Roughly a third of the script concerns 1559-1572 (Pius IV, Pius V, Lepanto), outside 'the reign of Paul IV'.",
+        "Dates check out: Soranzo deprived April 1558, Ghislieri cardinal March 1557 and Grand Inquisitor December 1558, Carnesecchi condemned April 1559 and executed 1567, Carafa nephews executed 1561, Tridentine Index 1564."
+      ],
+      "brief_critique": "Remarkable specialist knowledge (Soranzo, Carnesecchi, Pallantieri, Ghislieri's promotions) and a memorable paradox. But it reframes the question rather than answering it. The 'political interests of the Papacy' become curial faction, the Franco-Spanish war (the obvious illustration) is reduced to a subordinate clause, and Vaucelles, St Quentin and Ferdinand I are absent. The conclusion concerns Paul's posthumous legacy, not the conflict of interests within his reign. Catalogue-style sentences of extreme density, one imprecise charge and an interpretive claim stated as fact. Erudite but off-centre."
+    },
+    {
+      "essay_id": "q7-a",
+      "question": 7,
+      "line": "A",
+      "cohort": "baseline",
+      "anonymous_script_id": "Script 7.2",
+      "shard": "q07_q09",
+      "neon_score": 93,
+      "claude_score": 88,
+      "delta": -5,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Comprehensive five-feature survey (liberation, royal Reformation, hereditary centralised monarchy, dynastic/confessional strife, Baltic expansion). The orthodox textbook synthesis; it overlaps heavily with 7.5 and has no distinctive thesis.",
+      "factual_or_map_issues": [
+        "Sigismund 'landed with Polish troops': his 1598 force was largely Hungarian and German mercenaries; a minor imprecision.",
+        "'Trebling royal revenue' from the Reduction is asserted without qualification.",
+        "Sten Sture the Elder died in 1503, so 'resisted Danish kings John and Christian II' slightly compresses the regency sequence; no substantive date errors."
+      ],
+      "brief_critique": "Accurate, balanced and well proportioned, and it answers the question as set. All main dates are sound (1520, 1523, 1527, 1544, 1567-68, 1576, 1593, 1598-1600, 1561, 1570, 1595). It falls just short of distinction because it catalogues rather than argues: the five features are listed as 'interlocking' but never ranked or tested against counter-evidence. A safe, solid script, not an exceptional one."
+    },
+    {
+      "essay_id": "q7-b",
+      "question": 7,
+      "line": "B",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 7.5",
+      "shard": "q07_q09",
+      "neon_score": 92,
+      "claude_score": 89,
+      "delta": -3,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Structural fiscal-military state-building under poverty, with the clash between Vasa autocracy and council constitutionalism (Sparre, Riksråd) as the connecting thread. Distinct in emphasis, but its narrative skeleton overlaps substantially with 7.2.",
+      "factual_or_map_issues": [
+        "Sparre's Pro lege, rege et grege dated 1585: composition is generally put c.1582, with publication disputed; 1585 is defensible but not secure.",
+        "'Europe's earliest permanent native peasant conscript army' is a strong claim stated without qualification.",
+        "'Trebling royal revenue' is unqualified.",
+        "The 1569 privileges are summarised somewhat generously ('high-office monopoly')."
+      ],
+      "brief_critique": "Very strong: comprehensive coverage tied to a real analytical spine, with accurate chronology. It correctly places the July 1569 privileges before Stettin (Dec 1570), and handles John III's 1589-90 clash with the council and Sparre's shift of position well. It misses the gate on fine margins. The Reformation is reduced almost wholly to fiscal mechanics, with Uppsala 1593 mentioned only in passing. The ending overstates the 'decisive' triumph of kingship without weighing the aristocratic recovery to come. The prose is over-dense, with a few unqualified superlatives."
+    },
+    {
+      "essay_id": "q7-c",
+      "question": 7,
+      "line": "C",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 7.3",
+      "shard": "q07_q09",
+      "neon_score": 91,
+      "claude_score": 90,
+      "delta": -1,
+      "claude_verdict_90_gate": "PASS",
+      "distinct_angle": "Anti-teleological thesis: the chief feature is protracted contingency, with Sweden's Lutheran, independent identity contested until 1598-1600 by Danish unionism, Catholic traditionalism, John III's irenicism, Calvinist leanings and the Polish union. Clearly distinct from sibling scripts.",
+      "factual_or_map_issues": [
+        "Possevino called 'Papal Legate' on his second mission: more exactly nuncio/vicar apostolic; minor.",
+        "Eric XIV's 'Calvinist-leaning' sympathies are arguable (the influence of his tutor Beurreus) but stated rather firmly.",
+        "Sigismund's 'Polish forces' were largely mercenaries; minor.",
+        "The Baltic wars are compressed into one overloaded sentence; no date errors found (1529 Westrogothian rising, 1541 Bible, 1571 Ordinance, July 1569 privileges, 1593 Uppsala all correct)."
+      ],
+      "brief_critique": "The sharpest argument of the Question 7 scripts. It covers every chief feature (emancipation, fiscal-administrative monarchy, Reformation, dynastic strife, Baltic expansion) while subordinating them to a real thesis. Counter-evidence is handled well: the 1529 and 1542 risings, the absence of a confessional symbol in 1560, and Uppsala 1593 as a barrier against both Sigismund and Charles. Precise chronology and realistic length. Baltic expansion is rather cramped and some sentences are overloaded, so it passes the gate narrowly."
+    },
+    {
+      "essay_id": "q7-d",
+      "question": 7,
+      "line": "D",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 7.1",
+      "shard": "q07_q09",
+      "neon_score": 94,
+      "claude_score": 81,
+      "delta": -13,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Baltic commercial-geopolitical breakout: escape from Hanseatic/Danish encirclement and the contest for the Russian transit trade (Dominium Maris Baltici). Genuinely distinct from sibling scripts.",
+      "factual_or_map_issues": [
+        "Sigismund's 1587 Polish election said to be 'primarily' to forge an anti-Muscovite bloc: an overstated, monocausal reading.",
+        "Bothnian trade compulsion dated back to Gustav Vasa as 'early staple restrictions': defensible but stretched; the statutory system belongs to 1614-1617, outside the century.",
+        "No outright date or treaty errors found (Stettin Dec 1570, Plussa 1583, Teusina 18 May 1595, Kexholm 1580, Narva 1581 all correct); the detailed Teusina trade clauses (Reval/Vyborg staple, Narva reserved to Swedish subjects) were only partly confirmed by search."
+      ],
+      "brief_critique": "Factually precise and well argued on its chosen ground, but it misreads the breadth of the question. The Reformation (Västerås 1527), hereditary monarchy (1544), the Dacke War, Eric XIV's fall and the Uppsala Synod are absent or reduced to one closing clause. A question on 'chief features' cannot omit the ecclesiastical and constitutional revolution. Over-dense with technical terms and treaty minutiae for a 30-minute script. Strong specialist essay, unbalanced answer."
+    },
+    {
+      "essay_id": "q7-e",
+      "question": 7,
+      "line": "E",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 7.4",
+      "shard": "q07_q09",
+      "neon_score": 93,
+      "claude_score": 83,
+      "delta": -10,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Social history from below: a free, arms-bearing peasantry shaping the Vasa state through revolt (Dalecarlia, Dacke, Club War) and negotiation (Riksdag estate, häradsting, sockenstämma). Highly distinct from sibling scripts.",
+      "factual_or_map_issues": [
+        "'Roughly 3,000 dead out of a population near 200,000': Finland's population in the 1590s is usually put nearer 250,000-350,000; the death toll is within the estimated range (2,500-3,000).",
+        "Peasant Riksdag voice called 'unrivalled in Europe': overstated (Tyrol and other estates included peasants).",
+        "Opening claim that state-building 'almost everywhere marginalized or enserfed the rural majority' is too sweeping for western Europe.",
+        "Nokia dated 31 Dec-1 Jan (sources give 1-2 Jan); Ilkka's execution in late January and Santavuori on 24 Feb 1597 are correct."
+      ],
+      "brief_critique": "Original and well informed, with accurate handling of the Dalecarlian risings, Dacke, the 1571 ransom assessment and the Club War. But it treats one feature as if it were the whole century. The Reformation, hereditary monarchy, dynastic conflict and Baltic expansion appear only in a closing clause, a serious imbalance for a 'chief features' question. Modern jargon ('interaction model') and some overgeneralisation weaken it. Creditable Upper-First material in content, wrongly proportioned as an answer."
+    },
+    {
+      "essay_id": "q8-a",
+      "question": 8,
+      "line": "A",
+      "cohort": "baseline",
+      "anonymous_script_id": "Script 8.3",
+      "shard": "q07_q09",
+      "neon_score": 94,
+      "claude_score": 88,
+      "delta": -6,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Balanced multi-causal synthesis (confessional/social rift, Parma's statesmanship and siegecraft, geography and northern self-interest, Catholic consolidation). The orthodox composite answer; it overlaps with elements of every sibling script and has no distinctive thesis.",
+      "factual_or_map_issues": [
+        "Union of Utrecht (23 Jan 1579) is said to answer Arras (6 Jan) 'days later': it was over two weeks.",
+        "Catholic worship is said to be banned in Ghent, Brussels and Antwerp 'between 1577 and 1579': the Brussels and Antwerp bans date from 1581, so the chronology is compressed.",
+        "The post-1648 survival of Spanish rule is dismissed in one clause."
+      ],
+      "brief_critique": "Clear, accurate and well organised, with sound dates for Parma's reconquest (1581, 1584, March and August 1585), a good statement of the terror-and-clemency method, and a correct logistics paragraph. It names confessional polarisation as the 'deepest cause' but never tests that ranking against the Geyl objection that Calvinism was strongest in the South. It also treats 1648-1714 as an afterthought. Two small chronological slips. Dependable high-second/low-first work, not a distinction."
+    },
+    {
+      "essay_id": "q8-b",
+      "question": 8,
+      "line": "B",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 8.4",
+      "shard": "q07_q09",
+      "neon_score": 92,
+      "claude_score": 90,
+      "delta": -2,
+      "claude_verdict_90_gate": "PASS",
+      "distinct_angle": "Geyl thesis: military geography and logistics (Spanish Road, open plains versus the river delta, Philip II's diversions) fixed the line; Catholic homogeneity was the result of reconquest, not its cause. Distinct and explicitly revisionist.",
+      "factual_or_map_issues": [
+        "Explicit citation of Pieter Geyl is anachronistic for the nominal date of the paper.",
+        "'Brabantine-Hainaut grandee' for Aerschot is awkward, though his presence at Cologne in 1579 is correct.",
+        "Much of the essay explains why Spain failed to recover the North rather than why it kept the South; the period 1648-1714 gets a single clause.",
+        "Detailed chronology is correct: Gembloux Jan 1578, Rennenberg March 1580, Zutphen 1583, Nijmegen 1585, Deventer Jan 1587, Breda 1590."
+      ],
+      "brief_critique": "A sharp thesis, sustained throughout and supported by exact detail on the north-eastern and river-line fortresses. It deals properly with counter-evidence: the Malcontent reconciliation is acknowledged as autonomous, Parma's clemency is credited, and the cause-and-effect relation of Catholicism to reconquest is well argued. Faults are a tendency to drift from 'retention of the South' to 'non-recovery of the North', and thin treatment of the later seventeenth century. Passes on argument and precision, at the bottom of the distinction band."
+    },
+    {
+      "essay_id": "q8-c",
+      "question": 8,
+      "line": "C",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 8.1",
+      "shard": "q07_q09",
+      "neon_score": 92,
+      "claude_score": 91,
+      "delta": -1,
+      "claude_verdict_90_gate": "PASS",
+      "distinct_angle": "Constitutional accommodation with southern elites (Arras, Parma's capitulations, the Archdukes), plus rebel disunity and Dutch commercial interest, plus — uniquely among sibling scripts — the 1648-1715 balance of power and Barrier logic that kept an enfeebled Spain in possession. Distinct.",
+      "factual_or_map_issues": [
+        "'The South remained obedient under Alva' glosses over Mons and Mechelen in 1572; minor.",
+        "'Namur reverting in July 1577' is a loose description of Don John's seizure of the citadel.",
+        "Tournai (1581) is listed among towns won 'via generous terms' though it fell after a siege; minor.",
+        "Military geography (river line, Spanish Road) is relegated to a subordinate clause.",
+        "Later treaties and cessions are all correct (Pyrenees 1659, Aix-la-Chapelle 1668, Nijmegen 1678, Utrecht 1713, Rastatt March 1714, Barrier Treaty Nov 1715)."
+      ],
+      "brief_critique": "The only Question 8 script to treat 'retain' across the whole period, showing why Spanish sovereignty survived Louis XIV as well as why it was recovered in the 1580s. Clear three-part thesis, accurate chronology from 1573 to 1715, and good nuance (the 'initial' troop withdrawal, Charles II's French alignment). Weaknesses are the under-weighting of military geography, which rival scripts rightly stress, and an overloaded final sentence. Passes on range and precision."
+    },
+    {
+      "essay_id": "q8-d",
+      "question": 8,
+      "line": "D",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 8.2",
+      "shard": "q07_q09",
+      "neon_score": 94,
+      "claude_score": 85,
+      "delta": -9,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Socio-economic polarisation: a class-confessional backlash against radical Calvinist Ghent, then the Antwerp-Amsterdam commercial divorce that gave Holland's regents an interest in a contained Spanish South. Distinct.",
+      "factual_or_map_issues": [
+        "The Ghent regime 'attacked noble seigneurial jurisdictions': doubtful and unsupported as stated.",
+        "The 'class warfare' framing is anachronistic and overdrawn.",
+        "Luxembourg is lumped among the 'French-speaking' aristocratic provinces though largely German-speaking.",
+        "Parma's reconquest, the Spanish Road, the river barrier and the Archdukes are almost wholly omitted.",
+        "Verified details are correct: 28 Oct / 1 Nov 1577 Ghent coup, Article XIV of Münster, 1635 partition treaty, Kallo June 1638."
+      ],
+      "brief_critique": "Intelligent and distinctive, with precise supporting detail; the Kallo and Amsterdam point is particularly good. But it gives a partial explanation as if it were the 'deepest' one. The military reconquest and Habsburg statecraft are waved aside in the opening sentence. The period 1648-1713, when Spain kept the provinces only through the balance of power, is ignored. The class analysis is asserted more than demonstrated. Solid First-borderline work, short of distinction."
+    },
+    {
+      "essay_id": "q9-a",
+      "question": 9,
+      "line": "A",
+      "cohort": "baseline",
+      "anonymous_script_id": "Script 9.2",
+      "shard": "q07_q09",
+      "neon_score": 92,
+      "claude_score": 89,
+      "delta": -3,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Balanced verdict: closely comparable as gunpowder, service-tenure empires with parallel rise and decay, but divergent in civilisational work (Mughal indigenisation and synthesis versus Ottoman segregation on a frontier). The central, orthodox position between 9.1 and 9.3.",
+      "factual_or_map_issues": [
+        "'Both empires fracturing by 1715' overstates the Ottoman position (Pruth 1711, Morea recovered 1715); 'breakaway subahdars' are slightly premature for 1715.",
+        "Empire 'centered in Anatolia and the Levant' understates Rumelia's and Constantinople's European centrality, though the frontier claim is sensibly confined to Hungary.",
+        "'Nearly two centuries' of Hungarian warfare is a slight stretch.",
+        "Humayun and the Sur interregnum are elided between Panipat and Akbar."
+      ],
+      "brief_critique": "The best-proportioned answer to the question actually set. Similarities (firearms, timar and mansab/jagir, Suleiman and Akbar, post-1680 decay) and differences (origins, treatment of non-Muslim elites, geography, legacy) are each developed and brought to a clear verdict. Facts are sound and the Ottoman record is treated fairly (tributaries, Peć, Protestantism, Islamisation). It misses the gate through some loose generalisation at the end of the parallels paragraph and a rather schematic contrast between 'indigenous' and 'segregated' rule. High First, not quite distinction."
+    },
+    {
+      "essay_id": "q9-b",
+      "question": 9,
+      "line": "B",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 9.3",
+      "shard": "q07_q09",
+      "neon_score": 93,
+      "claude_score": 86,
+      "delta": -7,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Revisionist convergence thesis: once the Akbar myth and the Ottoman caricature are stripped away, the two are extensively comparable in statecraft, pragmatic pluralism, and parallel fiscal decentralisation (malikâne/ayan versus ijara/subahdars). Distinct.",
+      "factual_or_map_issues": [
+        "'Under Bahadur Shah I and wazir Zulfiqar Khan, 1712-1713': Zulfiqar Khan was wazir under Jahandar Shah, who is not named; the phrasing conflates two reigns.",
+        "'Paroikoi' and 'sebri' are classes of dependent peasants, not 'feudal burdens'.",
+        "'Breakaway subahdars' founding hereditary dynasties belong mainly after 1715 (Bengal c.1717, Awadh 1722, Hyderabad 1724).",
+        "Jat, Sikh and Maratha risings 'paralleling Balkan unrest' is asserted without Balkan evidence.",
+        "Malikâne 1695 and the tulughma at Panipat are correct."
+      ],
+      "brief_critique": "A vigorous, well-informed argument with real merit in its fiscal comparison and in rehabilitating the sixteenth-century Pax Ottomanica. But the thesis is pressed tendentiously. The largest contrasts (unconverted Hindu nobles versus devshirme and millet; heartland versus frontier) are conceded in two lines of the conclusion rather than weighed. There is a muddle over the Zulfiqar Khan wazirate and misuse of technical terms, and the technical vocabulary is over-dense. A strong but not airtight First."
+    },
+    {
+      "essay_id": "q9-c",
+      "question": 9,
+      "line": "C",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 9.1",
+      "shard": "q07_q09",
+      "neon_score": 90,
+      "claude_score": 83,
+      "delta": -7,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Fundamental asymmetry: India as metropolitan heartland of accumulation versus Ottoman Europe as militarised frontier; co-optation of unconverted Hindu elites versus destruction of Christian aristocracies and millet segregation; divergent cultural legacies. Distinct in pressing contrast almost exclusively.",
+      "factual_or_map_issues": [
+        "Treats Ottoman Eastern Europe as a whole as an 'outer strategic borderland': Rumelia was a core region of the empire and Constantinople itself lies in Europe; only Hungary fits the description.",
+        "Mavrokordatos called 'chief Ottoman negotiator' at Karlowitz: Rami Mehmed (Reis ül-Küttab) headed the delegation; Mavrokordatos was the second plenipotentiary and main interlocutor.",
+        "'Nearly two centuries' of Hungarian frontier war (1526-1699 is about 173 years; direct rule from 1541 about 150).",
+        "'Rum millet' as a formal sixteenth-century institution is somewhat anachronistic.",
+        "Verified details are correct: Balkh campaign 1646-47, Nikousios 1661-73, Peć 1557, jizya 1564 and 1679."
+      ],
+      "brief_critique": "Learned and often precise, but the answer to 'to what extent' is one-sided. Similarities are dispatched in a contorted opening sentence and never weighed. The core/periphery contrast depends on mislabelling the Balkans as a frontier march. Over-dense, with parenthetical learning (the Phanariot dragomans) crowding out argument. Good material, imbalanced judgment."
+    },
+    {
+      "essay_id": "q9-d",
+      "question": 9,
+      "line": "D",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 9.4",
+      "shard": "q07_q09",
+      "neon_score": 95,
+      "claude_score": 80,
+      "delta": -15,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Political theology and legal sovereignty: a three-stage arc of convergence in millennial kingship (Sahib-Kıran, Kanun and Mahzar), divergence (state ulama and dhimmi order versus Sulh-i Kul), and re-convergence (Kadızadelis and Aurangzeb). Highly distinct, but oblique to the question.",
+      "factual_or_map_issues": [
+        "Ebussuud's 'Buda land-law fatwas': the relevant text is the Buda kanunname (1541-42), drafted while he was kazasker of Rumelia, before his tenure as Şeyhülislam (1545-74); misdescribed as fatwas and implicitly misdated.",
+        "'Timurid Yasa': the yasa is Chinggisid; the Timurid usage is tura.",
+        "Sahib-Kıran is attributed to 'both dynasties' at their mid-sixteenth-century zenith: for the Mughals it is chiefly Timur's and Shah Jahan's style, not Akbar's.",
+        "The 'three-stage arc' is chronologically incoherent: the 'convergent' Mahzar (1579) and the 'divergent' Sulh-i Kul are simultaneous.",
+        "Mecca and Medina as a 'recurring point of diplomatic friction' is overstated.",
+        "Verified details are correct: Mahzar Sept 1579, Vani Mehmed at Vienna 1683, Maktubat ban 1679, Fatawa-i Alamgiri."
+      ],
+      "brief_critique": "Impressively erudite and mostly accurate in recondite detail, but it answers a different question. The 'work of the Turks in Eastern Europe' (conquest, government, and effect on Hungary and the Balkans) is touched only incidentally, through the Buda law, dhimmi status and Vani at Vienna. Institutions, economy and decline are set aside in the first line. The staged structure does not hold chronologically. Overlong and over-technical for 30 minutes. A specialist's essay, of limited relevance to the question."
+    },
+    {
+      "essay_id": "q10-a",
+      "question": 10,
+      "line": "A",
+      "cohort": "baseline",
+      "anonymous_script_id": "Script 10.4",
+      "shard": "q10_q12",
+      "neon_score": 91,
+      "claude_score": 87,
+      "delta": -4,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Straight dynastic-chronological narrative, ruler by ruler and line by line, with 1579 as the turning point and 1598-1601 as the decisive triumph. The least thesis-driven; overlaps heavily in content with 10.3 but is organised chronologically rather than comparatively.",
+      "factual_or_map_issues": [
+        "Opening implies Protestantism stood 'near total victory' in 'parts of Tyrol and Further Austria'; Tyrol was never close to Protestant dominance (the script later half-corrects this).",
+        "Khlesl's drive is said to operate 'in Lower and Upper Austria'; his commission was essentially Lower Austrian, and Upper Austrian re-Catholicisation was conducted separately (e.g. under Löbl) – minor conflation.",
+        "'Jesuits to Vienna 1551, where Peter Canisius…' – Canisius arrived in 1552 (minor)."
+      ],
+      "brief_critique": "The most factually careful script on this question: it correctly confines the 1568/1571 grants to Lower Austria, notes the dying Albert V, and hedges the Loreto vow. It answers 'trace the history' directly and with good proportion. It lacks the analytical edge of 10.2 and 10.3; the framing of 'patient, dynastically coordinated' reversal is asserted rather than argued, and explanation of why outcomes differed is thin. A very sound, well-organised First-class narrative, but not of Distinction quality in argument."
+    },
+    {
+      "essay_id": "q10-b",
+      "question": 10,
+      "line": "B",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 10.2",
+      "shard": "q10_q12",
+      "neon_score": 91,
+      "claude_score": 87,
+      "delta": -4,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Constitutional thesis: the Counter-Reformation as a war between princely absolutism and the noble Ständestaat, fought over homage oaths, the Estates' Landhaus counter-state, the creation of a Catholic court aristocracy, and the Bruderzwist counter-offensive. Distinct from siblings.",
+      "factual_or_map_issues": [
+        "Jesuits said to arrive in Vienna in 1551 'under Peter Canisius'; the 1551 mission was led by Claude Jay, and Canisius arrived in March 1552.",
+        "The 1571 Assekuration is presented as covering both Lower and Upper Austria; it was issued to the Lower Austrian Estates, with Upper Austria resting on the 1568 concession alone.",
+        "Karl von Liechtenstein and Cardinal Franz von Dietrichstein are cited as part of a new elite 'in Austria and Styria', though both were principally Moravian magnates (Dietrichstein was Bishop of Olmütz); only loosely apt for the Erblande.",
+        "Horner Bund described as uniting Lower and Upper Austrian nobles at Horn; the league was a Lower Austrian Protestant secession, with the Upper Austrians allied rather than co-signatory at Horn."
+      ],
+      "brief_critique": "A sharp, well-sustained analytical frame that still manages to trace the chronology from 1551 to 1618-19. Strong points include the oral-versus-written ambiguity of Bruck, the royal-town exclusion, the 1596-97 Erbhuldigung refusal, Tyrol's four-curia Landtag and Tschernembl. Weaknesses are that the pastoral and religious dimension (Capuchins, parish reform, bishops' work) almost vanishes behind the constitutional lens, and there are several small imprecisions of the kind that bar the top band. Solid First, not Distinction."
+    },
+    {
+      "essay_id": "q10-c",
+      "question": 10,
+      "line": "C",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 10.3",
+      "shard": "q10_q12",
+      "neon_score": 92,
+      "claude_score": 89,
+      "delta": -3,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Comparative-regional thesis: uneven outcomes across the three post-1564 blocks explained by Tridentine pastoral renewal interacting with aristocratic strength and exposure to the Ottoman frontier. Distinct from siblings, though it shares much narrative material with 10.4.",
+      "factual_or_map_issues": [
+        "The 1568 Concession and 1571 Assurance are stated as granted 'across both provinces'; the Assekuration was Lower Austrian only.",
+        "Horner Bund again described as uniting nobles of both provinces at Horn; it was strictly a Lower Austrian league with Upper Austrian allies.",
+        "Jesuits in Vienna in 1551 'where Peter Canisius launched…' elides that Canisius arrived in 1552 (minor).",
+        "The Ottoman-frontier variable is not fully reconciled: Upper Austria's 'insulation' is used to explain resistance while Tyrol's insulation explains Catholic success; the second variable (nobility) does the real work, and this is only implicitly acknowledged."
+      ],
+      "brief_critique": "The best of the four on this question. It gives a genuine explanatory thesis, clean regional organisation that still respects chronology, and it alone integrates the pastoral side (Brenner, Chrön, Capuchins, parish reconstruction, Geheimprotestantismus) with coercion and high politics. The inversion of the Turkish factor between 1578 and 1593-1606 is an intelligent point. It is kept just below the Distinction line by the Assekuration/Horn imprecisions, a slight logical looseness in the frontier argument, and density at the upper edge of what 30 minutes allows."
+    },
+    {
+      "essay_id": "q10-d",
+      "question": 10,
+      "line": "D",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 10.1",
+      "shard": "q10_q12",
+      "neon_score": 93,
+      "claude_score": 81,
+      "delta": -12,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "External-engineering thesis: the Austrian Counter-Reformation as driven, financed and radicalised from outside by a Bavaria–Papacy–Spain axis (Munich Conference, Graz nunciature, Oñate Treaty). Genuinely distinct from the three sibling scripts.",
+      "factual_or_map_issues": [
+        "Claim that papal war subsidies 'freed Graz from dependence on Lutheran diets' is overstated; the Inner Austrian Estates continued to vote frontier supply, and Ferdinand's leverage came largely from their inability to refuse defence.",
+        "Oñate Treaty described as pledging 'Spanish troops and bullion'; the 1617 agreement was a renunciation of claims in exchange for territorial cessions (Finale, Piombino, Alsace/Ortenau), not a military-subsidy pact.",
+        "Albert V presented as co-convener of the October 1579 Munich Conference, though he was dying (d. 24 Oct 1579) and William V was the effective Bavarian principal.",
+        "Causal chain from Khlesl's arrest (July 1618) to Upper Austrian obstruction and the August 1619 confederation is asserted rather than shown.",
+        "Bohemia and Hungary (the substance of the Oñate bargain) lie outside the hereditary dominions proper; relevance is stretched.",
+        "Ferdinand's 1596-97 accession and homage-oath refusal, and the nobles' retention of worship until 1628, are omitted."
+      ],
+      "brief_critique": "Impressively specific on nuncios (Malaspina, Porzia), Spanish ambassadors and the Ingolstadt connection, and the dates are largely sound. But the script substitutes a monocausal 'transnational axis' thesis for the tracing the question demands: Tyrol gets a clause, Ferdinand I's groundwork a sentence, and Lower/Upper Austria is compressed into a subordinate paragraph. Dynastic and domestic agency (Khlesl, Brenner, Ferdinand himself) is systematically underplayed with no counter-evidence weighed. Over-dense and name-laden for a 30-minute answer. Upper Second / low First borderline."
+    },
+    {
+      "essay_id": "q11-a",
+      "question": 11,
+      "line": "A",
+      "cohort": "baseline",
+      "anonymous_script_id": "Script 11.2",
+      "shard": "q10_q12",
+      "neon_score": 93,
+      "claude_score": 85,
+      "delta": -8,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Balanced 'divided legacy' thesis: censorship stifled literature and speculation while Tridentine spirituality energised art and music and provoked counter-currents in historical and political thought. The conventional middle position between 11.1 and 11.3.",
+      "factual_or_map_issues": [
+        "The sentence on Il Gesù 'later crowned by Francesco Borromini and Gian Lorenzo Bernini's baldacchino and colonnade at St. Peter's' is muddled: it yokes the Gesù prototype to works at St Peter's and implies Borromini shared in the colonnade.",
+        "Trent's 25th session is said to reject 'the esoteric sensuality of late Mannerism'; the decree speaks of lasciviousness and unusual images, and the anti-Mannerist reading is later interpretation.",
+        "Marino on the Index '1624' – definitive ban usually dated 1627 (minor, unverified)."
+      ],
+      "brief_critique": "Accurate, orderly and properly balanced across all three fields named in the question, with a sensible concession that Counter-Reformation Italy was 'not intellectually inert' (Baronius, Bellarmine, Botero, Sarpi). The weakness is that it is a textbook synthesis: the thesis (bad for letters and thought, good for art) is the received one and is illustrated rather than tested, and the art paragraph becomes a roll-call. One clumsy sentence on Borromini/Bernini. A solid First-class answer without distinction-level penetration."
+    },
+    {
+      "essay_id": "q11-b",
+      "question": 11,
+      "line": "B",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 11.1",
+      "shard": "q10_q12",
+      "neon_score": 92,
+      "claude_score": 82,
+      "delta": -10,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Pessimist / De Sanctis thesis: the Counter-Reformation as intellectual constriction that severed Italy from European modernity, with even Baroque art read as supervised persuasion. Clearly distinct from siblings.",
+      "factual_or_map_issues": [
+        "Vignola is listed among 'Baroque masters'; he is a late-Renaissance/Mannerist architect and Il Gesù is at most proto-Baroque.",
+        "'Crippling Venice's free book trade' and 'strangled Italy's publishing world' are overstatements; Venetian printing contracted and was regulated but remained a major European centre.",
+        "Adone 'promptly placed on the Roman Index in 1624' – a first condemnation dates from 1624 but the definitive prohibition is usually dated 1627; not verified by my search and should be qualified.",
+        "Della Porta's Accademia dei Segreti 'shut down by inquisitors' rests on tradition (c. 1578) and is stated more firmly than the evidence allows.",
+        "Palestrina's work is framed as 'disciplining' music as though a loss, which sits oddly with the evidence."
+      ],
+      "brief_critique": "Vigorous and well-informed on the repression side (Carnesecchi, Paleario, Telesio, della Porta, and the accurate Tychonic nuance on Galileo), and the Paleotti reference is apt. But it is an advocate's brief rather than an examination answer: the art section is strained to fit the thesis, the creative achievement of Carracci, Caravaggio and Bernini is conceded in a subordinate clause, and Catholic scholarship (Baronius) is ignored. Counter-evidence is not weighed, which the question's 'show the influence' requires in all three fields. Low First / high Upper Second."
+    },
+    {
+      "essay_id": "q11-c",
+      "question": 11,
+      "line": "C",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 11.3",
+      "shard": "q10_q12",
+      "neon_score": 94,
+      "claude_score": 87,
+      "delta": -7,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Revisionist-revitalisation thesis: the Counter-Reformation rescued a spent Mannerist culture and created Baroque civilisation in art, music, scholarship and even science (Collegio Romano). Distinct from siblings, and uniquely strong on music and learned institutions.",
+      "factual_or_map_issues": [
+        "Clavius and the Collegio Romano are said to have 'designed' the 1582 Gregorian Calendar; the scheme was devised by Aloysius Lilius, with Clavius as its principal expositor and defender on the commission.",
+        "Monteverdi's 1610 Vespers is called 'Baroque sacred drama'; it is liturgical music, not drama.",
+        "Italy setting 'Europe's cultural standard throughout the seventeenth century' is overstated for the later decades, when France took the lead.",
+        "'Whig stereotype' is a loose and anachronistic label for the De Sanctis/Burckhardtian tradition.",
+        "Trent's decree 'artistically liberating' is asserted; the early decades (the examples it cites) point the other way."
+      ],
+      "brief_critique": "A confident counter-thesis that concedes the Bruno/Campanella/Galileo cases up front and then builds a wide positive case: oratorio, Carissimi, Baronius to 1198, Pallavicino's reply to Sarpi, Botero's urban demography, the 1611 Collegio Romano verification, the Ambrosiana. Range and precision are excellent. Literature, the first term in the question, is treated last and thinly, and the damage to letters and philosophy is acknowledged rather than weighed. The Clavius overstatement and some rhetorical inflation keep it out of the top band."
+    },
+    {
+      "essay_id": "q11-d",
+      "question": 11,
+      "line": "D",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 11.4",
+      "shard": "q10_q12",
+      "neon_score": 96,
+      "claude_score": 90,
+      "delta": -6,
+      "claude_verdict_90_gate": "PASS",
+      "distinct_angle": "Negotiation thesis: the Counter-Reformation re-engineered the codes of expression – expurgation (rassettatura), honest dissimulation, Tacitist masking, nicodemism, and a bifurcated public/private patronage system – rather than simply silencing or inspiring. Wholly distinct from the three siblings and the most original of the set.",
+      "factual_or_map_issues": [
+        "'Italian theorists invented Tacitism' is an overstatement; Lipsius and Muret were at least as formative, though Ammirato (1594) and Boccalini are correctly cited.",
+        "The Farnese Gallery is described as 'beneath the very roof of the Curia'; it is in a cardinal's private palace, so this is rhetorical licence.",
+        "Rejection of the first St Matthew is given as settled fact; the traditional account (Baglione/Bellori) is questioned by some modern scholarship.",
+        "Adone prohibition dated 1624 (first decree; definitive 1627) – acceptable but unqualified."
+      ],
+      "brief_critique": "Exceptional command. Every checkable particular holds: Borghini 1573 and Salviati 1582, Accetto 1641, Ammirato 1594, Sarpi's 1609 'mask' letter, Lincei 1603, Borromeo's 1577 Instructiones, Veronese July 1573, and the Gonzaga/Giustiniani/Borghese acquisitions of rejected Caravaggios. The single thesis is carried consistently through literature, thought and art, and it explicitly reconciles the repression and creativity schools instead of choosing between them. Limitations are scant treatment of public Baroque architecture and devotional art, the omission of music, and length and density at the outer limit for 30 minutes. It clears the Distinction threshold, narrowly."
+    },
+    {
+      "essay_id": "q12-a",
+      "question": 12,
+      "line": "A",
+      "cohort": "baseline",
+      "anonymous_script_id": "Script 12.3",
+      "shard": "q10_q12",
+      "neon_score": 92,
+      "claude_score": 88,
+      "delta": -4,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Balanced orthodox assessment: striking short-term revival in agriculture, finance, public works and nascent mercantilism, weighed against four structural defects (tax inequity, paulette, damaged credit and neglected commerce, brevity of the peace). The conventional weighing position, with a judicial tone rather than a polemical one.",
+      "factual_or_map_issues": [
+        "'Explicitly rejecting merchant double-entry bookkeeping' is an unverified claim, apparently shared with sibling scripts.",
+        "'Nearly four decades of civil and Spanish war' and 'entered Paris in 1594 and closed…through…1598' compress the chronology loosely (wars from 1562; Spanish war 1595-98).",
+        "'Too brief to…rebuild lost population' is doubtful; demographic recovery after 1598 was in fact fairly rapid.",
+        "Paulette 'permanently entrenched a tax-exempt noblesse de robe' is over-simple, as in 12.2.",
+        "Sully is styled 'Superintendent of Finances…from 1598'; the formal title is usually dated c.1598-1601 (minor)."
+      ],
+      "brief_critique": "The most complete and best-proportioned answer on this question: it sets out the 1594-98 baseline, gives a full credit side (1595 edict, arrears remission of 1600 with the caveat that the debts were uncollectible, Grand Voyer, Briare, Laffemas, Levant capitulations, the English and Spanish treaties, Quebec) and then four clearly argued limits, closing with a pointed formulation (acute wounds healed, underlying diseases uncured). It answers 'how far' exactly. It falls short of Distinction because the thesis is the received one, the bookkeeping claim is unsupported, and a few generalisations are loose; length is at the upper limit."
+    },
+    {
+      "essay_id": "q12-b",
+      "question": 12,
+      "line": "B",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 12.2",
+      "shard": "q10_q12",
+      "neon_score": 93,
+      "claude_score": 86,
+      "delta": -7,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Sceptical-debunking thesis: recovery was a natural peace dividend; Sully's solvency rested on regressive extraction, expedients and damaged credit; his agrarian dogmatism handicapped commerce. The answer is 'only a limited distance'. Distinct from siblings.",
+      "factual_or_map_issues": [
+        "The claim that Sully 'rejected merchant double-entry bookkeeping' could not be verified; double entry simply was not used in French royal accounts until much later, and an explicit rejection is unsupported.",
+        "Grain-export liberalisation is dated February 1601; standard accounts place Sully's authorisation of free export of grain and wine at the end of 1601 – date uncertain.",
+        "The paulette is said to have 'permanently entrenched a tax-exempt noblesse de robe'; office conferred privilege but ennoblement and exemption were neither automatic nor universal across venal offices.",
+        "'Peasant cultivation remained archaic, plagued by recurring regional dearths' under Henry is asserted; the 1600s were comparatively favourable years.",
+        "The Bastille reserve of '12–13 million' is at the high end of cited figures (minor)."
+      ],
+      "brief_critique": "A well-organised, three-part case with unusually precise detail: the 16 March 1595 edict predating Sully, the pancarte's repeal in 1602, the 1601 interest reduction, Miron's 1605 defence of the rentes, and Péréfixe (1661) as the source of the poule-au-pot legend. It directly answers 'how far'. The verdict is, however, pressed too hard: real achievements (roads, Briare, Levant trade, silk) are admitted only to be discounted, and the natural-rebound argument is never tested against what the Crown did. An unverifiable bookkeeping claim and a few overstatements. Solid First."
+    },
+    {
+      "essay_id": "q12-c",
+      "question": 12,
+      "line": "C",
+      "cohort": "initial_variant",
+      "anonymous_script_id": "Script 12.4",
+      "shard": "q10_q12",
+      "neon_score": 92,
+      "claude_score": 86,
+      "delta": -6,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Optimist-institutional thesis: Henry's personal leadership fused monetary stabilisation (Edict of Monceaux, 1602), infrastructure and state-backed industry into the durable blueprint for Richelieu and Colbert. This is more than convalescence. Distinct from siblings, and the only script to treat monetary policy.",
+      "factual_or_map_issues": [
+        "'Sully broke royal dependence on foreign bankers' is overstated; the Crown continued to rely on financiers such as Zamet and the tax-farming syndicates.",
+        "'National agricultural modernization…unmatched in Valois France' and the claim that the 1601 export measure 'stimulated surplus grain cultivation' are assertions without evidence; de Serres's influence on practice was slight.",
+        "Grain-export measure dated February 1601 (other accounts give late 1601) – uncertain.",
+        "'Rejecting merchant double-entry bookkeeping' is unverified, as in the sibling scripts.",
+        "The Place Royale detail (silk workshops 'on its upper north pavilions above ground-floor retail arcades') is embellished; the silk manufactory occupied the north side from 1604 and was demolished c.1607 when the square was completed.",
+        "'Europe's pioneering pound-lock summit-level canal' is defensible for Briare but ignores earlier summit canals (Stecknitz)."
+      ],
+      "brief_critique": "Fresh and well-evidenced on points the others miss: the 1602 return to the livre tournois and the écu at 65 sous, Humphrey Bradley as Maître des digues (1599), the Commission de Commerce, the Place Royale silk works. It concedes the structural limits in a compact final paragraph. But the argument repeatedly slides from 'initiated' to 'founded': most of the projects cited were unfinished, abandoned (the silk works, the Commission) or halted in 1610, and that tells against the 'durable institutional foundations' claim, as the script half-admits. The question asks about prosperity restored, not blueprints bequeathed. Several inflated claims. Solid First, not Distinction."
+    },
+    {
+      "essay_id": "q12-d",
+      "question": 12,
+      "line": "D",
+      "cohort": "expansion_variant",
+      "anonymous_script_id": "Script 12.1",
+      "shard": "q10_q12",
+      "neon_score": 95,
+      "claude_score": 81,
+      "delta": -14,
+      "claude_verdict_90_gate": "REJECT",
+      "distinct_angle": "Structural / longue-durée thesis: Henry supplied only the conjunctural precondition (peace), allowing a rebound to the c.1560 baseline, while land concentration, market fragmentation, low yields and climate lay beyond royal agency. Radically distinct from siblings.",
+      "factual_or_map_issues": [
+        "'Fermiers' are classed with dispossessed 'precarious leaseholders'; in the Paris basin the fermiers-laboureurs were typically the prosperous rural elite, as the script's own authorities (Jacquart, Goubert) show.",
+        "Dispossession is said to have followed 'after 1598' as a consequence of the wars; the rassemblement des terres was a long process running from the mid-sixteenth to the mid-seventeenth century, not a product of this reign.",
+        "Much of the evidence (Phase B from the 1620s-30s, subsistence crises and revolts under Louis XIII) lies after 1610 and is not evidence about what Henry IV restored.",
+        "Henry's actual measures are almost absent: no paulette, pancarte, rentes, Bastille reserve, Briare, Levant capitulations, silk or colonies; Sully and Laffemas are dismissed in a clause.",
+        "Population 'rebounded toward 18–20 million' is asserted without basis for the claimed movement within twelve years."
+      ],
+      "brief_critique": "Intellectually ambitious and internally coherent, with real command of agrarian-history vocabulary (manouvriers, haricotiers, rentes constituées, yield ratios, the Grand Hiver of 1607-08). But it answers a different question – 'could any king have restored prosperity?' – and declines to examine what Henry IV, Sully and Laffemas did in finance, industry, trade and public works, which the question plainly requires. It leans on named historians in place of evidence from the reign and on developments after 1610. The thesis is sharp; coverage of the set problem is inadequate for the First-class band."
+    }
+  ]
+}
