@@ -83,4 +83,17 @@ Every deliverable was produced via an adversarial **Author vs. Independent Read-
 2. **Gap Audit & Staging Discipline:** After drafting the initial 23 variants and 12 historiographical guides, a holistic gap review identified **13 missing major historiographical schools** (e.g., the Military Revolution on Q2, socio-political/patriarchal conservatism on Q4, Firpo's Roman Inquisition school on Q6, Baltic trade and Österberg's peasant "interaction model" on Q7, comparative Islamic sacred kingship on Q9, Baroque dissimulation/patronage on Q11, and the *Annales* *longue durée* on Q12). All 13 were drafted in an isolated staging file, graded to First-Class Distinction, and merged atomically with programmatic anchor remapping.
 3. **Independent Multi-Round Bibliographic Audit:** Two read-only bibliographic auditors verified every primary and secondary citation, multi-volume span, historiographical characterization, and line anchor across all 13 guides until **100% CLEAN**.
 
+### Models & Execution Environment
+
+All drafting, examination, and bibliographic auditing in this run executed inside **Google Antigravity** using **`gemini-4-neon-xhigh`** (Neon at `xhigh` reasoning effort) across **all 8 agent instances** (1 coordinator + 7 read-only subagents):
+
+| Role | Instances | Model | Configuration & Scope |
+| :--- | :---: | :--- | :--- |
+| **Coordinator / Author** | 1 | `gemini-4-neon-xhigh` | Full read/write/shell/web tools; drafted & revised all 48 essays, 13 historiography guides, reading guide, README, and replication brief |
+| **Baseline Examiner** | 1 | `gemini-4-neon-xhigh` (`inherit`) | Read-only (`EnableWriteTools: false`) + independent web search; graded Q1–Q12 baseline answers |
+| **Sharded Variant Examiners** | 4 | `gemini-4-neon-xhigh` (`inherit`) | Read-only + independent web search; parallel shards (Q1–Q3, Q4–Q6, Q7–Q9, Q10–Q12) reused across both the initial 23 variants and the 13-variant expansion |
+| **Historiography & Bibliography Auditors** | 2 | `gemini-4-neon-xhigh` (`inherit`) | Read-only + independent web search; parallel shards (Q1–Q6; Q7–Q12 + `index.md`, plus final read-only audit of `README.md` & `REPLICATION_BRIEF.md`) |
+
+Independence was enforced through **separate conversation contexts, strict read-only tool sandboxing, adversarial examiner personas, and independent live web searches**—keeping every verifier at full frontier reasoning strength rather than downgrading examiners or auditors to a lighter model.
+
 For full step-by-step instructions, grading criteria, pitfalls caught, and automated Python verification scripts to replicate this process on another exam paper, see [REPLICATION_BRIEF.md](REPLICATION_BRIEF.md).

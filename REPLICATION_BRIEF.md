@@ -54,6 +54,25 @@ To prevent self-grading bias and bibliography hallucinations, separate **authors
    * **2 Sharded Historiography & Bibliography Auditors (Q1–Q6; Q7–Q12 + `index.md`):** Independently verify every primary/secondary author, exact title/subtitle, publication year, volume count, historiographical characterization, essay fidelity, and `#L...` anchor against external scholarly catalogs and the certified essay files. **Reuse these exact 2 auditors** during Phase 4 updates.
 4. **Reactive Coordination:** Launch parallel subagents and end the turn to wait reactively for incoming reports—never poll in a loop.
 
+### Models Used in Our Reference Execution
+
+Our reference run executed inside **Google Antigravity** with **`gemini-4-neon-xhigh`** (Neon at `xhigh` reasoning effort) powering **every agent across every phase**. All 7 subagents were spawned with `Model: inherit` (inheriting the coordinator's exact frontier model rather than stepping down to a lighter tier like `flash` or `flash_lite`):
+
+| Agent Role | Subagent Type | Model Used | Sandbox / Tools | Scope & Observed Execution Depth |
+| :--- | :--- | :--- | :--- | :--- |
+| **Coordinator / Author (Main)** | Main agent | `gemini-4-neon-xhigh` | Read/write/edit/shell/web | All 6 phases: prompt transcription, web pre-verification, drafting, rewrites, merges, Python verification |
+| **Baseline Examiner (Q1–Q12)** | `history-examiner` | `gemini-4-neon-xhigh` (`inherit`) | Read-only + web search | Graded all 12 baseline answers across rejection/rewrite rounds (25 planner turns) |
+| **Variant Examiner (Q1–Q3)** | `history-examiner` | `gemini-4-neon-xhigh` (`inherit`) | Read-only + web search | Graded initial variants + Phase 4 (`q1-d`, `q2-d`, `q3-c` & map) across rounds (29 planner turns) |
+| **Variant Examiner (Q4–Q6)** | `history-examiner` | `gemini-4-neon-xhigh` (`inherit`) | Read-only + web search | Graded initial variants + Phase 4 (`q4-d`, `q5-d`, `q6-d`) across rounds (39 planner turns) |
+| **Variant Examiner (Q7–Q9)** | `history-examiner` | `gemini-4-neon-xhigh` (`inherit`) | Read-only + web search | Graded initial variants + Phase 4 (`q7-d`, `q7-e`, `q8-d`, `q9-d`) across rounds (33 planner turns) |
+| **Variant Examiner (Q10–Q12)** | `history-examiner` | `gemini-4-neon-xhigh` (`inherit`) | Read-only + web search | Graded initial variants + Phase 4 (`q10-d`, `q11-d`, `q12-d`) across rounds (30 planner turns) |
+| **Historiography & Bibliography Auditor (Q1–Q6)** | `history-examiner` | `gemini-4-neon-xhigh` (`inherit`) | Read-only + web search | Audited `q01`–`q06` citations, volume spans, theses & anchors across initial + expansion rounds (44 planner turns) |
+| **Historiography & Bibliography Auditor (Q7–Q12 + Index/Docs)** | `history-examiner` | `gemini-4-neon-xhigh` (`inherit`) | Read-only + web search | Audited `index.md`, `q07`–`q12` across initial + expansion rounds, plus final read-only audit of `README.md` & `REPLICATION_BRIEF.md` (55 planner turns) |
+
+**Model-Selection Guidance for Replicating Agents:**
+* **Do not downgrade examiners or bibliographic auditors to a weaker/faster model.** Catching multi-volume archival scope errors (e.g., Gachard stopping in 1577, Jedin Vol. 3 vs. Vol. 4, *Grazer Nuntiatur* Bands 3–5 stopping in 1602), subtle historical inversions, and ASCII map topology bugs required frontier-level reasoning paired with live web search.
+* **Independence via context isolation (or optional cross-model review):** Even with a single frontier model (`Model: inherit`), isolated subagent contexts, strict `EnableWriteTools: false` sandboxing, and independent web verification reliably caught dozens of subtle flaws. Future teams may optionally assign a *different* frontier model to the examiners/auditors for cross-model adversarial diversity.
+
 ---
 
 ## 3. End-to-End Replication Protocol (6 Phases)
