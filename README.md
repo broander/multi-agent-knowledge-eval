@@ -2,6 +2,8 @@
 
 A complete, independently examined and bibliographically audited scholarly companion to a late-nineteenth/early-twentieth-century **British Civil Service Open Competitive Examination** paper (*General Modern History (1.), Period III.—A.D. 1521–1715*; 12 prompts; original sitting: 3 hours, 6 questions at ~30 minutes each).
 
+> **Origin:** Inspired by [this post on X by @henrydodds](https://x.com/henrydodds/status/2131727662599360937) sharing a photograph of the original examination paper.
+
 ---
 
 ## Corpus at a Glance
