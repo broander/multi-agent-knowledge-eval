@@ -1,12 +1,31 @@
-# General Modern History (1.), Period III (A.D. 1521–1715) — Civil Service Examination Corpus
+# Multi-Agent Knowledge Synthesis & Cross-Model LLM-as-a-Judge Evaluation
 
-A complete, dual-model blind-examined and bibliographically audited scholarly companion to a late-nineteenth/early-twentieth-century **British Civil Service Open Competitive Examination** paper (*General Modern History (1.), Period III.—A.D. 1521–1715*; 12 prompts; original sitting: 3 hours, 6 questions at ~30 minutes each).
+**Applied AI Research Case Study** | **Domain Testbed:** *British Civil Service Open Competitive Examination — General Modern History (1.), Period III (A.D. 1521–1715)*
 
-> **Origin:** Inspired by [this post on X by @henrydodds](https://x.com/henrydodds/status/2131727662599360937) sharing a photograph of the original examination paper.
+> **Origin:** Inspired by [this post on X by @henrydodds](https://x.com/henrydodds/status/2131727662599360937) sharing a photograph of an original late-nineteenth/early-twentieth-century examination paper, used here as a demanding, high-precision testbed for multi-agent generation and blind LLM evaluation.
 
 ---
 
-## Corpus at a Glance
+## Applied AI Research Overview
+
+This repository is an end-to-end applied AI research experiment investigating a core problem in **multi-agent synthetic knowledge generation** and **LLM-as-a-Judge evaluation**:
+
+> *How can an agentic pipeline generate a diverse, multi-perspective corpus of expert-level long-form answers—where every output is factually grounded, genuinely distinct, and standalone top-tier—without succumbing to self-preference bias, judge scale compression, hallucinated citations, or mode collapse during iterative refinement?*
+
+Across 48 initial generated essays, 224 live tool-augmented verification searches, and multi-round cross-family auditing (`gemini-4-neon-xhigh` authoring + `claude-fable-5-2` blind judging), this repo documents, implements, and benchmarks six standard applied AI techniques:
+
+* **Cross-Family LLM-as-a-Judge & Self-Preference Bias:** Quantifies intra-family evaluation failure—same-family subagent scores correlated negatively (`r = −0.305`) with blind cross-family scores, exposing hidden factual slips, cartographic errors, and rubric drift ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)).
+* **Judge Isolation & Debiasing (Zero-Leakage Evaluation):** Eliminates prompt-context contamination and listwise **sibling-contrast bias** using stateless, sandboxed CLI subprocesses outside the repository tree (`/tmp`), double-blind anonymization ([build_blind_packets.py](benchmark/build_blind_packets.py)), and **cross-question sharding** (`≤1` candidate per prompt per judge call).
+* **Rubric Calibration via Decomposed Scoring & Canary Controls:** Diagnoses and resolves **holistic ceiling compression** (an artificial 91/100 cap caused by scale collision) by replacing single-integer grading with a deterministic **`5 × 20` decomposed additive rubric**, a hard tool-verified **`fact_gate`**, a fair-play `unconfirmed_by_search` rule, and **stratified canary validation** (positive anchors + negative controls) before scaling re-evaluation ([run_calibrated_eval.sh](benchmark/run_calibrated_eval.sh)).
+* **Quality–Diversity Dual-Gate Optimization (Preventing Mode Collapse):** Iterative refinement against a blind standalone reward/judge model induces **baseline convergence** (diverse variants drifting into paraphrases of the canonical answer). Pairing **Stage A (blind standalone quality & factual gating)** with **Stage B (sibling-aware semantic distinctiveness & cross-corpus consistency auditing)**—plus bounded rewrite caps and principled archiving of Pareto-dominated probes—solves the trade-off cleanly ([ARCHITECTURE.md](ARCHITECTURE.md)).
+* **Tool-Augmented Verification & Citation Grounding:** Integrates live web retrieval into both blind evaluation (`fact_gate`) and bibliographic auditing, catching subtle date, attribution, and edition hallucinations across primary and secondary sources.
+* **Reproducible Evaluation Provenance:** Publishes complete machine-readable score trajectories ([results.json](benchmark/results.json), [results_v2_calibrated.json](benchmark/results_v2_calibrated.json)), anonymization keys, runnable evaluation harnesses, a domain-agnostic systems blueprint ([ARCHITECTURE.md](ARCHITECTURE.md)), and a step-by-step replication protocol ([REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)).
+
+---
+
+## Domain Testbed: Civil Service History Corpus at a Glance
+
+Using the 12-prompt examination paper (*Period III.—A.D. 1521–1715*; original sitting: 3 hours, 6 questions at ~30 minutes each) as our concrete evaluation testbed, the pipeline produced:
 
 * **35 Dual-Model Certified Standalone First-Class Essays** (**100% ≥90/100 PASS** on calibrated blind **`claude-fable-5-2`**, mean **91.37/100**, range **90–93**, **0 substantive errors**, and **100% Stage B `gemini-4-neon-xhigh` distinctiveness & consistency PASS**):
   * **12 Baseline Essays** ([general_modern_history_period_iii_answers.md](general_modern_history_period_iii_answers.md)) — classic balanced syntheses calibrated to 30-minute handwritten exam length (574–678 prose words; Q3: 431 words + regional political rough map; blind `claude-fable-5-2` scores **90–93/100**, mean **91.83**).
