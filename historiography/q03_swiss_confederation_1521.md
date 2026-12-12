@@ -2,12 +2,10 @@
 
 **Prompt:** *3. Describe the Swiss confederation, and its allied and subject states at the beginning of your period; illustrating your answer by a rough map.*\
 **Paper:** British Civil Service Open Competitive Examination — *General Modern History (1.), Period III (A.D. 1521–1715)*\
-**Certified First-Class Answers:**
-* **Line A (Baseline — 93/100):** [general_modern_history_period_iii_answers.md#question-3](../general_modern_history_period_iii_answers.md#question-3)
-* **Line B (Variant B — 93/100):** [general_modern_history_period_iii_variants.md#q3-b](../general_modern_history_period_iii_variants.md#q3-b)
-* **Line C (Variant C — 91/100):** [general_modern_history_period_iii_variants.md#q3-c](../general_modern_history_period_iii_variants.md#q3-c)
-
-*(Note: Because Question 3 requires both an exact 1521 constitutional-geographical survey and a rough sketch map within 30 minutes, each of the three approaches below pairs a genuinely distinct historiographical framing with its own **custom rough map**—political adjacency, strategic Alpine pass corridors, and corporate regimes/conquest-spoil rings.)*
+**Certified Standalone First-Class Answers (Dual-Model Blind Verified):**
+* **Line A (Baseline — Blind Claude 93/100 PASS; Original Neon 93/100):** [general_modern_history_period_iii_answers.md#question-3](../general_modern_history_period_iii_answers.md#question-3)
+* **Line B (Variant B — Blind Claude 91/100 PASS; Original Neon 93/100):** [general_modern_history_period_iii_variants.md#q3-b](../general_modern_history_period_iii_variants.md#q3-b)
+* **Line C (Variant C — Blind Claude 91/100 PASS; Original Neon 91/100):** [general_modern_history_period_iii_variants.md#q3-c](../general_modern_history_period_iii_variants.md#q3-c)
 
 ---
 

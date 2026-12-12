@@ -1,0 +1,1802 @@
+{
+  "experiment": {
+    "name": "Calibrated Cross-Question Blind Certification & Dual-Model Audit (V2)",
+    "date_utc": "2026-12-12",
+    "blind_examiner_model": "claude-fable-5-2",
+    "blind_examiner_effort": "high",
+    "web_search_helper_model": "claude-haiku-5-5",
+    "stage_b_distinctiveness_auditor_model": "gemini-4-neon-xhigh",
+    "rubric": "5x20 additive standalone component scale (prompt_coverage, thesis_and_analysis, factual_and_map_precision, evidence_and_balance, exam_craft_and_pacing) + explicit fact_gate (CLEAN/MINOR_NUANCE/SUBSTANTIVE_ERROR) + fair-play unconfirmed_by_search rule; strictly cross-question sharded (zero sibling scripts in the same prompt)",
+    "total_calibrated_web_searches": 204,
+    "total_calibrated_claude_cost_usd": 24.52,
+    "calibration_canary_probe": {
+      "scripts": 12,
+      "cost_usd": 2.35,
+      "web_searches": 17,
+      "canaries": {
+        "q2-d": {
+          "round1_uncalibrated": 83,
+          "calibrated_score": 74,
+          "fact_gate": "SUBSTANTIVE_ERROR",
+          "pass": false
+        },
+        "q9-d": {
+          "round1_uncalibrated": 80,
+          "calibrated_score": 77,
+          "fact_gate": "MINOR_NUANCE",
+          "pass": false
+        }
+      }
+    },
+    "phases": [
+      {
+        "phase": "calibration_canary_probe_12",
+        "essays": 12,
+        "web_searches": 17,
+        "cost_usd": 2.35
+      },
+      {
+        "phase": "calibrated_rescore_remaining_30",
+        "essays": 30,
+        "web_searches": 50,
+        "cost_usd": 6.68
+      },
+      {
+        "phase": "recert_round1_26",
+        "essays": 26,
+        "web_searches": 41,
+        "cost_usd": 5.79
+      },
+      {
+        "phase": "recert_round2_12_plus_4",
+        "essays": 16,
+        "web_searches": 43,
+        "cost_usd": 4.49
+      },
+      {
+        "phase": "recert_round3_7",
+        "essays": 7,
+        "web_searches": 26,
+        "cost_usd": 2.31
+      },
+      {
+        "phase": "recert_round4_4",
+        "essays": 4,
+        "web_searches": 17,
+        "cost_usd": 1.62
+      },
+      {
+        "phase": "stage_b_recheck_4_plus_1",
+        "essays": 5,
+        "web_searches": 10,
+        "cost_usd": 1.28
+      }
+    ]
+  },
+  "final_summary": {
+    "active_certified_count": 35,
+    "archived_specialist_probes_count": 13,
+    "active_pass_count": 35,
+    "active_pass_rate": 1.0,
+    "active_mean_claude_score": 91.37,
+    "active_min_claude_score": 90,
+    "active_max_claude_score": 93,
+    "baselines_mean_claude_score": 91.83,
+    "variants_mean_claude_score": 91.13,
+    "active_clean_fact_gate_count": 26,
+    "active_minor_nuance_fact_gate_count": 9,
+    "active_substantive_error_count": 0
+  },
+  "essays": [
+    {
+      "essay_id": "q1-a",
+      "question": 1,
+      "line": "A",
+      "cohort_original": "baseline",
+      "status": "active_certified",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 91,
+      "calibrated_pre_fix_score": 89,
+      "final_calibrated_claude_score": 92,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "BASELINE",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 89,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 92,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A well-defined answer whose thesis is a partnership with Castile's governing classes after a maladroit start, at the cost of Castile's economy. It covers constitutional, administrative, fiscal, colonial and religious policy in proportion. Particulars are precise: Valladolid 1518, Santiago-La Coruña 1520, Villalar, Toledo 1538, the councils, encabezamiento, juros, the New Laws and their 1545 partial revocation, the Morisco baptisms, Tunis and Algiers. The verdict (political success, economic drain) is balanced, though the Mesta-versus-agriculture claim is asserted rather than tested. The thematic sections are occasionally catalogue-like. Clear prose at appropriate length."
+    },
+    {
+      "essay_id": "q1-b",
+      "question": 1,
+      "line": "B",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 90,
+      "calibrated_pre_fix_score": 91,
+      "final_calibrated_claude_score": 91,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 18,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 91,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A sharply framed answer: the 'composite monarchy' thesis (pactismo in Aragon, negotiated co-optation in Castile) is sustained from opening to conclusion and genuinely defines the policy instead of narrating the reign. Particulars are well chosen and checked out, including Adrian's failed proxy oath in 1520, the personal oath at Valencia in May 1528, the 1538 Cortes of Toledo and the conciliar foundations. The religious and institutional strands are integrated. It is slightly thin on the fiscal exploitation of Castile and the debt burden, which appear only in a closing clause, and somewhat teleological about Castilian loyalty. Length and pacing are authentic."
+    },
+    {
+      "essay_id": "q1-c",
+      "question": 1,
+      "line": "C",
+      "cohort_original": "initial_variant",
+      "status": "archived",
+      "original_neon_score": 92,
+      "round1_uncalibrated_claude_score": 84,
+      "calibrated_pre_fix_score": 82,
+      "final_calibrated_claude_score": 87,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 18,
+        "evidence_and_balance": 17,
+        "exam_craft_and_pacing": 16
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 82,
+          "fact_gate": "CLEAN",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 87,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2",
+          "score": 87,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2b",
+          "score": 86,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r3",
+          "score": 89,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r4",
+          "score": 87,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        }
+      ],
+      "final_critique": "A strong, clearly framed answer. It defines the policy as fiscal-imperial mobilisation and ties the political settlement after Villalar, the councils, the Cortes, religious and Morisco policy, the Mediterranean, finance and the Indies to that spine. The particulars are exact and well chosen (Toledo 1538, encabezamiento, asientos and juros, the 1545 revocation of the New Laws clause), and I found no factual error. The weaknesses are of emphasis and craft. The single fiscal lens subordinates dynastic and religious motives, and counter-evidence gets only brief concessions (\"Castile certainly enjoyed...\"). The economic-decline argument rests on traditional, contested claims stated flatly. The Indies material stretches \"in Spain\" slightly. The prose is over-dense with parenthetical dates and italicised terms, and the conclusion is a single compressed sentence."
+    },
+    {
+      "essay_id": "q1-d",
+      "question": 1,
+      "line": "D",
+      "cohort_original": "expansion_variant",
+      "status": "archived",
+      "original_neon_score": 94,
+      "round1_uncalibrated_claude_score": 82,
+      "calibrated_pre_fix_score": 77,
+      "final_calibrated_claude_score": 83,
+      "final_components": {
+        "prompt_coverage": 16,
+        "thesis_and_analysis": 17,
+        "factual_and_map_precision": 17,
+        "evidence_and_balance": 17,
+        "exam_craft_and_pacing": 16
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 77,
+          "fact_gate": "CLEAN",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 83,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        }
+      ],
+      "final_critique": "Offers a real definition with a thesis: Spain as the confessional bastion of Christendom, moving from Erasmian regalism to Inquisitorial orthodoxy. Supporting detail is solid on the councils, Cobos and Tavera, the Cortes of 1538, Adrian VI's grant, the Mudéjar conversions, the Granada bargain of 1526, Tunis and Algiers, and the Toledo statute. But the religious lens narrows a broad question. Political and constitutional policy after the Comuneros, relations with the nobility and towns, the economy, the Indies, and the subordination of Castile to imperial needs are compressed into one paragraph or omitted. The 'ideological' thesis also sits awkwardly with the script's own evidence of fiscal pragmatism. Dense and parenthesis-heavy, but coherent."
+    },
+    {
+      "essay_id": "q2-a",
+      "question": 2,
+      "line": "A",
+      "cohort_original": "baseline",
+      "status": "active_certified",
+      "original_neon_score": 91,
+      "round1_uncalibrated_claude_score": 91,
+      "calibrated_pre_fix_score": 92,
+      "final_calibrated_claude_score": 92,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "BASELINE",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 92,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A well-organised multi-causal explanation: Habsburg encirclement and resources, diplomatic isolation (Leo X, Bruges, Venice, Doria), domestic failures (Lautrec, Semblançay, Bourbon), and battlefield factors (Bicocca, Pavia, Landriano), carried through to Cambrai and on to Crépy. The causes are ranked, with structural factors placed above contingency, though the middle sections lean toward enumeration. Facts are accurate and specific. The final paragraph usefully tests the thesis against Ceresole and the retention of Piedmont. Length and pacing are authentic, with only occasional compression."
+    },
+    {
+      "essay_id": "q2-b",
+      "question": 2,
+      "line": "B",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 92,
+      "round1_uncalibrated_claude_score": 89,
+      "calibrated_pre_fix_score": 83,
+      "final_calibrated_claude_score": 90,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 18,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 83,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 89,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2",
+          "score": 88,
+          "fact_gate": "CLEAN",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2b",
+          "score": 90,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A well-argued 'account for': the introduction sets contingent explanations (Bourbon, Pavia, Doria) against a structural thesis of inferior credit, sea power and frontier security, and each body paragraph demonstrates one strand with apt evidence. That evidence includes Bicocca and the unpaid Swiss, Semblançay, Genoa in 1522 and 1528, Landriano and Cambrai, the northern front of 1521-1523, and Crépy in 1544. Counter-evidence is weighed fairly: Charles's own insolvency and the Sack of Rome, French successes at Marignano and Ceresole, and the retention of Piedmont to 1559. The extension to 1536-1544 is defensible and kept in proportion. Dates and names are accurate throughout, with only minor looseness on the Naples blockade and the Bruges treaty. Italian political factors (Sforza restoration, papal and Venetian shifts) are treated a little cursorily inside the logistics paragraph. The prose is date-heavy but clear and well paced from thesis to conclusion."
+    },
+    {
+      "essay_id": "q2-c",
+      "question": 2,
+      "line": "C",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 94,
+      "round1_uncalibrated_claude_score": 86,
+      "calibrated_pre_fix_score": 82,
+      "final_calibrated_claude_score": 92,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 82,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 92,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A sharply argued causal answer: military defeats (Bicocca, Pavia, Landriano) became irreversible because Francis lost Italian political support while Charles built a client system (Doria and Genoa, Barcelona, Cambrai, Bologna). Military, fiscal and northern-front factors are conceded in substance before the political thesis is developed. The dates and names are exact throughout, and the script carries the story sensibly to Crépy while noting that France kept Piedmont. Slight reservations: Habsburg resource superiority and Pavia receive rather compressed treatment given their decisiveness, and the bold-heavy, parenthetical style is a little dense. Otherwise first-class."
+    },
+    {
+      "essay_id": "q2-d",
+      "question": 2,
+      "line": "D",
+      "cohort_original": "expansion_variant",
+      "status": "archived",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 83,
+      "calibrated_pre_fix_score": 74,
+      "final_calibrated_claude_score": 74,
+      "final_components": {
+        "prompt_coverage": 13,
+        "thesis_and_analysis": 16,
+        "factual_and_map_precision": 15,
+        "evidence_and_balance": 14,
+        "exam_craft_and_pacing": 16
+      },
+      "final_fact_gate": "SUBSTANTIVE_ERROR",
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 74,
+          "fact_gate": "SUBSTANTIVE_ERROR",
+          "pass_gate": false
+        }
+      ],
+      "final_critique": "A vigorous but deliberately single-lens answer. 'Account for' demands the political, diplomatic and financial causes of the expulsion: Charles's combined resources after 1519, Bourbon's treason, Italian and papal shifts, the League of Cognac, Doria's defection, Madrid (1526) and Cambrai (1529). These get a throwaway opening clause or nothing; the treaties that registered the expulsion are never named. The military-revolution argument is clear and well illustrated (Bicocca, Pavia, tercios versus légions, bastions) but over-determined and stretched to 1544. The Marignano slip undermines the opening premise. Prose is energetic but cluttered with parentheses."
+    },
+    {
+      "essay_id": "q3-a",
+      "question": 3,
+      "line": "A",
+      "cohort_original": "baseline",
+      "status": "active_certified",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 87,
+      "calibrated_pre_fix_score": 93,
+      "final_calibrated_claude_score": 93,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 19
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "BASELINE",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 93,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "An excellent descriptive answer pitched exactly at 1521. The three tiers (thirteen cantons, allied states, subject bailiwicks) are clearly distinguished, with accession dates, the Tagsatzung, and careful caveats about what was not yet Swiss: Geneva, Vaud, and Neuchâtel under twelve-canton occupation from 1512 to 1529. The rough map is legible and its adjacencies are sound, with Basel and Schaffhausen on the Rhine, the Italian bailiwicks south of the Gotthard, the Grisons' subject valleys toward Milan, and Savoyard Vaud and Geneva to the south-west. The legend is consistent apart from the double use of the asterisk. Prose length is right for a map question."
+    },
+    {
+      "essay_id": "q3-b",
+      "question": 3,
+      "line": "B",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 88,
+      "calibrated_pre_fix_score": 87,
+      "final_calibrated_claude_score": 91,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 87,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 82,
+          "fact_gate": "SUBSTANTIVE_ERROR",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2",
+          "score": 91,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "An effective description organised by three pass corridors, which integrates all thirteen cantons, the principal allies (Rottweil, Mulhouse, Biel, both St. Gallens, Valais, Three Leagues) and the common and Italian bailiwicks with accurate dates. The constitutional character is covered (Tagsatzung, no central executive, Peace of Basel 1499, the 1521 French alliance with Zürich abstaining). Careful caveats on Neuchâtel, Vaud and Geneva and a closing note on fault lines add balance. The map is legible, its legend is consistent, and its adjacencies and pass outlets are correct. The prose runs slightly over length and is parenthesis-heavy, and a few minor dependencies are missing."
+    },
+    {
+      "essay_id": "q3-c",
+      "question": 3,
+      "line": "C",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 91,
+      "round1_uncalibrated_claude_score": 90,
+      "calibrated_pre_fix_score": 87,
+      "final_calibrated_claude_score": 91,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 87,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 86,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2",
+          "score": 91,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        },
+        {
+          "round": "stage_b_recheck",
+          "score": 91,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A full, well-proportioned description of all three tiers (Thirteen Cantons, allied states, joint bailiwicks), framed by a real thesis: a league held together by collective lordship and the mercenary-pension network rather than by central institutions. Particulars are exact and correctly bounded at 1521: Appenzell 1513, Rottweil 1519, Neuchâtel 1512–29, Geneva and Vaud rightly excluded, the Ticino bailiwicks correctly apportioned, and Zürich's dissent from the May 1521 French alliance. The map is legible and its legend consistent (seven urban and six rural cantons correctly marked, subject lands and allies sensibly placed relative to the Alpine crest, Lake Constance, Savoy and Milan). Weaknesses are of craft: the prose runs a little over the Q3 allowance, and the final paragraph is a heavily parenthetical, date-packed catalogue. The Diet and the Confederacy's military character get only brief treatment."
+    },
+    {
+      "essay_id": "q4-a",
+      "question": 4,
+      "line": "A",
+      "cohort_original": "baseline",
+      "status": "active_certified",
+      "original_neon_score": 95,
+      "round1_uncalibrated_claude_score": 87,
+      "calibrated_pre_fix_score": 93,
+      "final_calibrated_claude_score": 93,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "BASELINE",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 93,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A disciplined answer to the 'in what sense' wording: Luther as theological revolutionary but institutional conservative, shown across liturgy and doctrine, social and political order, and culture. Evidence is precise and apt, from the Invocavit sermons, Marburg and the Augsburg Confession to the 1525 tracts, the Notbischöfe and the visitations. The opening concedes the radical side fairly, though the revolutionary consequences (clerical marriage, vernacular Bible, dissolution of monasteries) could have been weighed against the thesis more fully in the body. The prose is lucid, with one or two overlong sentences in the middle paragraphs."
+    },
+    {
+      "essay_id": "q4-b",
+      "question": 4,
+      "line": "B",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 92,
+      "round1_uncalibrated_claude_score": 91,
+      "calibrated_pre_fix_score": 92,
+      "final_calibrated_claude_score": 92,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 92,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A sharply framed answer to 'in what sense': Luther was a destroyer from Rome's vantage but conservative relative to humanism, the Swiss Reformed and the radicals. The argument runs through anthropology (De servo arbitrio), creedal fidelity, sacramental realism (Marburg), worship (the Invocavit sermons, Deutsche Messe), ecclesiology (infant baptism, Volkskirche) and social-political ethics (estates, usury, Two Kingdoms, 1525). Particulars are exact. Counter-points are weighed rather than waved away: the opening concession, Beruf dismantling the monastic hierarchy, and the 1530-31 resistance doctrine. It could say more on his political dependence on princes as a conserving force. Well-paced, authentic length."
+    },
+    {
+      "essay_id": "q4-c",
+      "question": 4,
+      "line": "C",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 92,
+      "round1_uncalibrated_claude_score": 84,
+      "calibrated_pre_fix_score": 88,
+      "final_calibrated_claude_score": 92,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 88,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 92,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A sharply framed answer. It first defines the real senses of Luther's conservatism: creedal and liturgical continuity, the Invocavit sermons against Karlstadt, the Real Presence at Marburg, social hierarchy and the Peasants' War. It then argues that even his conservative choices (the princely church, vocation, clerical marriage, the common chest, the German Bible) had transformative consequences. The details are accurate and apt, notably the Torgau consultation of 1530 and the Leisnig ordinance. A slight imbalance: roughly half the essay goes to qualifying the proposition, where the question asks chiefly for the sense in which it is true. The conservative case, especially the comparison with Zwingli and Calvin, could have had more space. Lucid and well paced."
+    },
+    {
+      "essay_id": "q4-d",
+      "question": 4,
+      "line": "D",
+      "cohort_original": "expansion_variant",
+      "status": "active_certified",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 83,
+      "calibrated_pre_fix_score": 81,
+      "final_calibrated_claude_score": 93,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 81,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 88,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2",
+          "score": 93,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "This answers 'in what sense' directly. It concedes Luther's theological radicalism, then separates doctrinal and liturgical conservatism from social and political conservatism, and argues the latter bit deepest. The evidence is exact and well integrated: the Invocavit sermons, Marburg, the 1525 tracts, the Three Estates, Torgau 1530, Notbischöfe, and the 1536 memorandum on Anabaptists. Caveats are weighed honestly, including the resistance theory after Torgau, girls' schooling, and the rejection of a straight line to later authoritarianism. The gender and 'from below' framing is somewhat modern but relevant, and conservatism towards the imperial constitution and education could have had a line. Well paced and readable."
+    },
+    {
+      "essay_id": "q5-a",
+      "question": 5,
+      "line": "A",
+      "cohort_original": "baseline",
+      "status": "active_certified",
+      "original_neon_score": 91,
+      "round1_uncalibrated_claude_score": 90,
+      "calibrated_pre_fix_score": 93,
+      "final_calibrated_claude_score": 93,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 19,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "BASELINE",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 93,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "Both halves of the question are answered in proportion. The characteristics (Italo-Gallic fusion, courtly setting, Christian humanism and the mos gallicus, vernacular self-assertion, later political and moral realism) are analytically distinguished, not merely listed. Francis's role is weighed with real balance: Fontainebleau, the lecteurs royaux, Estienne and Villers-Cotterêts on one side; the movement's earlier origins, its post-1547 peak, and the repression after the Placards (1543 Articles, 1544 catalogue, Dolet) on the other. Details checked out. Slightly list-like in the middle, but well paced with a crisp verdict."
+    },
+    {
+      "essay_id": "q5-b",
+      "question": 5,
+      "line": "B",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 91,
+      "round1_uncalibrated_claude_score": 87,
+      "calibrated_pre_fix_score": 89,
+      "final_calibrated_claude_score": 91,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 18,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 89,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 91,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A sharply argued revisionist answer addressing both halves of the question: the special characteristics (Gothic-classical grafting, evangelical and philological humanism, provincial print culture) and a weighed verdict on Francis I as real but selective and conditional. Evidence is well chosen and accurate: Gaillon, Meaux, Lyon and Pantagruel, the Lecteurs Royaux of 1530, Villers-Cotterêts, the Placards, the 1535 printing ban, Dolet and Estienne. The contrarian framing somewhat underplays Italian influence and the court's centrality to the visual arts as defining features, and the third paragraph leans toward a list. Well paced and exam-length."
+    },
+    {
+      "essay_id": "q5-c",
+      "question": 5,
+      "line": "C",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 90,
+      "round1_uncalibrated_claude_score": 85,
+      "calibrated_pre_fix_score": 89,
+      "final_calibrated_claude_score": 92,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 18,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 89,
+          "fact_gate": "CLEAN",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 89,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2",
+          "score": 91,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        },
+        {
+          "round": "stage_b_recheck",
+          "score": 92,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "Both clauses are answered directly and in proportion. The special characteristics (alliance with monarchy, vernacular nationalism, the Gothic-Italian synthesis, legal humanism, evangelical humanism) are organised under one clear thesis. The 'how far' is argued through well-chosen institutional evidence: the Concordat of Bologna as a patronage fund, the Lecteurs Royaux, the Montpellier dépôt légal of 1537, Villers-Cotterêts and Fontainebleau. The limits paragraph is genuine rather than throwaway (pre-1515 origins, provincial Lyon, the Placards, Dolet, Sorbonne censorship) and is folded back into the thesis. Particulars are accurate apart from the small chronological looseness over Leonardo. The thesis is slightly court-centric, and the non-royal strands (Lyon, Rabelais, private and municipal patronage) could carry more weight in judging how far. Length and pacing are authentic."
+    },
+    {
+      "essay_id": "q5-d",
+      "question": 5,
+      "line": "D",
+      "cohort_original": "expansion_variant",
+      "status": "archived",
+      "original_neon_score": 94,
+      "round1_uncalibrated_claude_score": 80,
+      "calibrated_pre_fix_score": null,
+      "final_calibrated_claude_score": null,
+      "final_components": null,
+      "final_fact_gate": null,
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [],
+      "final_critique": null
+    },
+    {
+      "essay_id": "q6-a",
+      "question": 6,
+      "line": "A",
+      "cohort_original": "baseline",
+      "status": "active_certified",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 91,
+      "calibrated_pre_fix_score": 91,
+      "final_calibrated_claude_score": 91,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 16
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "BASELINE",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 91,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A tightly focused illustration of the stated conflict: the reforming and inquisitorial programme set against the anti-Spanish war, with the collision shown concretely in Lutheran mercenaries, the revocation of Pole's legation, the snub to Ferdinand, and Carafa nepotism. Specifics verified well, including the December 1555 French alliance, Vaucelles, Cave, the 9 April and 14 June 1557 actions, and the bull read to Parliament in October 1555. Some nuance is offered on the monastic-lands concession and the hesitation over Elizabeth. The England paragraph, however, is badly overloaded: one very long sentence with stacked parentheses and day-dates, pushing the script to the upper edge of authentic length."
+    },
+    {
+      "essay_id": "q6-b",
+      "question": 6,
+      "line": "B",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 91,
+      "round1_uncalibrated_claude_score": 88,
+      "calibrated_pre_fix_score": 90,
+      "final_calibrated_claude_score": 90,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 16
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 90,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A sophisticated reframing: Paul IV saw anti-Habsburg politics as itself an ecclesiastical imperative, yet the worldly means corrupted the spiritual end. It is illustrated across the Spanish war, nepotism, Ferdinand's recognition, Trent, the Inquisition and Morone, and above all England (Pole and Peto). The conflict is shown concretely, not just asserted, and the damage to the English restoration is a well-chosen illustration. Dates are precise and those checked were confirmed. The England paragraph is over-packed with day-level dates and parentheses, which slows the argument. The domestic reform measures are listed rather than tied back to the theme. Strong conclusion."
+    },
+    {
+      "essay_id": "q6-c",
+      "question": 6,
+      "line": "C",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 90,
+      "round1_uncalibrated_claude_score": 85,
+      "calibrated_pre_fix_score": 86,
+      "final_calibrated_claude_score": 92,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 18,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 86,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 89,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2",
+          "score": 88,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r3",
+          "score": 92,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "An excellent, tightly argued answer. It reads the reign as a structural contradiction between Italian territorial prince and universal pastor, and illustrates it on three well-chosen fronts: nepotism and the Spanish war undermining reform; regalism and the breach with Philip, Ferdinand and Marian England; and the distortion of internal church government (no Council, Morone, the Index). The chronology is exact throughout: the December 1555 French alliance, Vaucelles, Cave in September 1557, Pole's recall in April 1557, Peto in June, the nephews' fall in January 1559. The script does acknowledge that Paul's reforming zeal was genuine, though the closing lesson about Pius IV is asserted rather than shown. The third paragraph is slightly overloaded, but the essay is of authentic exam length and well paced."
+    },
+    {
+      "essay_id": "q6-d",
+      "question": 6,
+      "line": "D",
+      "cohort_original": "expansion_variant",
+      "status": "archived",
+      "original_neon_score": 94,
+      "round1_uncalibrated_claude_score": 82,
+      "calibrated_pre_fix_score": null,
+      "final_calibrated_claude_score": null,
+      "final_components": null,
+      "final_fact_gate": null,
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [],
+      "final_critique": null
+    },
+    {
+      "essay_id": "q7-a",
+      "question": 7,
+      "line": "A",
+      "cohort_original": "baseline",
+      "status": "active_certified",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 88,
+      "calibrated_pre_fix_score": 90,
+      "final_calibrated_claude_score": 90,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 17,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "BASELINE",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 90,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "Comprehensive and accurate across the whole century: the break with Kalmar and Lübeck, the Reformation from above, hereditary monarchy, the dynastic and confessional crisis to 1600, and Baltic expansion to Teusina. Dates and terms are exact (Västerås 1527 and 1544, Stettin and the Älvsborg ransom, Stångebro, Linköping). The five-feature frame suits a 'chief features' question, but the treatment is partly a well-ordered catalogue with limited weighing of the features against each other. It runs slightly long and date-dense for thirty minutes, though the prose stays lucid."
+    },
+    {
+      "essay_id": "q7-b",
+      "question": 7,
+      "line": "B",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 92,
+      "round1_uncalibrated_claude_score": 89,
+      "calibrated_pre_fix_score": 88,
+      "final_calibrated_claude_score": 91,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 18,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 88,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 90,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": true
+        },
+        {
+          "round": "stage_b_recheck",
+          "score": 91,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A sharply argued structural answer. Patrimonial state-building under poverty, and the resulting contest between Vasa centralisation and council constitutionalism, give a spine that integrates the chief features: the break with the Kalmar Union, the Reformation as fiscal rescue, hereditary monarchy (1544), provincial administration, Baltic expansion, and the dynastic-confessional crisis ending at Stångebro and Linköping. Particulars are rich and accurate (Västerås 1527 and 1544, the Dacke War, Stettin and the Älvsborg ransom, Teusina, the Red Book, Uppsala 1593). The closing nod to the 1611 charter shows awareness that royal victory was not final. Deductions are for date-and-term density in the later paragraphs, slight hyperbole about state capacity by 1600, and thin coverage of economic and cultural features (mining, towns, the weakness of learning) beyond the fiscal lens."
+    },
+    {
+      "essay_id": "q7-c",
+      "question": 7,
+      "line": "C",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 91,
+      "round1_uncalibrated_claude_score": 90,
+      "calibrated_pre_fix_score": 90,
+      "final_calibrated_claude_score": 90,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 90,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "An excellent answer. The organising thesis, that Sweden's political and confessional identity stayed contested until 1598–1600, is sustained across every paragraph. It covers emancipation from Denmark and Lübeck, Vasa state-building, the hesitant Reformation, Baltic expansion, dynastic strife and the Sigismund crisis. Particulars are exact: Västerås 1527 and 1544, Stettin and the Älvsborg ransom, Teusina, the Red Book, Uppsala 1593, Stångebro, Linköping. The point that Uppsala guarded against both Sigismund and Charles is a real analytical insight. Small weaknesses are heavy date-packing, a slightly long text, and thin treatment of the economy (mining, trade) and of the nobility's constitutional programme."
+    },
+    {
+      "essay_id": "q7-d",
+      "question": 7,
+      "line": "D",
+      "cohort_original": "expansion_variant",
+      "status": "archived",
+      "original_neon_score": 94,
+      "round1_uncalibrated_claude_score": 81,
+      "calibrated_pre_fix_score": null,
+      "final_calibrated_claude_score": null,
+      "final_components": null,
+      "final_fact_gate": null,
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [],
+      "final_critique": null
+    },
+    {
+      "essay_id": "q7-e",
+      "question": 7,
+      "line": "E",
+      "cohort_original": "expansion_variant",
+      "status": "archived",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 83,
+      "calibrated_pre_fix_score": null,
+      "final_calibrated_claude_score": null,
+      "final_components": null,
+      "final_fact_gate": null,
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [],
+      "final_critique": null
+    },
+    {
+      "essay_id": "q8-a",
+      "question": 8,
+      "line": "A",
+      "cohort_original": "baseline",
+      "status": "active_certified",
+      "original_neon_score": 94,
+      "round1_uncalibrated_claude_score": 88,
+      "calibrated_pre_fix_score": 92,
+      "final_calibrated_claude_score": 92,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "BASELINE",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 92,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A well-balanced multi-causal explanation: confessional and social polarisation and the Malcontents (Arras 1579), Parma's mix of clemency and siegecraft with an accurate reconquest chronology, geography and logistics, Holland's commercial self-interest in a closed Scheldt, and Catholic consolidation under the Archdukes. Each factor is tied explicitly to the question, and the reach to 1648 and 1713-14 addresses 'retain' across the period. The thesis is announced as a convergence of four factors, so it is a sound synthesis rather than a ranked argument, though 'deepest cause' gives some hierarchy. Particulars are precise and correct; the prose is clear and well paced."
+    },
+    {
+      "essay_id": "q8-b",
+      "question": 8,
+      "line": "B",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 92,
+      "round1_uncalibrated_claude_score": 90,
+      "calibrated_pre_fix_score": 89,
+      "final_calibrated_claude_score": 93,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 89,
+          "fact_gate": "CLEAN",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 93,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "An excellent causal answer. The Geyl-style thesis is that geography, logistics and Spanish diversions, rather than pre-existing confessional difference, fixed the border. It is sustained from Gembloux and Arras through Parma's reconquest to the river line and Maurice's consolidation, then carried sensibly to 1648 and 1713-14. Dates and names are exact (Maastricht 1579, the 1584 towns, Antwerp August 1585, Rennenberg, Deventer 1587, Breda 1590). Balance is fair, though Walloon noble and clerical Catholicism and social conservatism are conceded rather than fully weighed, and the geographic emphasis is pressed hard. Citing Geyl is anachronistic in voice but analytically effective."
+    },
+    {
+      "essay_id": "q8-c",
+      "question": 8,
+      "line": "C",
+      "cohort_original": "expansion_variant",
+      "status": "active_certified",
+      "original_neon_score": 92,
+      "round1_uncalibrated_claude_score": 91,
+      "calibrated_pre_fix_score": 89,
+      "final_calibrated_claude_score": 93,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 89,
+          "fact_gate": "CLEAN",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 93,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A clear, multi-causal explanation that goes beyond military geography. It covers the Catholic and aristocratic reaction to Calvinist radicalism, the Arras bargain and Parma's conciliatory reconquest, the Archdukes, rebel disunity (Orange's death, Anjou, Leicester), Holland's commercial interest in a closed Scheldt, and the post-1648 balance of power that preserved Spanish rule against Louis XIV until 1713–15. The chronology and treaty references are accurate, and the progression is coherent and well paced. Minor reservations: the opening somewhat underrates the military and geographical factor (the river barrier, the Spanish Road, Parma's diversion to the Armada and France), and Catholic religious allegiance could have been weighed more explicitly as an independent cause. A first-class script."
+    },
+    {
+      "essay_id": "q8-d",
+      "question": 8,
+      "line": "D",
+      "cohort_original": "expansion_variant",
+      "status": "archived",
+      "original_neon_score": 94,
+      "round1_uncalibrated_claude_score": 85,
+      "calibrated_pre_fix_score": 85,
+      "final_calibrated_claude_score": 85,
+      "final_components": {
+        "prompt_coverage": 16,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 18,
+        "evidence_and_balance": 16,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 85,
+          "fact_gate": "CLEAN",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 85,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        }
+      ],
+      "final_critique": "A distinctive and well-argued thesis: southern elite recoil from Ghent's radical Calvinism, plus the Antwerp–Amsterdam commercial divorce, explain both the reconciliation with Madrid and Dutch disinclination to undo it. Particulars are accurate (Ghent coup of October 1577, Arras 1579, Antwerp 1585, the 1635 partition treaty, Kallo 1638, Utrecht/Rastatt). The chosen lens, however, sidelines the conventional core of the answer. Parma's military and diplomatic reconquest, the river barrier, Spanish resources, the Archdukes' Counter-Reformation loyalty, and the post-1648 fear of France are conceded in a clause or two rather than weighed. The result is somewhat one-sided as a full answer to 'why'. Well paced, with a clear conclusion."
+    },
+    {
+      "essay_id": "q9-a",
+      "question": 9,
+      "line": "A",
+      "cohort_original": "baseline",
+      "status": "active_certified",
+      "original_neon_score": 92,
+      "round1_uncalibrated_claude_score": 89,
+      "calibrated_pre_fix_score": 90,
+      "final_calibrated_claude_score": 90,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 17,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "BASELINE",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 90,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A genuinely comparative essay with a clear 'to what extent' verdict: close parallels in military rise, timar and jagir institutions and late decay, but divergence in the 'work' itself, Mughal synthesis against Ottoman segregated rule on a frontier. Evidence is well chosen and the Ottoman record is treated fairly (Peć, the tributary principalities, Protestant survival). A few generalisations are overstated, notably the Balkans as periphery and Ottoman 'fracturing' by 1715, which keeps precision just below the top band. Well paced and readable."
+    },
+    {
+      "essay_id": "q9-b",
+      "question": 9,
+      "line": "B",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 86,
+      "calibrated_pre_fix_score": 84,
+      "final_calibrated_claude_score": 91,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 84,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 88,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2",
+          "score": 88,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2b",
+          "score": 88,
+          "fact_gate": "CLEAN",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r3",
+          "score": 89,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r4",
+          "score": 91,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A sharply argued comparison that answers \"to what extent\" directly: substantial structural convergence, qualified by real differences of scale, elite inclusion and cultural synthesis. The architecture is properly comparative, in three thematic paragraphs on conquest and service tenures, treatment of non-Muslim subjects, and fiscal decentralisation by 1715. The paired evidence is precise (Mohács and Panipat in 1526, timar and mansab/jagir, Peć 1557, jizya 1564 and 1679, malikâne 1695, ijara 1712–13), and I found no factual error. The limits paragraph is given genuine weight. Minor reservations: Ottoman cultural and religious achievement is treated more thinly than Mughal, and the Hungarian frontier devastation and the devshirme are conceded rather than fully weighed against the convergence thesis. Some sentences are heavily loaded, but the essay is well paced and of authentic exam length."
+    },
+    {
+      "essay_id": "q9-c",
+      "question": 9,
+      "line": "C",
+      "cohort_original": "initial_variant",
+      "status": "archived",
+      "original_neon_score": 90,
+      "round1_uncalibrated_claude_score": 83,
+      "calibrated_pre_fix_score": 82,
+      "final_calibrated_claude_score": 88,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 18,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 16
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 82,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 87,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2",
+          "score": 88,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r3",
+          "score": 91,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        },
+        {
+          "round": "stage_b_recheck",
+          "score": 89,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "q9c_final",
+          "score": 88,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        }
+      ],
+      "final_critique": "A strong, genuinely comparative answer that scores 88 with no verifiable factual errors. It takes 'to what extent' seriously: the opening sets out the real parallels (the 1526 victories, revocable service tenures in timar and mansab/jagir, the consolidation under Suleiman and Akbar, the strain after 1680). It then argues a clear thesis of divergence in political economy, elite integration and cultural legacy. The evidence is specific and accurate: zabt, Todar Mal, Man Singh, jizya in 1564 and 1679, narh, Peć in 1557, devshirme, Nikousios, and Mavrokordatos with Rami Mehmed at Karlowitz. Counter-evidence is weighed rather than brushed aside, including Balkan commercial hubs, the Christian vassal princes, the Phanariot rise and Aurangzeb's reversal. Three weaknesses hold it below the top band. The central dichotomy of 'export-manufacturing integration' against 'provisioned corporate rule' is somewhat schematic and overstates the commercial character of an essentially agrarian Mughal fisc. Political and military 'work' (the Ottoman frontier and conquest state, the Köprülü revival, comparative institutional decline) is largely confined to the opening and not developed. The prose, at roughly 650 words and within the expected length, is over-dense, with long sentences loaded with parentheses and dates and with un-exam-like bold signposting; the third section and the conclusion are comparatively thin."
+    },
+    {
+      "essay_id": "q9-d",
+      "question": 9,
+      "line": "D",
+      "cohort_original": "expansion_variant",
+      "status": "archived",
+      "original_neon_score": 95,
+      "round1_uncalibrated_claude_score": 80,
+      "calibrated_pre_fix_score": 77,
+      "final_calibrated_claude_score": 77,
+      "final_components": {
+        "prompt_coverage": 13,
+        "thesis_and_analysis": 17,
+        "factual_and_map_precision": 17,
+        "evidence_and_balance": 15,
+        "exam_craft_and_pacing": 15
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 77,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        }
+      ],
+      "final_critique": "Intellectually ambitious, with a real three-stage thesis (convergence, divergence, re-convergence). But it sets aside conquest, military and agrarian institutions and confines the 'work' of both empires to political theology and legal ideology. The concrete Ottoman work in Eastern Europe (Mohács, Hungary, timar and devshirme, treatment and condition of subject peoples, stagnation after 1683) and the Mughal administrative work (mansabdari, revenue settlement, Rajput policy in practice) are largely missing. The Eastern European dimension is reduced to a few illustrative clauses. Evidence is learned but selective, and the comparison rests on elite ideology only. Dense, jargon-laden prose with heavy italics and parentheses; at the upper limit of length."
+    },
+    {
+      "essay_id": "q10-a",
+      "question": 10,
+      "line": "A",
+      "cohort_original": "baseline",
+      "status": "active_certified",
+      "original_neon_score": 91,
+      "round1_uncalibrated_claude_score": 87,
+      "calibrated_pre_fix_score": 87,
+      "final_calibrated_claude_score": 91,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "BASELINE",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 87,
+          "fact_gate": "CLEAN",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 91,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A precise, well-ordered 'trace', framed by the idea that the Counter-Reformation advanced wherever princely leverage outweighed the Estates. It differentiates Tyrol, Inner Austria and Lower and Upper Austria after the 1564 partition, and moves through Maximilian II's concessions, Bruck 1578, the Munich programme of 1579, Khlesl's urban campaign, Ferdinand's commissions of 1598-1601, the Bruderzwist concessions and Khlesl's fall in 1618. The handling of Albert V and William V at Munich is notably careful. Bohemia and Hungary are kept subordinate, as the prompt requires. The analysis is more narrative than explanatory in the middle, and the prose is heavily date-laden."
+    },
+    {
+      "essay_id": "q10-b",
+      "question": 10,
+      "line": "B",
+      "cohort_original": "initial_variant",
+      "status": "archived",
+      "original_neon_score": 91,
+      "round1_uncalibrated_claude_score": 87,
+      "calibrated_pre_fix_score": 82,
+      "final_calibrated_claude_score": 88,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 18,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 16
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 82,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 89,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2",
+          "score": 87,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2b",
+          "score": 88,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r3",
+          "score": 86,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r4",
+          "score": 88,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        }
+      ],
+      "final_critique": "A strong script that is a genuine 'trace': it moves from Ferdinand I's foundations through the concessions of 1568–78, the Munich programme of 1579, Styrian recatholicisation, Khlesl's work in Lower Austria, and the Estates' counter-offensive of 1606–09 to the 1618 crisis. All territorial blocs are covered and differentiated (Tyrol, Inner Austria, Lower and Upper Austria, Bohemia-Moravia, Hungary). The thesis, that the Counter-Reformation was a constitutional contest between prince and Ständestaat, is stated at the outset, used to explain why concessions were made (Turkish war finance) and how they were undone (the princely-town exclusion, the unsealed Bruck text), and returned to in the conclusion. The particulars are unusually exact and I found no verifiable error; 'incoming Duke William V' for October 1579 is precisely right, and the Munich Conference, Innsbruck 1562, the 1602 mandate, the League of Horn and Khlesl's arrest date all checked out. Balance is good, with successes in Tyrol and Inner Austria set against the unfinished position in Upper Austria, Bohemia and Hungary. Weaknesses are that Rudolf II's own measures in Lower Austria (1578 onward) and the Upper Austrian campaign after the 1594–97 peasant rising are missing or only implied, that the effect of the Styrian commissions is overstated, and that the fourth paragraph compresses 1602–1618 into a hurried list. At roughly 690 words (my estimate) the script is at or just over the top of the authentic length, and the prose is over-dense with parentheticals, dates and names, which costs it on craft."
+    },
+    {
+      "essay_id": "q10-c",
+      "question": 10,
+      "line": "C",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 92,
+      "round1_uncalibrated_claude_score": 89,
+      "calibrated_pre_fix_score": 84,
+      "final_calibrated_claude_score": 90,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 16
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 84,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 88,
+          "fact_gate": "CLEAN",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2",
+          "score": 89,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r3",
+          "score": 88,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r4",
+          "score": 90,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "An impressively exact and well-organised trace. It defines the hereditary lands by the 1564 partition, then follows Tyrol, Inner Austria and Lower and Upper Austria in turn from Ferdinand I's Jesuit foundations to Khlesl's arrest in July 1618, with Bohemia and Hungary sensibly included as adjuncts. The explanatory frame is sustained and lifts the answer above narrative: Tridentine pastoral agents, the leverage of the estates, and the changing effect of the Turkish frontier, including the neat point that the Long Turkish War inverted the estates' bargaining position. The particulars I checked are accurate, including Bruck 1578, Munich 1579, Graz 1585, the 1598–1601 commissions, the 1568 and 1571 concessions, Horn 1608 and the Letter of Majesty. Limits are fairly acknowledged, such as noble worship surviving to 1628, crypto-Protestantism and Upper Austrian resistance. The main weakness is craft. The prose is saturated with names, dates and bolding, especially in the Inner Austria and Bruderzwist paragraphs, so the argument is sometimes buried, and the Bohemia–Hungary section is very compressed."
+    },
+    {
+      "essay_id": "q10-d",
+      "question": 10,
+      "line": "D",
+      "cohort_original": "expansion_variant",
+      "status": "archived",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 81,
+      "calibrated_pre_fix_score": null,
+      "final_calibrated_claude_score": null,
+      "final_components": null,
+      "final_fact_gate": null,
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [],
+      "final_critique": null
+    },
+    {
+      "essay_id": "q11-a",
+      "question": 11,
+      "line": "A",
+      "cohort_original": "baseline",
+      "status": "active_certified",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 85,
+      "calibrated_pre_fix_score": 92,
+      "final_calibrated_claude_score": 92,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 19,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "BASELINE",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 92,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": true
+        },
+        {
+          "round": "recert_r1",
+          "score": 92,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "Covers all three named fields in proportion, with a clear differentiated thesis: repression in letters and speculation, creative redirection in art. Counter-currents are weighed honestly (Baronius, Bellarmine, Botero, Sarpi). Particulars are accurate throughout: Index 1559/1564, Tasso's dates, Bruno 1600, Galileo 1616/1633, Trent's 25th session, Veronese 1573, Il Gesù 1568, the Carracci relationships. Some judgements are traditional and a little sweeping ('lifelessly orthodox', the northward shift of science), and the final art paragraph becomes a roll-call. It sits at the upper end of exam length."
+    },
+    {
+      "essay_id": "q11-b",
+      "question": 11,
+      "line": "B",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 92,
+      "round1_uncalibrated_claude_score": 82,
+      "calibrated_pre_fix_score": 84,
+      "final_calibrated_claude_score": 90,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 17,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 84,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 90,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "All three domains named in the question are treated in turn with accurate, well-chosen particulars: the Index and Inquisition, Tasso's self-censorship, Marino's Adone, Telesio, Bruno, Campanella, Galileo, Sarpi, Veronese and Caravaggio. The De Sanctis-style 'constriction' thesis is clear and sustained. Positive influences (Baroque art, Palestrina, Baronius, Tasso's piety) are acknowledged, but mostly as concessions subordinated to the thesis. The art section in particular reads creative vitality as mere clerical instrumentality, and the continuing life of Italian science goes unmentioned. Somewhat one-sided but accomplished; the prose is dense with names."
+    },
+    {
+      "essay_id": "q11-c",
+      "question": 11,
+      "line": "C",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 94,
+      "round1_uncalibrated_claude_score": 87,
+      "calibrated_pre_fix_score": 84,
+      "final_calibrated_claude_score": 90,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 18,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 84,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 90,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "Covers all three required fields, literature, thought and art, with music added, under a clear revisionist thesis: repression of speculative philosophy alongside real creative renewal. The repressive side is given honest weight (Bruno, Campanella, Galileo, the Index, Tasso's scruples, Veronese), so the argument is not a mere apologia. Particulars are rich and accurate (Baronius to 1198, Sarpi 1619, Botero 1588–89, Il Gesù 1568, Cavalieri 1600, the 1610 Vespers). The weakness is a slide into name-catalogue, especially in the art and music paragraph, where mechanisms of influence are asserted rather than shown. The contrast with a 'stiffened' Mannerism is also asserted. Authentic length; readable but name-heavy."
+    },
+    {
+      "essay_id": "q11-d",
+      "question": 11,
+      "line": "D",
+      "cohort_original": "expansion_variant",
+      "status": "active_certified",
+      "original_neon_score": 96,
+      "round1_uncalibrated_claude_score": 90,
+      "calibrated_pre_fix_score": 90,
+      "final_calibrated_claude_score": 90,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 16
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 90,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A sophisticated, sustained thesis: the Counter-Reformation re-engineered the codes of expression (expurgation, dissimulation, Tacitism, split public and private patronage) and neither killed nor simply sanctified Italian culture. All three named fields are treated with apt, accurate particulars: Borghini and Salviati's Decameron, Tasso, Accetto, Ammirato, Sarpi, Campanella, Galileo, Veronese, Caravaggio's rejected altarpieces, the Farnese Gallery. The De Sanctis and Wittkower framing gives real balance. The harshest evidence of repression is under-weighted (Bruno's burning is absent), and positive Tridentine creativity (Jesuit culture, the Oratory) gets only a clause. Over-long and very dense, with crowded parentheses that strain 30-minute plausibility."
+    },
+    {
+      "essay_id": "q12-a",
+      "question": 12,
+      "line": "A",
+      "cohort_original": "baseline",
+      "status": "active_certified",
+      "original_neon_score": 92,
+      "round1_uncalibrated_claude_score": 88,
+      "calibrated_pre_fix_score": 93,
+      "final_calibrated_claude_score": 93,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 19,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "BASELINE",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 93,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A direct, well-weighted 'how far' answer. Real recovery is shown through peace and order, agrarian relief, fiscal discipline, public works and Laffemas's manufactures and commerce. It is then measured against four structural limits: unreformed tax inequity and a shift to indirect levies, the paulette, damaged credit and Sully's hostility to commerce, and the brevity of the peace. The conclusion (acute wounds healed, underlying disease uncured) follows from the evidence. Particulars are specific and accurate. The first half is somewhat list-like before the evaluative turn, and the demographic and price context could be firmer. Clear prose and authentic length."
+    },
+    {
+      "essay_id": "q12-b",
+      "question": 12,
+      "line": "B",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 93,
+      "round1_uncalibrated_claude_score": 86,
+      "calibrated_pre_fix_score": 86,
+      "final_calibrated_claude_score": 90,
+      "final_components": {
+        "prompt_coverage": 18,
+        "thesis_and_analysis": 19,
+        "factual_and_map_precision": 18,
+        "evidence_and_balance": 17,
+        "exam_craft_and_pacing": 18
+      },
+      "final_fact_gate": "MINOR_NUANCE",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 86,
+          "fact_gate": "CLEAN",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 89,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r2",
+          "score": 88,
+          "fact_gate": "CLEAN",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r3",
+          "score": 90,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A sharp 'how far' answer with an explicit verdict: order and royal solvency restored, but only limited progress toward deep, durable prosperity. The three-part case (peace dividend rather than policy; solvency by regressive expedients; agrarian conservatism limiting commerce) explains rather than lists, and the opening use of the Péréfixe 'chicken in the pot' legend is apt. Searches confirmed the 16 March 1595 edict protecting ploughs and livestock, the late-1601 freeing of grain exports, the Commission of Commerce ending in 1604, and the 1604–05 rentes dispute involving Miron. Real achievements are conceded (lower taille, roads and bridges as Grand Voyer, silk, Quebec), but the script leans toward the sceptical brief: the scale of agricultural and demographic recovery by 1610 is acknowledged more than weighed, and using the regency's spending of the reserve against Henry reaches beyond the question. Sully's attitude and Henry's own more mercantilist policy are distinguished, though not fully. Length (about 560 words) and pacing are authentic, with clear paragraphing and a crisp conclusion, though some sentences are date-heavy."
+    },
+    {
+      "essay_id": "q12-c",
+      "question": 12,
+      "line": "C",
+      "cohort_original": "initial_variant",
+      "status": "active_certified",
+      "original_neon_score": 92,
+      "round1_uncalibrated_claude_score": 86,
+      "calibrated_pre_fix_score": 85,
+      "final_calibrated_claude_score": 91,
+      "final_components": {
+        "prompt_coverage": 19,
+        "thesis_and_analysis": 18,
+        "factual_and_map_precision": 19,
+        "evidence_and_balance": 18,
+        "exam_craft_and_pacing": 17
+      },
+      "final_fact_gate": "CLEAN",
+      "final_pass_gate": true,
+      "stage_b_distinctiveness": "PASS",
+      "calibrated_trajectory": [
+        {
+          "round": "calibrated_pre_fix",
+          "score": 85,
+          "fact_gate": "MINOR_NUANCE",
+          "pass_gate": false
+        },
+        {
+          "round": "recert_r1",
+          "score": 91,
+          "fact_gate": "CLEAN",
+          "pass_gate": true
+        }
+      ],
+      "final_critique": "A strong 'how far' answer covering finance and currency (Monceaux 1602, the remission of arrears, the reserve), agriculture, infrastructure (Bradley, Briare), Laffemas's manufactures and overseas trade, then a real paragraph of limits (exemptions, rising indirect taxes, the paulette, rentiers, and the post-1610 dissipation). The niche details checked out: the écu raised to 65 sous, the états de prévoyance and états au vrai, and the 1601 grain export. The script credits peace and harvests as well as policy. The opening is slightly convoluted, the 'blueprint for Colbert' claim is a touch teleological, and the parenthetical density costs some readability."
+    },
+    {
+      "essay_id": "q12-d",
+      "question": 12,
+      "line": "D",
+      "cohort_original": "expansion_variant",
+      "status": "archived",
+      "original_neon_score": 95,
+      "round1_uncalibrated_claude_score": 81,
+      "calibrated_pre_fix_score": null,
+      "final_calibrated_claude_score": null,
+      "final_components": null,
+      "final_fact_gate": null,
+      "final_pass_gate": false,
+      "stage_b_distinctiveness": "ARCHIVED",
+      "calibrated_trajectory": [],
+      "final_critique": null
+    }
+  ]
+}

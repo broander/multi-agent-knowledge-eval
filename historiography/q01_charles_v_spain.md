@@ -2,11 +2,13 @@
 
 **Prompt:** *1. Define the policy of the Emperor Charles V. in Spain.*\
 **Paper:** British Civil Service Open Competitive Examination — *General Modern History (1.), Period III (A.D. 1521–1715)*\
-**Certified First-Class Answers:**
-* **Line A (Baseline — 93/100):** [general_modern_history_period_iii_answers.md#question-1](../general_modern_history_period_iii_answers.md#question-1)
-* **Line B (Variant B — 93/100):** [general_modern_history_period_iii_variants.md#q1-b](../general_modern_history_period_iii_variants.md#q1-b)
-* **Line C (Variant C — 92/100):** [general_modern_history_period_iii_variants.md#q1-c](../general_modern_history_period_iii_variants.md#q1-c)
-* **Line D (Variant D — 94/100):** [general_modern_history_period_iii_variants.md#q1-d](../general_modern_history_period_iii_variants.md#q1-d)
+**Certified Standalone First-Class Answers (Dual-Model Blind Verified):**
+* **Line A (Baseline — Blind Claude 92/100 PASS; Original Neon 93/100):** [general_modern_history_period_iii_answers.md#question-1](../general_modern_history_period_iii_answers.md#question-1)
+* **Line B (Variant B — Blind Claude 91/100 PASS; Original Neon 93/100):** [general_modern_history_period_iii_variants.md#q1-b](../general_modern_history_period_iii_variants.md#q1-b)
+
+**Archived Specialist Probes (Preserved as Historiographical Threads — Not Standalone Exam Essays):**
+* **Line C (Archived Probe — Blind Claude 87/100; Original Neon 92/100):** [archive/archived_specialist_variants.md#q1-c](../archive/archived_specialist_variants.md#q1-c)
+* **Line D (Archived Probe — Blind Claude 83/100; Original Neon 94/100):** [archive/archived_specialist_variants.md#q1-d](../archive/archived_specialist_variants.md#q1-d)
 
 ---
 
@@ -16,8 +18,8 @@
 | :--- | :--- | :--- | :--- |
 | **Line A (Baseline)** | *Chronological-pragmatic imperial partnership:* foreign alienation (1517–1520) matured into Hispanized governance trading Castilian stability and prestige for taxes and troops. | Royal learning curve & dynastic statecraft across an absentee reign. | Chièvres/Croÿ, Valladolid (1518) vs. Santiago–La Coruña (1520), *Comuneros*/*Germanías*, Cobos & Tavera, 1538 Cortes of Toledo, polysynodial councils, *Mudéjares* → *Moriscos* (1525–1526), Tunis/Algiers. |
 | **Line B (Variant B)** | *Composite monarchy & constitutional dualism:* Charles preserved Aragonese *pactismo* while co-opting Castilian elites, inadvertently shifting imperial gravity onto Castile. | Structural constitutional asymmetry (*monarquía compuesta*) and ideological shift. | Aragon/Catalonia/Valencia *fueros* & Monzón Cortes (1528–1552), 1520 Valencia proxy oath vs. 1528 personal oath, 1538 *sisa* bargain, inherited vs. newly created councils, Alfonso de Valdés (*Diálogo de Mercurio y Carón*), 1555–1556 abdication. |
-| **Line C (Variant C)** | *Fiscal-military & transatlantic silver complex:* Castile and the Indies were mobilized into a transnational cash-and-credit machine at steep long-term economic cost. | Political economy, sovereign debt, bullion inflows, and imperial resource extraction. | 1536 *encabezamiento general*, *Mesta* vs. clothiers, 1552 Madrid cloth-export ban & 1555 Valladolid protests (repealed 1558), *asientos*/*juros* (Fuggers/Welsers), *Casa de Contratación*, Potosí (1545), *audiencias* (1527/1542), New Laws (1542/1545), Valladolid Debate (1550–1551). |
-| **Line D (Variant D)** | *Ideological-confessional policy & Mediterranean crusade:* Spain was forged into the confessional spearhead of *Christianitas*—moving from Erasmian universalism toward *patronato real*, *Morisco* management, Barbary crusade, and Inquisitorial orthodoxy. | Imperial ideology, confessional homogenization, royal *regalismo*, and the Ibero-African frontier. | Gattinara & Alfonso de Valdés, Manrique & 1527 Valladolid Assembly, Adrian VI’s 1523 *patronato real*, 1525–1526 Valencia/Aragon *Mudéjar* conversions vs. 1526 Granada 40-year suspension (80,000-ducat *servicio*), Malta/Tripoli (1530), Tunis (1535), Algiers (1541), Juan de Vergara (1533), Silíceo’s 1547 Toledo *limpieza de sangre* statute (backed by Philip II, 1556), Spanish Tridentine theologians. |
+| **Line C (Archived Probe)** | *Fiscal-military & transatlantic silver complex:* Castile and the Indies were mobilized into a transnational cash-and-credit machine at steep long-term economic cost. | Political economy, sovereign debt, bullion inflows, and imperial resource extraction. | 1536 *encabezamiento general*, *Mesta* vs. clothiers, 1552 Madrid cloth-export ban & 1555 Valladolid protests (repealed 1558), *asientos*/*juros* (Fuggers/Welsers), *Casa de Contratación*, Potosí (1545), *audiencias* (1527/1542), New Laws (1542/1545), Valladolid Debate (1550–1551). |
+| **Line D (Archived Probe)** | *Ideological-confessional policy & Mediterranean crusade:* Spain was forged into the confessional spearhead of *Christianitas*—moving from Erasmian universalism toward *patronato real*, *Morisco* management, Barbary crusade, and Inquisitorial orthodoxy. | Imperial ideology, confessional homogenization, royal *regalismo*, and the Ibero-African frontier. | Gattinara & Alfonso de Valdés, Manrique & 1527 Valladolid Assembly, Adrian VI’s 1523 *patronato real*, 1525–1526 Valencia/Aragon *Mudéjar* conversions vs. 1526 Granada 40-year suspension (80,000-ducat *servicio*), Malta/Tripoli (1530), Tunis (1535), Algiers (1541), Juan de Vergara (1533), Silíceo’s 1547 Toledo *limpieza de sangre* statute (backed by Philip II, 1556), Spanish Tridentine theologians. |
 
 ---
 
@@ -70,7 +72,9 @@ This line reflects the mid-to-late twentieth-century structural revolution in ea
 
 ---
 
-## Line C (Variant C): The Fiscal-Military & Transatlantic Silver Complex
+## Line C (Archived Specialist Probe): The Fiscal-Military & Transatlantic Silver Complex
+
+> **Corpus Status — Archived Specialist Probe:** Retired to archive after blind cross-model review (peaked at 89/100 across 4 passes): pressing Spain’s constitutional settlement, religious policy, Castilian finance, and the Indies under one fiscal lens repeatedly compressed non-fiscal motives and exceeded 30-minute prose density. Best deployed as a major analytical strand inside a broader Q1 answer rather than standalone. Archived commit-`3be6602` draft: [archive/archived_specialist_variants.md#q1-c](../archive/archived_specialist_variants.md#q1-c).
 
 ### Summary of the Approach
 Line C defines Charles V’s Spanish policy through **political economy and transatlantic empire-building**. It argues that imperial liquidity drove domestic policy: Castilian *servicios*, papal crusading grants (*cruzada*, *subsidio* tied to Tunis and Algiers), the 1536 *encabezamiento general*, favoritism toward the *Mesta*, the self-defeating 1552 Madrid cloth-export ban (contested at Valladolid in 1555 and repealed by 1558), short-term foreign *asientos* (Fuggers, Welsers, Genoese), and domestic *juros* turned Castile into Christendom’s financial engine while entrenching inflation, industrial vulnerability, and the 1557 bankruptcy. Overseas, it traces royal efforts to bring private *conquistador* enterprise under bureaucratic and moral control (*Casa de Contratación*, Council of the Indies, *audiencias*, viceroyalties, New Laws of 1542, Valladolid Debate of 1550–1551), tempered by the pragmatic 1545 revocation of the hereditary *encomienda* ban after Gonzalo Pizarro’s revolt.
@@ -96,7 +100,9 @@ This interpretation is rooted in twentieth-century economic and *Annales* histor
 
 ---
 
-## Line D (Variant D): Ideological-Confessional Policy & the Mediterranean Crusade
+## Line D (Archived Specialist Probe): Ideological-Confessional Policy & the Mediterranean Crusade
+
+> **Corpus Status — Archived Specialist Probe:** Retired to archive after blind cross-model review (77 → 83/100): focusing predominantly on Erasmianism, the Inquisition, and Mediterranean crusade leaves Castilian governance, Cortes bargaining, and finance too compressed to stand alone on 'define the policy in Spain.' Archived commit-`3be6602` draft: [archive/archived_specialist_variants.md#q1-d](../archive/archived_specialist_variants.md#q1-d).
 
 ### Summary of the Approach
 Line D isolates the **religious, ideological, and Mediterranean-crusading dimension** that lines A–C treat only in passing. It traces how Charles V’s Spanish policy evolved from **Mercurino di Gattinara’s** and **Alfonso de Valdés’s** cosmopolitan Erasmian *monarchia universalis* (temporarily sheltered by Inquisitor General **Alonso Manrique** at the **1527 Valladolid Assembly**) into assertive crown church control (**Pope Adrian VI’s 1523 grant of universal *patronato real***), forced conversion of Valencian and Aragonese *Mudéjares* (**1525–1526**) balanced against pragmatic fiscal deferral at **Granada (1526: forty-year suspension for an 80,000-ducat *servicio*)**, Mediterranean crusade against **Hayreddin Barbarossa** (Malta/Tripoli to the Knights of St. John 1530, Tunis 1535, storm-shattered Algiers 1541, later losses of Tripoli 1551 and Bougie 1555), and tightening domestic orthodoxy (**Juan de Vergara’s** 1533 arrest, **Archbishop Juan Martínez Silíceo’s 1547 Toledo *limpieza de sangre* statute** later backed by Philip II in 1556, and Spanish theologians at Trent).

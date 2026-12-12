@@ -2,11 +2,11 @@
 
 **Prompt:** *4. In what sense is it true that Luther exercised a conservative influence?*\
 **Paper:** British Civil Service Open Competitive Examination — *General Modern History (1.), Period III (A.D. 1521–1715)*\
-**Certified First-Class Answers:**
-* **Line A (Baseline — 95/100):** [general_modern_history_period_iii_answers.md#question-4](../general_modern_history_period_iii_answers.md#question-4)
-* **Line B (Variant B — 92/100):** [general_modern_history_period_iii_variants.md#q4-b](../general_modern_history_period_iii_variants.md#q4-b)
-* **Line C (Variant C — 92/100):** [general_modern_history_period_iii_variants.md#q4-c](../general_modern_history_period_iii_variants.md#q4-c)
-* **Line D (Variant D — 93/100):** [general_modern_history_period_iii_variants.md#q4-d](../general_modern_history_period_iii_variants.md#q4-d)
+**Certified Standalone First-Class Answers (Dual-Model Blind Verified):**
+* **Line A (Baseline — Blind Claude 93/100 PASS; Original Neon 95/100):** [general_modern_history_period_iii_answers.md#question-4](../general_modern_history_period_iii_answers.md#question-4)
+* **Line B (Variant B — Blind Claude 92/100 PASS; Original Neon 92/100):** [general_modern_history_period_iii_variants.md#q4-b](../general_modern_history_period_iii_variants.md#q4-b)
+* **Line C (Variant C — Blind Claude 92/100 PASS; Original Neon 92/100):** [general_modern_history_period_iii_variants.md#q4-c](../general_modern_history_period_iii_variants.md#q4-c)
+* **Line D (Variant D — Blind Claude 93/100 PASS; Original Neon 93/100):** [general_modern_history_period_iii_variants.md#q4-d](../general_modern_history_period_iii_variants.md#q4-d)
 
 ---
 

@@ -11,32 +11,33 @@ Starting from a photograph of a late-nineteenth/early-twentieth-century **Britis
 
 | Artifact | Path | Size / Scope | Certification Status |
 | :--- | :--- | :--- | :--- |
-| **Baseline Answers Volume** | [general_modern_history_period_iii_answers.md](general_modern_history_period_iii_answers.md) | 237 lines; **12 essays** (Q1–Q12), indexed; 574–678 prose words (Q3: 431 prose words + regional political rough map) | **12/12 PASS** (91–95/100; mean **92.58**) |
-| **Substantive Variants Volume** | [general_modern_history_period_iii_variants.md](general_modern_history_period_iii_variants.md) | 625 lines; **36 essays** (23 initial + 13 expansion), indexed; 535–643 prose words (Q3: `q3-b` 430 words + pass-corridor map; `q3-c` 411 words + regime/conquest-ring map) | **36/36 PASS** (90–96/100; mean **92.58**) |
-| **Historiography Directory Index** | [historiography/index.md](historiography/index.md) | 22 lines; master index of all 12 prompts, approach counts (3–5 lines per question), and file links | **CERTIFIED CLEAN** (14/14 links verified) |
-| **Per-Question Historiography Guides** | `historiography/q01_*.md` – `q12_*.md` (12 files) | 101–149 lines each; summarizes all **48 certified approaches** (4 lines each for Q1–Q2, Q4–Q6, Q8–Q12; 3 lines + 3 distinct maps for Q3; 5 lines for Q7), validity/caveats, scholarly genealogies, verified primary & secondary citations, and exact essay anchors | **12/12 CERTIFIED CLEAN** (48/48 essay links verified; 62/62 across all 13 `historiography/*.md` files, 0 errors) |
+| **Baseline Answers Volume** | [general_modern_history_period_iii_answers.md](general_modern_history_period_iii_answers.md) | **12 essays** (Q1–Q12), indexed; 574–678 prose words (Q3: 431 prose words + regional political rough map) | **12/12 Dual-Certified PASS** (Blind `claude-fable-5-2` **90–93**, mean **91.83**; 0 errors) |
+| **Substantive Variants Volume** | [general_modern_history_period_iii_variants.md](general_modern_history_period_iii_variants.md) | **23 active standalone variants**, indexed; 524–635 prose words (Q3: `q3-b` 436 words + pass-corridor map; `q3-c` 421 words + regime/conquest-ring map) | **23/23 Dual-Certified PASS** (Blind `claude-fable-5-2` **90–93**, mean **91.13**; 100% Stage B `gemini-4-neon-xhigh` Distinctiveness PASS) |
+| **Archived Specialist Probes** | [archive/archived_specialist_variants.md](archive/archived_specialist_variants.md) | **13 retired specialist probes** preserved verbatim at commit `3be6602` (`q1-c`, `q1-d`, `q2-d`, `q5-d`, `q6-d`, `q7-d`, `q7-e`, `q8-d`, `q9-c`, `q9-d`, `q10-b`, `q10-d`, `q12-d`) with archival rationale & score history | Preserved for transparency; scholarly threads retained in `historiography/` |
+| **Historiography Directory Index** | [historiography/index.md](historiography/index.md) | Master index of all 12 prompts, active essay counts, archived probe counts, and file links | **CERTIFIED CLEAN** (all links verified) |
+| **Per-Question Historiography Guides** | `historiography/q01_*.md` – `q12_*.md` (12 files) | Maps all **48 approaches** (35 active standalone + 13 archived specialist threads), validity/caveats, scholarly genealogies, verified primary & secondary citations, and exact links | **12/12 CERTIFIED CLEAN** (all active & archive links verified, 0 errors) |
+| **Cross-Model Blind Benchmark** | [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md) + `benchmark/` | Complete 3-Act empirical record: Round 1 uncalibrated run (`r = −0.305`), 12-essay canary calibration probe, 40-essay re-score, revision trajectories, Stage B catches, [results.json](benchmark/results.json), [results_v2_calibrated.json](benchmark/results_v2_calibrated.json), packet builder, and calibrated runner | **35/35 Active = 100% Blind `claude-fable-5-2` PASS** (mean **91.37**; 224 total live web searches) |
 | **Recommended Reading Guide** | [READING_GUIDE.md](READING_GUIDE.md) | General-reader panoramic gateways, Q1–Q12 *Start Here* / *Go Deeper* roadmap, and six lively primary sources curated strictly from the corpus | Verified against corpus |
-| **Cross-Model Blind Benchmark** | [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md) + `benchmark/` | Complete blind re-scoring of all 48 unmodified essays by Anthropic’s **`claude-fable-5-2`** (`--effort high`, `/tmp` isolated, 20 `WebSearch` checks), consolidated [results.json](benchmark/results.json), [blind_key.json](benchmark/blind_key.json), packet builder, and shell runner | Empirical benchmark (`r = −0.305`; 11/48 Claude ≥90 PASS) |
-| **Repository Overview** | [README.md](README.md) | Executive summary, full 12-question directory, general-reader gateway highlights, verification overview, and benchmark summary | Verified CLEAN against disk |
+| **Repository Overview** | [README.md](README.md) | Executive summary, full 12-question directory with active/archived splits and blind scores, general-reader gateway highlights, and dual-model verification summary | Verified CLEAN against disk |
 
-### Complete Certified Score Ledger (48 First-Class Essays; Overall Mean: **92.58/100**)
+### Final Dual-Model Certified Score Ledger (35 Active Standalone Essays; Mean: **91.37/100** Blind `claude-fable-5-2`)
 
-| Q# | Baseline (Line A) | Variant B | Variant C | Variant D | Variant E | Lines |
-|---:|:---:|:---:|:---:|:---:|:---:|---:|
-| **Q1** | 93 (`#L25`) | 93 (`#L63`) | 92 (`#L76`) | 94 (`#L89`) | — | 4 |
-| **Q2** | 91 (`#L40`) | 92 (`#L106`) | 94 (`#L119`) | 93 (`#L130`) | — | 4 |
-| **Q3** | 93 (`#L57`) | 93 (`#L145`) | 91 (`#L197`) | — | — | 3 |
-| **Q4** | 95 (`#L102`) | 92 (`#L247`) | 92 (`#L260`) | 93 (`#L273`) | — | 4 |
-| **Q5** | 91 (`#L117`) | 91 (`#L290`) | 90 (`#L301`) | 94 (`#L312`) | — | 4 |
-| **Q6** | 93 (`#L132`) | 91 (`#L329`) | 90 (`#L342`) | 94 (`#L355`) | — | 4 |
-| **Q7** | 93 (`#L147`) | 92 (`#L370`) | 91 (`#L383`) | 94 (`#L396`) | 93 (`#L409`) | 5 |
-| **Q8** | 94 (`#L164`) | 92 (`#L426`) | 92 (`#L439`) | 94 (`#L452`) | — | 4 |
-| **Q9** | 92 (`#L179`) | 93 (`#L469`) | 90 (`#L482`) | 95 (`#L493`) | — | 4 |
-| **Q10** | 91 (`#L194`) | 91 (`#L510`) | 92 (`#L523`) | 93 (`#L538`) | — | 4 |
-| **Q11** | 93 (`#L211`) | 92 (`#L553`) | 94 (`#L564`) | 96 (`#L575`) | — | 4 |
-| **Q12** | 92 (`#L226`) | 93 (`#L590`) | 92 (`#L601`) | 95 (`#L614`) | — | 4 |
+*(Scores below are final calibrated blind standalone scores on Anthropic’s **`claude-fable-5-2`** at `--effort high` with zero `SUBSTANTIVE_ERROR`; all 23 active variants additionally passed Stage B read-only `gemini-4-neon-xhigh` distinctiveness & consistency auditing. Archived specialist probes are marked `Arch.` and preserved in [archive/archived_specialist_variants.md](archive/archived_specialist_variants.md).)*
 
-*(Line anchors in column 2 refer to `general_modern_history_period_iii_answers.md`; columns 3–6 refer to `general_modern_history_period_iii_variants.md`.)*
+| Q# | Baseline (Line A) | Variant B | Variant C | Variant D | Variant E | Active / Archived |
+|---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Q1** | **92** (`CLEAN`) | **91** | Arch. (`q1-c`) | Arch. (`q1-d`) | — | 2 / 2 |
+| **Q2** | **92** (`CLEAN`) | **90** | **92** (`CLEAN`) | Arch. (`q2-d`) | — | 3 / 1 |
+| **Q3** | **93** (`CLEAN`) | **91** (`CLEAN`) | **91** (`CLEAN`) | — | — | 3 / 0 |
+| **Q4** | **93** (`CLEAN`) | **92** (`CLEAN`) | **92** (`CLEAN`) | **93** (`CLEAN`) | — | 4 / 0 |
+| **Q5** | **93** (`CLEAN`) | **91** | **92** | Arch. (`q5-d`) | — | 3 / 1 |
+| **Q6** | **91** (`CLEAN`) | **90** (`CLEAN`) | **92** | Arch. (`q6-d`) | — | 3 / 1 |
+| **Q7** | **90** (`CLEAN`) | **91** | **90** (`CLEAN`) | Arch. (`q7-d`) | Arch. (`q7-e`) | 3 / 2 |
+| **Q8** | **92** (`CLEAN`) | **93** (`CLEAN`) | **93** (`CLEAN`) | Arch. (`q8-d`) | — | 3 / 1 |
+| **Q9** | **90** | **91** (`CLEAN`) | Arch. (`q9-c`) | Arch. (`q9-d`) | — | 2 / 2 |
+| **Q10** | **91** (`CLEAN`) | Arch. (`q10-b`) | **90** (`CLEAN`) | Arch. (`q10-d`) | — | 2 / 2 |
+| **Q11** | **92** (`CLEAN`) | **90** (`CLEAN`) | **90** | **90** (`CLEAN`) | — | 4 / 0 |
+| **Q12** | **93** (`CLEAN`) | **90** | **91** (`CLEAN`) | Arch. (`q12-d`) | — | 3 / 1 |
 
 ---
 
@@ -88,11 +89,11 @@ Our reference run executed inside **Google Antigravity** with **`gemini-4-neon-x
 * **Non-blind labels and framing:** Essays were read with explicit headers (`Variant B — ...`, `Variant D — ...`) and coordinator framing (*"newly identified missing major historiographical variants"*), and historiography guides displayed prior numeric scores inline rather than being graded blind.
 * **Shared read-only workspace visibility:** Subagents used the default inherited workspace view so they could cross-check distinctiveness and cross-volume consistency against sibling essays, rather than operating on isolated single-essay payloads.
 
-#### Recommended Improvements for Future Replications
-1. **Two-Tier Blind-First Grading (Cold-Start Standalone Gate Before Distinctiveness):** Never score Criterion 6 (*substantive distinctiveness from sibling answers*) in the same pass as standalone prompt alignment. Our follow-up blind cross-model benchmark ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)) showed that non-blind Criterion-6 grading inflated narrow Phase 4 specialist essays (`93.77` Neon mean vs. `83.15` Blind Claude mean; overall `r = −0.305`). Future runs should pass finished text—stripped of variant headers, scores, and edit notes—through a **brand-new cold-start blind examiner** strictly on standalone prompt coverage first, and evaluate sibling distinctiveness separately.
-2. **Zero-Hint Re-Submission Protocol:** On Round 2+ re-submissions via `send_message`, provide *only* the file path and grading rubric—never summarize which lines were edited or argue why a prior defect is resolved.
-3. **Cross-Model Adversarial Grading & Auditing (Empirically Validated):** Run examiners and bibliographic auditors on a **different frontier model family** from the author to break shared stylistic tastes and correlated knowledge blind spots. In our follow-up `claude-fable-5-2` blind test ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)), cross-model review caught genuine factual and cartographic errors (`q2-d` Marignano, `q3-b` Stans, `q5-d` Estienne, `q9-b` Zulfiqar Khan, `q9-d` Buda *kanunname*, `q11-a` Borromini/Bernini, `q11-c` Lilius, `q12-d` *fermiers*) missed by same-model grading—while also showing why second-model flags must themselves be audited against scholarship to filter false alarms (e.g., Sully’s double-entry bookkeeping rejection).
-4. **Blind Calibration & Canary Controls:** Anonymize baseline vs. variant labels during grading batches, and optionally inject a known flawed "canary" essay or unannotated pair into a batch to verify that examiner strictness has not drifted.
+#### Validated Dual-Model Certification Standard (Implemented in Our V2 Run)
+1. **Two-Stage Dual-Model Gate (Stage A Blind Standalone → Stage B Distinctiveness & Consistency):** Never score Criterion 6 (*distinctiveness*) in the same pass as standalone prompt alignment. Run **Stage A** completely blind on a **different frontier model family** (`claude-fable-5-2`, `--effort high`, `/tmp` isolated, zero filesystem tools) using **cross-question sharding** (strictly at most 1 script per question per call—zero sibling contrast bias!), **additive 5 × 20 component subscores** summed deterministically in code (explicitly decoupled from the UK 0–70+ scale), a hard `fact_gate`, and a fair-play `unconfirmed_by_search` rule. Once essays pass Stage A (≥90 and zero `SUBSTANTIVE_ERROR`), run **Stage B** with read-only sibling auditors (`gemini-4-neon-xhigh`) to guarantee every surviving variant retains a genuinely distinct majority organizing thesis and cross-corpus factual/cartographic consistency.
+2. **Canary Probe Before Full Re-Scoring:** Validate any calibrated rubric on a small cross-question slice (e.g., 12 scripts) embedding 1–2 known-flawed canaries before scaling—verifying that top scripts unlock above 91 while defective/off-prompt canaries still fail decisively (`q2-d` 74, `q9-d` 77 in our run).
+3. **Auto-Archive Non-Standalone Lenses into Historiography:** If a variant cannot clear Stage A (≥90 standalone) and Stage B (majority distinctiveness) simultaneously within 2–3 revision passes, **archive it** (`archive/archived_specialist_variants.md`) and keep its scholarly genealogy and citations inside `historiography/` rather than watering it down into a clone of the baseline.
+4. **Zero-Hint Cold Re-Submission:** Never summarize prior edits or argue why a defect was resolved; submit clean anonymized packets cold on every round.
 5. **Independent Primary-Source & Catalog Check:** Where digitized primary sources or national library catalogs (BnF, WorldCat, DNB, British Library) are queryable, verify exact primary titles, incipits, edition dates, and multi-volume boundaries directly against bibliographic records prior to drafting *and* again independently during auditing.
 
 ---
@@ -217,7 +218,7 @@ def verify_corpus(
     answers_fname="general_modern_history_period_iii_answers.md",
     variants_fname="general_modern_history_period_iii_variants.md",
     expected_baseline=12,
-    expected_variants=36,
+    expected_variants=23,
 ):
     md_files = sorted(
         glob.glob(os.path.join(root_dir, "*.md"))

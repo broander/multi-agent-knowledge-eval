@@ -2,11 +2,11 @@
 
 **Prompt:** *11. Show the influence of the Counter Reformation on the literature, thought, and art of Italy.*\
 **Paper:** British Civil Service Open Competitive Examination — *General Modern History (1.), Period III (A.D. 1521–1715)*\
-**Certified First-Class Answers:**
-* **Line A (Baseline — 93/100):** [general_modern_history_period_iii_answers.md#question-11](../general_modern_history_period_iii_answers.md#question-11)
-* **Line B (Variant B — 92/100):** [general_modern_history_period_iii_variants.md#q11-b](../general_modern_history_period_iii_variants.md#q11-b)
-* **Line C (Variant C — 94/100):** [general_modern_history_period_iii_variants.md#q11-c](../general_modern_history_period_iii_variants.md#q11-c)
-* **Line D (Variant D — 96/100):** [general_modern_history_period_iii_variants.md#q11-d](../general_modern_history_period_iii_variants.md#q11-d)
+**Certified Standalone First-Class Answers (Dual-Model Blind Verified):**
+* **Line A (Baseline — Blind Claude 92/100 PASS; Original Neon 93/100):** [general_modern_history_period_iii_answers.md#question-11](../general_modern_history_period_iii_answers.md#question-11)
+* **Line B (Variant B — Blind Claude 90/100 PASS; Original Neon 92/100):** [general_modern_history_period_iii_variants.md#q11-b](../general_modern_history_period_iii_variants.md#q11-b)
+* **Line C (Variant C — Blind Claude 90/100 PASS; Original Neon 94/100):** [general_modern_history_period_iii_variants.md#q11-c](../general_modern_history_period_iii_variants.md#q11-c)
+* **Line D (Variant D — Blind Claude 90/100 PASS; Original Neon 96/100):** [general_modern_history_period_iii_variants.md#q11-d](../general_modern_history_period_iii_variants.md#q11-d)
 
 ---
 

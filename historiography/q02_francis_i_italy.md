@@ -2,11 +2,13 @@
 
 **Prompt:** *2. Account for the expulsion of Francis I. from Italy.*\
 **Paper:** British Civil Service Open Competitive Examination — *General Modern History (1.), Period III (A.D. 1521–1715)*\
-**Certified First-Class Answers:**
-* **Line A (Baseline — 91/100):** [general_modern_history_period_iii_answers.md#question-2](../general_modern_history_period_iii_answers.md#question-2)
-* **Line B (Variant B — 92/100):** [general_modern_history_period_iii_variants.md#q2-b](../general_modern_history_period_iii_variants.md#q2-b)
-* **Line C (Variant C — 94/100):** [general_modern_history_period_iii_variants.md#q2-c](../general_modern_history_period_iii_variants.md#q2-c)
-* **Line D (Variant D — 93/100):** [general_modern_history_period_iii_variants.md#q2-d](../general_modern_history_period_iii_variants.md#q2-d)
+**Certified Standalone First-Class Answers (Dual-Model Blind Verified):**
+* **Line A (Baseline — Blind Claude 92/100 PASS; Original Neon 91/100):** [general_modern_history_period_iii_answers.md#question-2](../general_modern_history_period_iii_answers.md#question-2)
+* **Line B (Variant B — Blind Claude 90/100 PASS; Original Neon 92/100):** [general_modern_history_period_iii_variants.md#q2-b](../general_modern_history_period_iii_variants.md#q2-b)
+* **Line C (Variant C — Blind Claude 92/100 PASS; Original Neon 94/100):** [general_modern_history_period_iii_variants.md#q2-c](../general_modern_history_period_iii_variants.md#q2-c)
+
+**Archived Specialist Probes (Preserved as Historiographical Threads — Not Standalone Exam Essays):**
+* **Line D (Archived Probe — Blind Claude 74/100; Original Neon 93/100):** [archive/archived_specialist_variants.md#q2-d](../archive/archived_specialist_variants.md#q2-d)
 
 ---
 
@@ -17,7 +19,7 @@
 | **Line A (Baseline)** | *Balanced multi-causal synthesis:* Habsburg encirclement, diplomatic isolation, domestic misjudgment, and Spanish tactical superiority combined across 1521–1544. | Convergence of grand strategy, diplomacy, personal blunders, and early modern firepower. | 1519 Imperial election, Leo X (May 1521), Bourbon’s treason (1523), Prospero Colonna & Spanish arquebusiers at Bicocca (1522), Pavia & Albany detachment (1525), Doria (1528), Landriano/Cambrai (1529), Savoy–Piedmont (1536), Ceresole/Crépy (1544). |
 | **Line B (Variant B)** | *Structural financial, naval, and two-front inferiority:* Valois France lacked the credit, maritime logistics, and frontier depth to match Charles V’s continental-maritime empire. | Asymmetric fiscal credit, sea power, Alpine supply corridors, and two-front territorial exposure. | Fuggers/Antwerp vs. Parisian *rentes sur l’Hôtel de Ville* (Oct 1522), Imperial control of Genoa (1522–1527), Doria’s June–July 1528 galley withdrawal & Barcelona–Genoa lifeline, 1521 Nassau/Sickingen & 1522 English raids, 1544 Champagne/Boulogne negating Ceresole. |
 | **Line C (Variant C)** | *Political failure inside Italy & Habsburg clientage:* Francis alienated Italian elites and squandered diplomatic openings, while Charles V co-opted Italian patriciates into a stable client system. | Intra-Italian diplomacy, local governance, ideology ("Italian liberty"), and dynastic patronage. | Lautrec’s misrule in Milan, Leo X’s Florentine/Ferrara calculus, Savona vs. Genoa alienating Doria, Guicciardini on Cognac (1526) & Cambrai’s betrayal, Nice/Toulon Franco-Ottoman scandal (1543–1544), Bologna settlement (1530: Sforza, Gonzaga, Medici, Doria, Venice). |
-| **Line D (Variant D)** | *The Military Revolution:* entrenched infantry firepower, permanent Spanish *tercios*, and *trace italienne* fortifications neutralized France’s older cavalry–artillery–Swiss-pike triad. | Tactical, organizational, and military-technological asymmetry on battlefield and siege line. | Bicocca earthworks & volley fire (27 Apr 1522), Pavia skirmishing arquebusiers vs. *gendarmes* (24 Feb 1525), 15 Nov 1536 Ordinance of Genoa (*tercios*) vs. faltering 24 July 1534 provincial *légions* (12,000/42,000 arquebusiers), *trace italienne* (Sangallo, Sanmicheli; Naples 1528), Ceresole (14 Apr 1544) checked by Carignano fortress (June 1544) & northern recall. |
+| **Line D (Archived Probe)** | *The Military Revolution:* entrenched infantry firepower, permanent Spanish *tercios*, and *trace italienne* fortifications neutralized France’s older cavalry–artillery–Swiss-pike triad. | Tactical, organizational, and military-technological asymmetry on battlefield and siege line. | Bicocca earthworks & volley fire (27 Apr 1522), Pavia skirmishing arquebusiers vs. *gendarmes* (24 Feb 1525), 15 Nov 1536 Ordinance of Genoa (*tercios*) vs. faltering 24 July 1534 provincial *légions* (12,000/42,000 arquebusiers), *trace italienne* (Sangallo, Sanmicheli; Naples 1528), Ceresole (14 Apr 1544) checked by Carignano fortress (June 1544) & northern recall. |
 
 ---
 
@@ -93,7 +95,9 @@ This line has the oldest pedigree of all—going straight back to **Francesco Gu
 
 ---
 
-## Line D (Variant D): The Military Revolution — Firepower, *Tercios*, and Fortifications
+## Line D (Archived Specialist Probe): The Military Revolution — Firepower, *Tercios*, and Fortifications
+
+> **Corpus Status — Archived Specialist Probe:** Retired to archive after blind cross-model review (canary score 74/100): two pillars (*tercios*, 1536; widespread *trace italienne*, post-1530) post-date the decisive 1521–1529 expulsion, so Military Revolution analysis works best as a tactical strand within a multi-causal or structural Q2 essay. Archived commit-`3be6602` draft: [archive/archived_specialist_variants.md#q2-d](../archive/archived_specialist_variants.md#q2-d).
 
 ### Summary of the Approach
 Line D anchors Francis I’s expulsion squarely on the **battlefield and the siege line**. Whereas early French triumphs (1494–1515) had rested on heavy armored *gendarmes*, mobile bronze artillery, and Swiss pike shock, Imperial-Spanish forces mastered the core pillars of the early modern **Military Revolution**: entrenched arquebusier volley fire breaking Swiss pikes at **Bicocca (27 April 1522)** and slaughtering *gendarmes* in the Mirabello Park at **Pavia (24 February 1525)**; the institutional creation of permanent combined-arms ***tercios*** (**15 November 1536 Ordinance of Genoa**) outmatching Francis I’s faltering **24 July 1534 provincial *légions*** (42,000 intended, 12,000 arquebusiers varying by province); and the rise of ***trace italienne*** bastion fortresses (Sangallo, Sanmicheli), which bogged down Lautrec before Naples (1528) and tied down Enghien’s victorious army before **Carignano** after **Ceresole (14 April 1544)** until northern invasions forced Francis to recall 10,000–12,000 infantry before Crépy.
