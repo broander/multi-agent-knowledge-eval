@@ -1,0 +1,224 @@
+# Replication Brief & Multi-Agent Runbook — Civil Service Modern History Exam Corpus (Period III, 1521–1715)
+
+> **Purpose:** This brief documents **what we built** and specifies the exact **repeatable multi-agent workflow, grading rubric, verification scripts, and quality gates** required for a fresh team of agents to reproduce this corpus from scratch on any comparable historical examination paper.\
+> **Status:** Verified accurate against the completed workspace on disk; preserved as a reusable blueprint (not re-executed).
+
+---
+
+## 1. What We Built (Verified Inventory & Metrics)
+
+Starting from a photograph of a late-nineteenth/early-twentieth-century **British Civil Service Open Competitive Examination** paper—***General Modern History (1.), Period III.—A.D. 1521–1715*** (*"[Six questions and six questions only should be answered.]"*, 12 prompts, 3-hour sitting)—we produced a complete, independently certified scholarly corpus in `civil-service-history-exam/`:
+
+| Artifact | Path | Size / Scope | Certification Status |
+| :--- | :--- | :--- | :--- |
+| **Baseline Answers Volume** | [general_modern_history_period_iii_answers.md](general_modern_history_period_iii_answers.md) | 237 lines; **12 essays** (Q1–Q12), indexed; 574–678 prose words (Q3: 431 prose words + regional political rough map) | **12/12 PASS** (91–95/100; mean **92.58**) |
+| **Substantive Variants Volume** | [general_modern_history_period_iii_variants.md](general_modern_history_period_iii_variants.md) | 625 lines; **36 essays** (23 initial + 13 expansion), indexed; 535–643 prose words (Q3: `q3-b` 430 words + pass-corridor map; `q3-c` 411 words + regime/conquest-ring map) | **36/36 PASS** (90–96/100; mean **92.58**) |
+| **Historiography Directory Index** | [historiography/index.md](historiography/index.md) | 22 lines; master index of all 12 prompts, approach counts (3–5 lines per question), and file links | **CERTIFIED CLEAN** (14/14 links verified) |
+| **Per-Question Historiography Guides** | `historiography/q01_*.md` – `q12_*.md` (12 files) | 101–149 lines each; summarizes all **48 certified approaches** (4 lines each for Q1–Q2, Q4–Q6, Q8–Q12; 3 lines + 3 distinct maps for Q3; 5 lines for Q7), validity/caveats, scholarly genealogies, verified primary & secondary citations, and exact essay anchors | **12/12 CERTIFIED CLEAN** (48/48 essay links verified; 62/62 across all 13 `historiography/*.md` files, 0 errors) |
+| **Recommended Reading Guide** | [READING_GUIDE.md](READING_GUIDE.md) | General-reader panoramic gateways, Q1–Q12 *Start Here* / *Go Deeper* roadmap, and six lively primary sources curated strictly from the corpus | Verified against corpus |
+| **Repository Overview** | [README.md](README.md) | Executive summary, full 12-question directory, general-reader gateway highlights, and verification overview | Verified CLEAN against disk |
+
+### Complete Certified Score Ledger (48 First-Class Essays; Overall Mean: **92.58/100**)
+
+| Q# | Baseline (Line A) | Variant B | Variant C | Variant D | Variant E | Lines |
+|---:|:---:|:---:|:---:|:---:|:---:|---:|
+| **Q1** | 93 (`#L25`) | 93 (`#L63`) | 92 (`#L76`) | 94 (`#L89`) | — | 4 |
+| **Q2** | 91 (`#L40`) | 92 (`#L106`) | 94 (`#L119`) | 93 (`#L130`) | — | 4 |
+| **Q3** | 93 (`#L57`) | 93 (`#L145`) | 91 (`#L197`) | — | — | 3 |
+| **Q4** | 95 (`#L102`) | 92 (`#L247`) | 92 (`#L260`) | 93 (`#L273`) | — | 4 |
+| **Q5** | 91 (`#L117`) | 91 (`#L290`) | 90 (`#L301`) | 94 (`#L312`) | — | 4 |
+| **Q6** | 93 (`#L132`) | 91 (`#L329`) | 90 (`#L342`) | 94 (`#L355`) | — | 4 |
+| **Q7** | 93 (`#L147`) | 92 (`#L370`) | 91 (`#L383`) | 94 (`#L396`) | 93 (`#L409`) | 5 |
+| **Q8** | 94 (`#L164`) | 92 (`#L426`) | 92 (`#L439`) | 94 (`#L452`) | — | 4 |
+| **Q9** | 92 (`#L179`) | 93 (`#L469`) | 90 (`#L482`) | 95 (`#L493`) | — | 4 |
+| **Q10** | 91 (`#L194`) | 91 (`#L510`) | 92 (`#L523`) | 93 (`#L538`) | — | 4 |
+| **Q11** | 93 (`#L211`) | 92 (`#L553`) | 94 (`#L564`) | 96 (`#L575`) | — | 4 |
+| **Q12** | 92 (`#L226`) | 93 (`#L590`) | 92 (`#L601`) | 95 (`#L614`) | — | 4 |
+
+*(Line anchors in column 2 refer to `general_modern_history_period_iii_answers.md`; columns 3–6 refer to `general_modern_history_period_iii_variants.md`.)*
+
+---
+
+## 2. Multi-Agent Architecture & Independence Rules
+
+To prevent self-grading bias and bibliography hallucinations, separate **authorship** strictly from **examination and auditing**:
+
+1. **Coordinator / Author Agent (1 instance; full read/write/shell/web tools):**
+   * Transcribes prompts, calibrates exam rubric, performs pre-drafting web verification of tricky facts/citations, drafts and revises essays and historiography guides, runs deterministic Python verification scripts, and performs atomic merges only *after* certification.
+2. **Independent Examiner Subagent Type (`history-examiner`, defined once via `define_subagent`):**
+   * **Strict Sandbox:** `EnableWriteTools: false` (read-only file inspection + web search for independent verification + messaging back to Coordinator). Examiners **never** edit files directly.
+   * **Persona & Mandate:** Senior British Civil Service Class I / Oxford Final Honour School Examiner. Ruthlessly grades every script out of 100 against six formal criteria; rejects any essay scoring `< 90/100` or containing *any* factual, chronological, geographical, map, or distinctiveness error.
+3. **Sharded Subagent Topology (7 subagent instances total, reused across rounds via `send_message`):**
+   * **1 Baseline Examiner:** Audits all 12 baseline answers end-to-end.
+   * **4 Sharded Variant Examiners (Q1–Q3, Q4–Q6, Q7–Q9, Q10–Q12):** Grade variants in parallel. **Reuse these exact 4 subagents** during Phase 4 expansion so each retains full cross-essay memory of Baseline + Variants B–C when checking distinctiveness and cross-volume factual consistency.
+   * **2 Sharded Historiography & Bibliography Auditors (Q1–Q6; Q7–Q12 + `index.md`):** Independently verify every primary/secondary author, exact title/subtitle, publication year, volume count, historiographical characterization, essay fidelity, and `#L...` anchor against external scholarly catalogs and the certified essay files. **Reuse these exact 2 auditors** during Phase 4 updates.
+4. **Reactive Coordination:** Launch parallel subagents and end the turn to wait reactively for incoming reports—never poll in a loop.
+
+---
+
+## 3. End-to-End Replication Protocol (6 Phases)
+
+### Phase 0 — Transcription, Exam-Rubric Calibration & Workspace Setup
+1. **Transcribe every prompt verbatim** from the source exam paper (preserving original spelling, punctuation, and rubric line, e.g., *"Six questions and six questions only should be answered"*).
+2. **Calibrate expected length to the historical exam format:**
+   * A 3-hour British Civil Service paper requiring 6 answers grants **~30 minutes per essay**, corresponding in fluent examination handwriting to **~400–700 words** (target sweet spot: **~535–650 prose words**, or **~410–440 prose words + hand-drawn rough ASCII map** when a question requires a map).
+   * Explicitly avoid essay-mill bloat (>750 words) and superficial bulleted outlines.
+3. **Create a clean workspace directory** (with a `historiography/` subdirectory and a scratch staging area for uncertified drafts).
+
+### Phase 1 — Baseline First-Class Suite + Adversarial Grading Loop
+1. **Draft all 12 baseline answers** (`answers.md`), beginning with a clickable Markdown **Index of Questions** linked to explicit HTML anchors (`<a id="question-1"></a>` … `<a id="question-12"></a>`).
+   * Each baseline essay should establish the classic, balanced, comprehensive First-Class synthesis for its prompt.
+2. **Verify tricky primary dates/facts via web search** before submitting to the examiner.
+3. **Run the Adversarial Rejection/Rewrite Loop:**
+   * Send `answers.md` to the **Baseline Examiner**.
+   * **Throw out or surgically rewrite every answer marked `REJECT` (<90/100 or any factual/scope flaw).**
+   * Re-submit until **12/12 answers score ≥ 90/100 PASS with zero flaws**. Record every final numeric score in a score ledger.
+
+### Phase 2 — Substantive Variants Suite + Sharded Multi-Examiner Loop
+1. **Design an orthogonal variant matrix** for every prompt before writing:
+   * Each variant must adopt a **genuinely distinct historiographical thesis, causal hierarchy, or analytical framework** (e.g., constitutional dualism vs. fiscal-military political economy; Pieter Geyl military geography vs. Habsburg accommodation & Barrier diplomacy; De Sanctis constriction vs. Wittkower Baroque revitalization)—**never** a stylistic paraphrase of the baseline.
+   * For map/geography questions (like Q3), every variant must pair its fresh analytical framing with a **genuinely distinct rough map conception** (e.g., strategic Alpine-pass corridors rather than simple political adjacency).
+2. **Draft variants** (`variants.md`) with a nested Index pointing to explicit anchors (`<a id="q1-b"></a>`, `<a id="q1-c"></a>`, etc.), respecting the same 30-minute word envelope.
+3. **Dispatch in parallel to the 4 Sharded Variant Examiners** (3 questions per examiner).
+4. **Iterate Reject → Rewrite → Re-Grade** until **100% of variants pass at ≥ 90/100** with zero factual, chronological, cartographic, or distinctness defects.
+   * *Cross-Volume Sync Rule:* Whenever a variant audit uncovers a sharper primary-source nuance affecting a baseline answer (e.g., an exact treaty date or primary chronology), sync `answers.md` cleanly so no essay contradicts another across the corpus.
+
+### Phase 3 — Per-Question Historiographical Guides + Multi-Round Bibliographic Audit
+1. **Pre-verify bibliographies via web search** before drafting guides—checking exact author names, exact book/article titles & subtitles, original-language vs. English translation publication years, multi-volume counts/spans, and primary document dates.
+2. **Create one Markdown file per question** (`historiography/q01_*.md` … `q12_*.md`) plus a master [historiography/index.md](historiography/index.md), using a uniform structure for every guide:
+   * Header with verbatim prompt, exam paper title, and clickable relative links (`../answers.md#question-1`, `../variants.md#q1-b`) to every certified answer (showing exact certified score).
+   * **Comparative Summary Table** (Approach | Governing Thesis | Analytical Axis / Verdict | Signature Evidence).
+   * **Dedicated Section per Approach (Line A, Line B, Line C, …):**
+     * *Summary of the Approach*
+     * *Why This Approach Is Valid* (including examination trade-offs/caveats)
+     * *Historiographical Context* (scholarly genealogy)
+     * *Major Authorities* split explicitly into **Primary** and **Secondary**
+   * **Synthesis: How the Approaches Fit Together**
+3. **Run the Automated Link & Anchor Checker** (Section 6) to verify that **every** cross-file Markdown link resolves to an existing file and exact `<a id="..."></a>` anchor.
+4. **Dispatch to the 2 Sharded Independent Historiography & Bibliography Auditors** (Q1–Q6; Q7–Q12 + `index.md`).
+5. **Apply every Critical, Major, Moderate, and Minor fix** and re-audit (Rounds 2–3 as needed) until **100% of files are certified CLEAN**.
+
+### Phase 4 — Historiographical Gap Audit & Expansion Pass
+1. **Read all 12 completed historiographical guides holistically** to identify any **genuinely major, canonical historiographical school** missing from any question—while strictly refusing to invent artificial or redundant filler.
+   * *In our run, this surfaced 13 major missing schools* (1 each for Q1–Q6 and Q8–Q12, including a 3rd distinct map for Q3, plus 2 orthogonal missing schools for Q7: the Baltic-commercial *Dominium Maris Baltici* school and Eva Österberg's bottom-up peasant "interaction model").
+2. **Use a Staging Scratch File (`scratch/new_major_variants_draft.md`):**
+   * Draft all newly identified variants into the staging file first—**do not touch the certified `variants.md`** until every new draft passes independent grading.
+   * Pre-verify tricky historical details via web search; verify prose word counts programmatically.
+3. **Grade via the same 4 Sharded Variant Examiners** (reused via `send_message`). Reject, fix, and re-grade until **100% of new variants pass at ≥ 90/100**.
+4. **Atomic Merge & Line-Anchor Remap:**
+   * Merge all certified new variants into `variants.md` programmatically (updating the top Index and inserting each essay cleanly under its question section).
+   * Programmatically extract the **new exact `<a id="..."></a>` line numbers for every variant** (since inserting earlier variants shifts all downstream line numbers!).
+5. **Pre-verify every new primary/secondary citation**, update `historiography/index.md` and all affected `q01`–`q12` guides (refreshing **every** shifted `#L...` anchor, comparative matrix row, approach section, bibliography, and synthesis), run the link/anchor validator, and re-audit through the **same 2 Independent Auditors** until **100% CLEAN**.
+
+### Phase 5 — Reading Roadmap & Final Integrity Verification
+1. **Distill a readability-first reading guide strictly from the verified corpus:**
+   * Start with high-craft general-reader panoramic gateways covering multiple questions simultaneously, followed by a topic-by-topic *Start Here (General Reader)* → *Go Deeper (Scholarly Classics)* progression and vivid primary sources.
+2. **Run a final automated integrity sweep** checking every file path, internal index anchor across both essay volumes, and every cross-file relative Markdown link and `#anchor` across the entire repository (must exit with `Errors: 0`). *(If local line-number `file://#L...` links were used during IDE drafting, convert all links to portable relative Markdown `#anchor` links before pushing to GitHub.)*
+
+---
+
+## 4. Grading Rubric & Exit Gates
+
+### Essay Examination Rubric (6 Criteria; Strictly ≥ 90/100 to PASS)
+1. **Prompt Fidelity & Scope Discipline:** Directly answers every clause and verb of the prompt (*Define*, *Account for*, *Trace*, *How far*, *To what extent*) within exact geographical/chronological boundaries (e.g., strictly the German Habsburg *Erblande* up to 1618 in Q10; strictly 1521 Switzerland without 1524/1526/1536 anachronisms in Q3).
+2. **Thesis Clarity & Analytical Architecture:** Opens with a sharp governing argument and sustains cohesive argumentative prose (no bulleted essay dumps).
+3. **Factual, Chronological & Cartographic Precision (Zero-Error Gate):** Zero wrong dates, misattributed offices/treaties, causal inversions, or broken map adjacencies. *Any confirmed factual error triggers automatic REJECT regardless of prose elegance.*
+4. **Interpretive Balance & Counter-Evidence:** Even strong revisionist theses must fairly handle major counter-evidence and state clear analytical caveats.
+5. **30-Minute Exam Pacing:** Realistic handwritten exam envelope (**~535–650 prose-word sweet spot within a ~400–700 hard ceiling**; ~410–440 prose words + legible rough map for map questions).
+6. **Substantive Distinctiveness (Variants Only):** Must embody a genuinely different historiographical school or explanatory axis from the baseline and sibling variants—never a reskinned paraphrase.
+
+### Historiography Audit Exit Gate (`CLEAN` Required on Every File)
+1. **Bibliographic Accuracy:** Exact author, title/subtitle, original vs. translation publication year, exact volume/part count, and exact scope of multi-volume series.
+2. **Essay & Score Fidelity:** 100% faithful summaries, zero stale cross-references, exact certified numeric scores, and exact `#L...` anchor lines.
+3. **Historiographical Accuracy:** Accurate characterization of each scholar's actual argument (never inverting a scholar's thesis or conflating rival schools).
+
+---
+
+## 5. High-Value Pitfalls Caught in Practice (Checklist for Future Agents)
+
+Future agent teams should proactively guard against these exact failure modes caught during our independent audits:
+* **Phantom or Conflated Primary Sources:** Do not assume founding charters exist without checking (e.g., Francis I's 1530 *Lecteurs Royaux* had treasury *mandements de paiement*, not a formal charter; there was no 1624 universal Roman Index—only a Congregation decree condemning Marino's *L'Adone*; Paul IV's 1559 Index was titled *Index auctorum et librorum*, not *Index Librorum Prohibitorum*; *Actas de las Cortes de Castilla* begin in 1563, not under Charles V).
+* **Multi-Volume Scope Traps:** Always verify *which years* a published archival series or multi-volume work actually covers (e.g., Gachard's *Correspondance de Philippe II* stops in 1577 before Parma; Jedin Vol. 3 covers 1547–1552, not Paul IV; *Svenska Riksdagsakter* Vols. I–IV stop at 1598; *Grazer Nuntiatur* published Bands 3–5 cover Porzia only to 1602; Tschudi's *Chronicon* stops at 1470).
+* **Inverted Scholarly Theses & Chapter Misattributions:** Verify what a famous scholar *actually argued* and *which chapter* they wrote in edited volumes (e.g., Benedetto Croce polemicized *against* Baroque rehabilitation; Muzaffar Alam broke with Irfan Habib's impoverishment thesis; E. I. Kouri stopped at 1560 in Grell's *Scandinavian Reformation* while Ingun Montgomery wrote the post-1560 chapter; Thomas Kaufmann's 2017 *Luther's Jews* translates *Luthers Juden* [2014], not *Luthers "Judenschriften"* [2011]).
+* **Subtle Chronological & Technical Inversions:** Watch for compressed timelines (e.g., John III's July 1569 noble privileges preceded the Dec 1570 Stettin ransom; Rudolf II's Imperial Nunciature sat in Prague 1583–1612, not Vienna; Akbar's 1579 *Mahzar* proclaimed him *Sultan-i Adil / Imam-i Adil* above any *mujtahid*; Henri Estienne's 1562 Latin Sextus Empiricus was printed in Geneva, not Paris; *laboureurs* and *manouvriers* were opposite rural classes; the Little Ice Age was already severe in the 1590s).
+* **Shifted Line Anchors After Merges:** Whenever inserting new variants into a single compiled Markdown file, **always** re-extract and update every downstream `#L...` anchor programmatically and verify with a script.
+* **ASCII Map Geometry:** Check every cardinal direction (N/S/E/W), every neighbor pair, and ensure foreign/unacquired territories never sit inside subject-territory legend brackets.
+
+---
+
+## 6. Drop-In Automated Verification Scripts
+
+Run these deterministic Python checks after every drafting, merge, or historiography edit pass:
+
+### A. Prose Word-Count Checker (Stripping Headings & ASCII Map Blocks)
+```python
+import re
+
+def check_word_counts(md_path):
+    with open(md_path, "r", encoding="utf-8") as fh:
+        txt = fh.read()
+    parts = re.split(r'(<a id="[^"]+"></a>)', txt)
+    for i in range(1, len(parts), 2):
+        aid = re.search(r'id="([^"]+)"', parts[i]).group(1)
+        body = parts[i + 1].split("\n---\n")[0]
+        fence = chr(96) * 3
+        prose_only = re.sub(rf'{fence}text.*?{fence}', '', body, flags=re.S)
+        prose_lines = [l for l in prose_only.splitlines() if not l.strip().startswith("#")]
+        print(f"{aid:12s}: {len(' '.join(prose_lines).split()):3d} prose words")
+```
+
+### B. Full Corpus Cross-File Relative Link & Anchor Validator
+```python
+import os, re, glob
+
+def verify_corpus(
+    root_dir,
+    answers_fname="general_modern_history_period_iii_answers.md",
+    variants_fname="general_modern_history_period_iii_variants.md",
+    expected_baseline=12,
+    expected_variants=36,
+):
+    md_files = sorted(
+        glob.glob(os.path.join(root_dir, "*.md"))
+        + glob.glob(os.path.join(root_dir, "historiography", "*.md"))
+    )
+    link_re = re.compile(r'\[([^\]]+)\]\(([^)\s]+)\)')
+    errors, checked = 0, 0
+
+    for f in md_files:
+        with open(f, "r", encoding="utf-8") as fh:
+            content = fh.read()
+        cur_dir = os.path.dirname(f)
+        for m in link_re.finditer(content):
+            href = m.group(2)
+            if href.startswith(("http://", "https://", "mailto:")):
+                continue
+            checked += 1
+            if href.startswith("#"):
+                target_path, frag = f, href[1:]
+            else:
+                rel_part, _, frag = href.partition("#")
+                target_path = os.path.normpath(os.path.join(cur_dir, rel_part))
+            if not os.path.exists(target_path):
+                print(f"MISSING FILE in {os.path.relpath(f, root_dir)}: {href}")
+                errors += 1
+                continue
+            if frag:
+                with open(target_path, "r", encoding="utf-8") as tf:
+                    target_txt = tf.read()
+                if f'id="{frag}"' not in target_txt:
+                    print(f"MISSING ANCHOR in {os.path.relpath(f, root_dir)}: {href}")
+                    errors += 1
+
+    for fname, count in [(answers_fname, expected_baseline), (variants_fname, expected_variants)]:
+        with open(os.path.join(root_dir, fname), "r", encoding="utf-8") as fh:
+            txt = fh.read()
+        aids = set(re.findall(r'<a id="([^"]+)"></a>', txt))
+        ilinks = re.findall(r'\]\(#([^)]+)\)', txt)
+        if len(ilinks) != count or set(ilinks) != aids:
+            print(f"INTERNAL LINK MISMATCH in {fname}: links={len(ilinks)}, anchors={len(aids)}")
+            errors += 1
+
+    print(f"Checked {len(md_files)} markdown files ({checked} relative/internal links). Errors: {errors}")
+    return errors == 0
+```
