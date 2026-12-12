@@ -73,6 +73,27 @@ Our reference run executed inside **Google Antigravity** with **`gemini-4-neon-x
 * **Do not downgrade examiners or bibliographic auditors to a weaker/faster model.** Catching multi-volume archival scope errors (e.g., Gachard stopping in 1577, Jedin Vol. 3 vs. Vol. 4, *Grazer Nuntiatur* Bands 3–5 stopping in 1602), subtle historical inversions, and ASCII map topology bugs required frontier-level reasoning paired with live web search.
 * **Independence via context isolation (or optional cross-model review):** Even with a single frontier model (`Model: inherit`), isolated subagent contexts, strict `EnableWriteTools: false` sandboxing, and independent web verification reliably caught dozens of subtle flaws. Future teams may optionally assign a *different* frontier model to the examiners/auditors for cross-model adversarial diversity.
 
+### Examiner Independence, Anti-Pollution Controls & Future Improvements
+
+#### What Prevented Examiner Pollution in This Run
+* **Fresh, isolated conversation contexts:** Every subagent started cleanly via `invoke_subagent` without access to the coordinator's drafting history, reasoning traces, discarded outlines, or pre-drafting web searches.
+* **Strict read-only tool sandbox:** The `history-examiner` subagent type was configured with `EnableWriteTools: false`, `EnableMCPTools: false`, and `EnableSubagentTools: false`, preventing examiners from editing files or sharing scratch artifacts with the author.
+* **Sharded separation with zero peer crosstalk:** Baseline grading (1 examiner), Variant grading (4 sharded examiners), and Historiography auditing (2 sharded auditors) ran in separate contexts and never communicated with one another.
+* **Independent live external verification & hard zero-flaw gate:** Examiners and auditors ran their own independent web searches against external historical and library records under a strict `≥90/100` zero-error rule. Empirically, this had genuine adversarial bite: in Phase 4 Round 1, examiners rejected **12 of 13** newly drafted variants; in Phase 3 Round 1, auditors rejected **all 12** initial historiography guides—and even caught brand-new errors introduced *during* Round 1 edits on Round 2 (e.g., Jedin Vol. 3 vs. Vol. 4 and *Regimini universalis* in `q06`, and Campanella's 1836 Lugano Italian re-translation vs. Edmondo Solmi's 1904 edition in `q11`).
+
+#### Honest Limitations & Residual Contamination Vectors in This Run
+* **Same underlying model family (`gemini-4-neon-xhigh`):** Author and examiners inherited the exact same model, sharing training priors, stylistic preferences, and potential blind spots (no cross-model adversarial check).
+* **Multi-round subagent reuse with fix-summary prompts (anchoring risk):** After a Round 1 `REJECT`, the coordinator re-messaged the *same* examiner with a summary of edits made. While this preserved cross-essay memory and ensured every flagged error was verified, listing edits in the re-submission prompt risks **anchoring / confirmation bias**—nudging the reviewer toward checking a list rather than conducting a cold re-read.
+* **Non-blind labels and framing:** Essays were read with explicit headers (`Variant B — ...`, `Variant D — ...`) and coordinator framing (*"newly identified missing major historiographical variants"*), and historiography guides displayed prior numeric scores inline rather than being graded blind.
+* **Shared read-only workspace visibility:** Subagents used the default inherited workspace view so they could cross-check distinctiveness and cross-volume consistency against sibling essays, rather than operating on isolated single-essay payloads.
+
+#### Recommended Improvements for Future Replications
+1. **Two-Tier Grading (Persistent Fix-Checker + Cold-Start Blind Final Gate):** Retain persistent sharded examiners for iterative Round 1→2 defect verification and Criterion 6 distinctiveness checks, then pass the finished text—stripped of variant headers, scores, and edit notes—to a **brand-new cold-start blind examiner** that sees *only* the raw exam prompt and essay prose for final sign-off.
+2. **Zero-Hint Re-Submission Protocol:** On Round 2+ re-submissions via `send_message`, provide *only* the file path and grading rubric—never summarize which lines were edited or argue why a prior defect is resolved.
+3. **Cross-Model Adversarial Grading & Auditing:** Run examiners and bibliographic auditors on a **different frontier model family** from the author to break shared stylistic tastes and correlated knowledge blind spots.
+4. **Blind Calibration & Canary Controls:** Anonymize baseline vs. variant labels during grading batches, and optionally inject a known flawed "canary" essay or unannotated pair into a batch to verify that examiner strictness has not drifted.
+5. **Independent Primary-Source & Catalog Check:** Where digitized primary sources or national library catalogs (BnF, WorldCat, DNB, British Library) are queryable, verify exact primary titles, incipits, edition dates, and multi-volume boundaries directly against bibliographic records prior to drafting *and* again independently during auditing.
+
 ---
 
 ## 3. End-to-End Replication Protocol (6 Phases)
