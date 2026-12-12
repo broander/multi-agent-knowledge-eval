@@ -16,6 +16,7 @@ A complete, dual-model blind-examined and bibliographically audited scholarly co
 * **Cross-Model Blind Benchmark & Calibration Report** ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)) — full 3-Act empirical record documenting Round 1 blind cross-model failure analysis (`r = −0.305`), psychometric rubric calibration via canary probes, targeted rewrites/archiving, Stage B distinctiveness catches, and final 35/35 certification, backed by raw JSON datasets and harnesses in `benchmark/`.
 * **Recommended Reading Guide** ([READING_GUIDE.md](READING_GUIDE.md)) — curated directly from the corpus, starting with six high-craft general-reader panoramic histories and progressing topic by topic (Q1–Q12) from accessible overviews to classic monographs and lively primary sources.
 * **Multi-Agent Replication Runbook** ([REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)) — full dual-model methodology, calibrated 5×20 standalone grading rubric, Stage B distinctiveness protocol, failure-mode checklist, and automated verification scripts.
+* **Generalized Domain-Agnostic Architecture** ([ARCHITECTURE.md](ARCHITECTURE.md)) — reusable architectural summary abstracting the four-layer corpus model, cross-question blind evaluation, canary psychometric calibration, Dual-Gate certification pattern, and domain adaptation matrix for other academic and analytical fields.
 
 ---
 
@@ -24,6 +25,7 @@ A complete, dual-model blind-examined and bibliographically audited scholarly co
 ```text
 civil-service-history-exam/
 ├── README.md                                       # This overview
+├── ARCHITECTURE.md                                 # Generalized domain-agnostic architecture for other fields
 ├── CROSS_MODEL_BENCHMARK.md                        # 3-Act blind Claude vs. Neon benchmark & certification report
 ├── READING_GUIDE.md                                # General-reader & topic-by-topic reading roadmap
 ├── REPLICATION_BRIEF.md                            # Complete dual-model multi-agent workflow & verification runbook
