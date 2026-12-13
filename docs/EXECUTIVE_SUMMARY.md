@@ -24,8 +24,8 @@ When we tested those exact same 48 essays **blindly** with a completely differen
 
 ## Final Results
 
-* **35 active essays** ([12 main answers](general_modern_history_period_iii_answers.md) + [23 distinct alternative viewpoints](general_modern_history_period_iii_variants.md)) passed every blind quality check (averaging **91.4/100**), passed originality checks, and had **zero confirmed factual errors**.
-* **13 narrow drafts** are preserved transparently in an [archive](archive/archived_specialist_variants.md), alongside [12 verified topic guides](historiography/index.md) and a [curated reading guide](READING_GUIDE.md).
+* **35 active essays** ([12 main answers](../corpus/general_modern_history_period_iii_answers.md) + [23 distinct alternative viewpoints](../corpus/general_modern_history_period_iii_variants.md)) passed every blind quality check (averaging **91.4/100**), passed originality checks, and had **zero confirmed factual errors**.
+* **13 narrow drafts** are preserved transparently in an [archive](../corpus/archive/archived_specialist_variants.md), alongside [12 verified topic guides](../corpus/historiography/index.md) and a [curated reading guide](../corpus/READING_GUIDE.md).
 * **Total outside verification cost:** **USD 30.93** across **224 live web fact-checks**—about **USD 0.88 per finished essay**.
 * *(Honest caveat: Everything was written and checked by two AI model families under human direction; no panel of human historians has graded the final essays yet.)*
 
@@ -50,4 +50,4 @@ The real takeaway isn't about 16th-century Europe—it's a reusable playbook for
 * **Literature Gaps, Scaling Up & Persuasive Synthesis Roadmap:** [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md)
 * **Complete Benchmark Numbers & 48-Essay Trajectories:** [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)
 * **Step-by-Step Replication Runbook:** [REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)
-* **Repository Overview:** [README.md](README.md)
+* **Repository Overview:** [README.md](../README.md)

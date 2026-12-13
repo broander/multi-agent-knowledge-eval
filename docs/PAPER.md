@@ -2,7 +2,7 @@
 
 **Applied AI Research Technical Report**
 **Testbed:** *British Civil Service Open Competitive Examination — General Modern History (1.), Period III (A.D. 1521–1715)*
-**Artifacts & Reproducibility:** [ARCHITECTURE.md](ARCHITECTURE.md) · [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md) · [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md) · [benchmark/results.json](benchmark/results.json) · [benchmark/results_v2_calibrated.json](benchmark/results_v2_calibrated.json)
+**Artifacts & Reproducibility:** [ARCHITECTURE.md](ARCHITECTURE.md) · [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md) · [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md) · [benchmark/results.json](../benchmark/results.json) · [benchmark/results_v2_calibrated.json](../benchmark/results_v2_calibrated.json)
 
 ---
 
@@ -77,14 +77,14 @@ Under same-family subagent examination, **48/48 essays (100%)** scored ≥90/100
 To test whether the 48/48 pass rate reflected genuine quality or intra-family echo-chamber effects, we executed a three-act cross-model experiment using **100% pure `claude-fable-5-2`** (`--effort high`) for all blind grading, paired with live `WebSearch` tool execution (`claude-haiku-5-5`).
 
 ### Act I — Uncalibrated Blind Cross-Model Audit (V1 Harness)
-We built a strict zero-leakage harness ([build_blind_packets.py](benchmark/build_blind_packets.py), [run_blind_eval.sh](benchmark/run_blind_eval.sh)):
+We built a strict zero-leakage harness ([build_blind_packets.py](../benchmark/build_blind_packets.py), [run_blind_eval.sh](../benchmark/run_blind_eval.sh)):
 * **Process & Workspace Isolation:** Stateless CLI subprocesses (`--safe-mode`, `--no-session-persistence`, `--strict-mcp-config`, zero filesystem tools) executed inside `/tmp`, completely outside the repository tree.
 * **Double-Blind Anonymization:** Stripped all Baseline/Variant headings, interpretive labels, prior scores, and Q3 map subtitles, shuffling candidates within each question into 4 question-range shards (`Q1–Q3`, `Q4–Q6`, `Q7–Q9`, `Q10–Q12`).
 
 ### Act II — Psychometric Rubric Calibration & Canary Validation (V2 Harness)
 Act I exposed both real content flaws and three structural measurement defects in our V1 prompt/harness: *(a)* **British Honours scale collision** (70 = First Class, compressing strong scripts to 88–91); *(b)* **listwise sibling contrast** from placing all 3–5 variants for a question inside one judge prompt (inducing winner-take-all spread); and *(c)* **holistic ceiling aversion** on a single 0–100 integer.
 
-Our V2 calibrated harness ([run_calibrated_eval.sh](benchmark/run_calibrated_eval.sh)) made four targeted interventions:
+Our V2 calibrated harness ([run_calibrated_eval.sh](../benchmark/run_calibrated_eval.sh)) made four targeted interventions:
 1. **Cross-Question Sharding (`≤1` Script per Prompt per Call):** Completely removed sibling scripts from the judge's context window so every script was evaluated strictly standalone.
 2. **Deterministic `5 × 20` Additive Rubric:** Replaced holistic grading with five orthogonal 0–20 integer components summed deterministically—`prompt_coverage`, `thesis_and_analysis`, `factual_and_map_precision`, `evidence_and_balance`, and `exam_craft_and_pacing`—with explicit top-band descriptors (`18–20` = solid-to-outstanding First Class).
 3. **Hard Verification Gate (`fact_gate`):** Added a categorical enum (`CLEAN` / `MINOR_NUANCE` / `SUBSTANTIVE_ERROR`) backed by `verified_errors`; any `SUBSTANTIVE_ERROR` failed automatically regardless of score.
@@ -97,7 +97,7 @@ Enforcing the **Standalone Completeness Invariant** (every active essay must sta
 1. Immediately archived 8 narrow Phase 4 probes that could not reasonably support standalone answers.
 2. Re-scored the remaining 40 active essays on the calibrated V2 harness, then ran bounded targeted revision loops (Rounds 1–4) addressing concrete verified factual, chronological, map, scope, and parenthetical-density defects.
 3. Ran a **Stage B Sibling-Aware Read-Only Distinctiveness & Consistency Audit** (two parallel `gemini-4-neon-xhigh` read-only auditors reviewing all active scripts per question *side by side*) specifically to detect baseline convergence, cross-essay inconsistencies, and diagram or Markdown errors invisible to single-script blind grading.
-4. Retired any remaining probe that hit an irreconcilable Stage A vs. Stage B trade-off or rewrite cap cleanly into [archive/archived_specialist_variants.md](archive/archived_specialist_variants.md), preserving all 48 scholarly lines and verified citations inside `historiography/`.
+4. Retired any remaining probe that hit an irreconcilable Stage A vs. Stage B trade-off or rewrite cap cleanly into [archive/archived_specialist_variants.md](../corpus/archive/archived_specialist_variants.md), preserving all 48 scholarly lines and verified citations inside `historiography/`.
 
 ---
 
@@ -105,7 +105,7 @@ Enforcing the **Standalone Completeness Invariant** (every active essay must sta
 
 ### 5.1 Severe Intra-Family vs. Cross-Family Divergence (RQ1)
 
-Table 1 reports complete cohort trajectories from commit `3be6602` through final Dual-Gate certification (all values computed directly from [benchmark/results.json](benchmark/results.json) and [benchmark/results_v2_calibrated.json](benchmark/results_v2_calibrated.json)):
+Table 1 reports complete cohort trajectories from commit `3be6602` through final Dual-Gate certification (all values computed directly from [benchmark/results.json](../benchmark/results.json) and [benchmark/results_v2_calibrated.json](../benchmark/results_v2_calibrated.json)):
 
 | Cohort | Initial `n` | Orig. Neon Mean | R1 Blind Claude Mean | Mean Delta (R1 − Neon) | R1 ≥90 Pass | Pre-Fix V2 ≥90 Pass | Final Active `n` | Archived `n` (%) | Final Active Mean |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -233,9 +233,9 @@ Every empirical claim, score, component mean, search count, and cost figure in t
 * **Literature Comparison, Scaling Blueprint & Persuasive-Synthesis Roadmap:** [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md)
 * **Plain-English Overview:** [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md)
 * **Detailed 3-Act Empirical Benchmark & 48-Essay Trajectory Table:** [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)
-* **Raw Structured Evaluation Datasets:** [benchmark/results.json](benchmark/results.json) (Act I) and [benchmark/results_v2_calibrated.json](benchmark/results_v2_calibrated.json) (Acts II–III)
-* **Executable Blind Harnesses:** [benchmark/build_blind_packets.py](benchmark/build_blind_packets.py), [benchmark/run_blind_eval.sh](benchmark/run_blind_eval.sh), [benchmark/run_calibrated_eval.sh](benchmark/run_calibrated_eval.sh)
-* **Dual-Certified Corpus & Archive:** [general_modern_history_period_iii_answers.md](general_modern_history_period_iii_answers.md) (12 Baselines), [general_modern_history_period_iii_variants.md](general_modern_history_period_iii_variants.md) (23 Variants), [archive/archived_specialist_variants.md](archive/archived_specialist_variants.md) (13 Archived Probes), and [historiography/index.md](historiography/index.md) (12 Verified Literature Guides)
+* **Raw Structured Evaluation Datasets:** [benchmark/results.json](../benchmark/results.json) (Act I) and [benchmark/results_v2_calibrated.json](../benchmark/results_v2_calibrated.json) (Acts II–III)
+* **Executable Blind Harnesses:** [benchmark/build_blind_packets.py](../benchmark/build_blind_packets.py), [benchmark/run_blind_eval.sh](../benchmark/run_blind_eval.sh), [benchmark/run_calibrated_eval.sh](../benchmark/run_calibrated_eval.sh)
+* **Dual-Certified Corpus & Archive:** [general_modern_history_period_iii_answers.md](../corpus/general_modern_history_period_iii_answers.md) (12 Baselines), [general_modern_history_period_iii_variants.md](../corpus/general_modern_history_period_iii_variants.md) (23 Variants), [archive/archived_specialist_variants.md](../corpus/archive/archived_specialist_variants.md) (13 Archived Probes), and [historiography/index.md](../corpus/historiography/index.md) (12 Verified Literature Guides)
 * **Step-by-Step Replication Runbook:** [REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)
 
 ---

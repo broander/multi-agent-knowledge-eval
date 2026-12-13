@@ -173,9 +173,9 @@ def main():
     parser.add_argument("--seed", type=int, default=42, help="Random seed for shuffling.")
     args = parser.parse_args()
 
-    answers_path = os.path.join(args.repo_root, "general_modern_history_period_iii_answers.md")
-    variants_path = os.path.join(args.repo_root, "general_modern_history_period_iii_variants.md")
-    archive_path = os.path.join(args.repo_root, "archive", "archived_specialist_variants.md")
+    answers_path = os.path.join(args.repo_root, "corpus", "general_modern_history_period_iii_answers.md")
+    variants_path = os.path.join(args.repo_root, "corpus", "general_modern_history_period_iii_variants.md")
+    archive_path = os.path.join(args.repo_root, "corpus", "archive", "archived_specialist_variants.md")
 
     prompts, base_essays = parse_baselines(answers_path)
     var_essays = parse_variants(variants_path)
