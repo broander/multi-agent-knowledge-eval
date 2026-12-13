@@ -46,6 +46,7 @@ The real takeaway isn't about 16th-century Europe—it's a reusable playbook for
 
 * **Full Technical Paper:** [PAPER.md](PAPER.md)
 * **Reusable Architecture Blueprint (for Other Fields):** [ARCHITECTURE.md](ARCHITECTURE.md)
+* **Practical Process Outline & Checklist (for New Projects):** [PLAYBOOK_CHECKLIST.md](PLAYBOOK_CHECKLIST.md)
 * **Literature Gaps, Scaling Up & Persuasive Synthesis Roadmap:** [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md)
 * **Complete Benchmark Numbers & 48-Essay Trajectories:** [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)
 * **Step-by-Step Replication Runbook:** [REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)

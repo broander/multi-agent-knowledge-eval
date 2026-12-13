@@ -6,6 +6,7 @@
 
 ### Quick Navigation
 * **Want the 2-Minute Plain-English Summary?** Start with [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md) (jargon-free overview of what we built, what went wrong, what fixed it, and why it generalizes).
+* **Building a New AI Synthesis / Persuasion Project?** Copy the step-by-step operational checklist (including commonly missed traps) in [PLAYBOOK_CHECKLIST.md](PLAYBOOK_CHECKLIST.md).
 * **Here for Applied AI / Evaluation Research?** Read the short paper ([PAPER.md](PAPER.md)), the generalized **Six-Gate Content-CI** blueprint ([ARCHITECTURE.md](ARCHITECTURE.md)), the literature comparison & scaling/persuasion roadmap ([RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md)), the full 3-Act empirical report ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)), and the runnable harnesses & JSON datasets in `benchmark/`.
 * **Here for Early Modern European History?** Start with the 12 baseline essays ([answers](general_modern_history_period_iii_answers.md)), 23 distinct variant essays ([variants](general_modern_history_period_iii_variants.md)), 12 per-question historiographical guides ([historiography/index.md](historiography/index.md)), or the general-reader book guide ([READING_GUIDE.md](READING_GUIDE.md)).
 
@@ -54,6 +55,7 @@ civil-service-history-exam/
 ├── EXECUTIVE_SUMMARY.md                            # Plain-English, jargon-free 2-minute executive summary
 ├── PAPER.md                                        # Short applied AI research paper: literature, results & roadmap
 ├── ARCHITECTURE.md                                 # Generalized Six-Gate Content-CI architecture for other fields
+├── PLAYBOOK_CHECKLIST.md                           # Practical 6-phase outline & checklist for new synthesis/persuasion projects
 ├── RESEARCH_ROADMAP.md                             # 2023–2026 literature gaps, large-scale design & persuasion gates
 ├── CROSS_MODEL_BENCHMARK.md                        # 3-Act blind Claude vs. Neon benchmark & certification report
 ├── REPLICATION_BRIEF.md                            # Step-by-step dual-model multi-agent workflow & verification runbook
