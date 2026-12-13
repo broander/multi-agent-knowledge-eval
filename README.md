@@ -19,7 +19,7 @@ Across 48 initial generated essays, 224 live tool-augmented verification searche
 * **Rubric Calibration via Decomposed Scoring & Canary Controls:** Diagnoses and resolves **holistic ceiling compression** (an artificial 91/100 cap caused by scale collision) by replacing single-integer grading with a deterministic **`5 × 20` decomposed additive rubric**, a hard tool-verified **`fact_gate`**, a fair-play `unconfirmed_by_search` rule, and **stratified canary validation** (positive anchors + negative controls) before scaling re-evaluation ([run_calibrated_eval.sh](benchmark/run_calibrated_eval.sh)).
 * **Quality–Diversity Dual-Gate Optimization (Preventing Mode Collapse):** Iterative refinement against a blind standalone reward/judge model induces **baseline convergence** (diverse variants drifting into paraphrases of the canonical answer). Pairing **Stage A (blind standalone quality & factual gating)** with **Stage B (sibling-aware semantic distinctiveness & cross-corpus consistency auditing)**—plus bounded rewrite caps and principled archiving of Pareto-dominated probes—solves the trade-off cleanly ([ARCHITECTURE.md](ARCHITECTURE.md)).
 * **Tool-Augmented Verification & Citation Grounding:** Integrates live web retrieval into both blind evaluation (`fact_gate`) and bibliographic auditing, catching subtle date, attribution, and edition hallucinations across primary and secondary sources.
-* **Reproducible Evaluation Provenance:** Publishes complete machine-readable score trajectories ([results.json](benchmark/results.json), [results_v2_calibrated.json](benchmark/results_v2_calibrated.json)), anonymization keys, runnable evaluation harnesses, a domain-agnostic systems blueprint ([ARCHITECTURE.md](ARCHITECTURE.md)), and a step-by-step replication protocol ([REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)).
+* **Reproducible Evaluation Provenance:** Publishes a concise technical paper ([PAPER.md](PAPER.md)), complete machine-readable score trajectories ([results.json](benchmark/results.json), [results_v2_calibrated.json](benchmark/results_v2_calibrated.json)), anonymization keys, runnable evaluation harnesses, a generalized **Six-Gate Content-CI** systems blueprint ([ARCHITECTURE.md](ARCHITECTURE.md)), and a step-by-step replication protocol ([REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)).
 
 ---
 
@@ -35,7 +35,8 @@ Using the 12-prompt examination paper (*Period III.—A.D. 1521–1715*; origina
 * **Cross-Model Blind Benchmark & Calibration Report** ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)) — full 3-Act empirical record documenting Round 1 blind cross-model failure analysis (`r = −0.305`), psychometric rubric calibration via canary probes, targeted rewrites/archiving, Stage B distinctiveness catches, and final 35/35 certification, backed by raw JSON datasets and harnesses in `benchmark/`.
 * **Recommended Reading Guide** ([READING_GUIDE.md](READING_GUIDE.md)) — curated directly from the corpus, starting with six high-craft general-reader panoramic histories and progressing topic by topic (Q1–Q12) from accessible overviews to classic monographs and lively primary sources.
 * **Multi-Agent Replication Runbook** ([REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)) — full dual-model methodology, calibrated 5×20 standalone grading rubric, Stage B distinctiveness protocol, failure-mode checklist, and automated verification scripts.
-* **Generalized Domain-Agnostic Architecture** ([ARCHITECTURE.md](ARCHITECTURE.md)) — reusable architectural summary abstracting the four-layer corpus model, cross-question blind evaluation, canary psychometric calibration, Dual-Gate certification pattern, and domain adaptation matrix for other academic and analytical fields.
+* **Short Applied AI Research Paper** ([PAPER.md](PAPER.md)) — concise technical report synthesizing our experimental design, empirical cohort/component/cost results, Six-Gate Content-CI generalization, and seven actionable recommendations for future exercises.
+* **Generalized Domain-Agnostic Architecture** ([ARCHITECTURE.md](ARCHITECTURE.md)) — reusable systems blueprint generalizing the exam, prompt selection, adaptive compute budgeting, and decoupled scoring passes into a **Six-Gate Content-CI Control Plane** applicable across academic, legal, policy, and engineering domains.
 
 ---
 
@@ -44,7 +45,8 @@ Using the 12-prompt examination paper (*Period III.—A.D. 1521–1715*; origina
 ```text
 civil-service-history-exam/
 ├── README.md                                       # This overview
-├── ARCHITECTURE.md                                 # Generalized domain-agnostic architecture for other fields
+├── PAPER.md                                        # Short applied AI research paper: results, generalization & playbook
+├── ARCHITECTURE.md                                 # Generalized Six-Gate Content-CI architecture for other fields
 ├── CROSS_MODEL_BENCHMARK.md                        # 3-Act blind Claude vs. Neon benchmark & certification report
 ├── READING_GUIDE.md                                # General-reader & topic-by-topic reading roadmap
 ├── REPLICATION_BRIEF.md                            # Complete dual-model multi-agent workflow & verification runbook
