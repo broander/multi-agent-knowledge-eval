@@ -2,7 +2,7 @@
 
 **Applied AI Research Technical Report**
 **Testbed:** *British Civil Service Open Competitive Examination — General Modern History (1.), Period III (A.D. 1521–1715)*
-**Artifacts & Reproducibility:** [ARCHITECTURE.md](ARCHITECTURE.md) · [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md) · [benchmark/results.json](benchmark/results.json) · [benchmark/results_v2_calibrated.json](benchmark/results_v2_calibrated.json)
+**Artifacts & Reproducibility:** [ARCHITECTURE.md](ARCHITECTURE.md) · [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md) · [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md) · [benchmark/results.json](benchmark/results.json) · [benchmark/results_v2_calibrated.json](benchmark/results_v2_calibrated.json)
 
 ---
 
@@ -31,7 +31,28 @@ This study asks three concrete research questions:
 
 ---
 
-## 2. Experimental Testbed & Initial Corpus Generation
+## 2. Related Literature
+
+Our experimental findings and architectural design sit at the intersection of five active research streams from 2023–2026:
+
+### 2.1 LLM-as-a-Judge Biases, Structured Rubrics & Judge Juries
+Self-preference bias (SPB)—the tendency of LLM judges to recognize and favor generations from their own model or family—was established quantitatively by Panickssery, Bowman, & Feng (NeurIPS 2024), who showed linear correlation between self-recognition and self-favoritism. Subsequent work by Pombal, Rei, & Martins (*Self-Preference Bias in Rubric-Based Evaluation of Large Language Models*) demonstrated that SPB persists even under rubric-guided scoring unless actively mitigated through cross-family selection, blind anonymization, and isolated negative constraints. To curb single-judge bias and cost, Verga et al. (2024, `arXiv:2404.18796`) introduced **Panel of LLM Evaluators (PoLL)**, showing that juries of smaller models across disjoint families outperform single frontier judges while cutting costs substantially. Meanwhile, **JudgeBench** (Tan et al., 2024, `arXiv:2410.12784`) revealed that top frontier judges still struggle near chance on subtle factual and multi-step reasoning flaws, motivating our canary-calibration gate. On rubric construction itself, **Rubrics as Rewards (RaR)** (Gunjal et al., 2025, `arXiv:2507.17746`) formalized instance-specific checklist rubrics for non-verifiable domains, while **RubricBench** (Zhang et al., 2026, `arXiv:2603.01562`) uncovered a substantial capability gap in models' ability to author objective rubrics autonomously compared with human-guided standards.
+
+### 2.2 Tool-Augmented Long-Form Fact Verification
+Long-form factuality evaluation evolved from static atomic-claim checking in **FActScore** (Min et al., EMNLP 2023) to live search-augmented verification in **SAFE / LongFact** (Wei et al., NeurIPS 2024). Two critical refinements directly echo our own harness design: **VeriScore** (Song, Kim, & Iyyer, EMNLP 2024) isolated strictly *verifiable* claims so subjective or nuanced scholarly prose is not unfairly penalized (parallel to our `unconfirmed_by_search` fair-play buffer), while **Claimify** (Metropolitansky & Larson, ACL 2025) addressed claim-boundary extraction errors that corrupt downstream search. To resolve high multi-call latency, **VeriFastScore** (Rajendhran et al., 2025, `arXiv:2505.16973`) distilled decomposition and verification into fast single-pass open-weight models.
+
+### 2.3 Quality–Diversity Optimization & Multi-Agent Debate Failure Modes
+Standard single-objective optimization induces **mode collapse** in synthetic text corpora. **Quality-Diversity through AI Feedback (QDAIF)** (Bradley et al., ICLR 2024, `arXiv:2310.12103`) adapted MAP-Elites archives to qualitative text domains, maintaining elite candidates across explicit behavioral niches—a formal precursor to our Stage B distinctiveness audit and Archive Layer. Equally relevant, recent evaluations of **Multi-Agent Debate (MAD)** show that naive peer-to-peer debate frequently *degrades* factual accuracy: Yao et al. (2025, `arXiv:2509.23055`) quantified inter-agent sycophancy and **Disagreement Collapse Rate (DCR)**, while Wynn, Satija, & Hadfield (2025, `arXiv:2509.05396`) demonstrated that stronger models yield to persuasive yet flawed peers. Our architecture explicitly avoids unconstrained peer debate in favor of isolated, non-interacting blind verification followed by read-only cross-corpus auditing.
+
+### 2.4 Statistical Scaling, Human Calibration & Psychometrics
+At larger scales, three statistical frameworks bridge the gap between cheap LLM proxies and scarce human annotations: **Prediction-Powered Inference (PPI)** (Angelopoulos et al., *Science*, 2023) combines small gold human samples with large proxy-scored corpora to yield provably valid confidence intervals; **Alt-Test** (Calderon, Reichart, & Dror, ACL) and **AltRA-Test** (Omar et al., 2026) test statistically whether an LLM judge preserves human inter-annotator agreement sufficiently to substitute for human raters (showing LLMs often fail on subjective tasks); and **ATLAS** (Li et al., ICML) uses **Item Response Theory (IRT)** and Fisher-information adaptive testing to cut evaluation items by up to 90% while preserving ranking fidelity.
+
+### 2.5 Style Fidelity, Reader Personas, Persuasion & Epistemic Calibration
+Extending evaluation from factual exposition to **persuasive knowledge synthesis** engages an emerging 2025–2026 literature: **WritingBench** (Wu et al., 2025) benchmarks naturalness and domain style fidelity; **KalshiBench** (2025, `arXiv:2512.16030`) documents systematic overconfidence in frontier LLMs' epistemic calibration; **SPIRIT** (2026) and **Beyond Cooperative Simulators** (2026, `arXiv:2605.12894`) show that naive demographic persona prompts yield unrealistically agreeable "yes-man" simulators unless grounded in psychological incentives and realistic friction; **Belief Cascades** (2026, `arXiv:2608.25152`) highlights the importance of multi-turn stance durability across agent networks; and **LLM Persuasion Is in the Eye of the Evaluation** (2026, `arXiv:2610.10232`) reveals weak cross-method agreement (`ρ = 0.25`) across automated persuasion evaluators, underscoring why human calibration remains indispensable for subjective persuasion metrics.
+
+---
+
+## 3. Experimental Testbed & Initial Corpus Generation
 
 We selected a demanding, high-specificity historical benchmark: a late-nineteenth/early-twentieth-century **British Civil Service Open Competitive Examination** paper (*General Modern History (1.), Period III.—A.D. 1521–1715*; 12 prompts spanning Spain, Italy, Switzerland, the German Reformation, Renaissance France, the Papacy, Sweden, the Low Countries, Ottoman–Mughal comparison, Habsburg Austria, Counter-Reformation Italy, and Henry IV's France; originally 6 of 12 answered in 3 hours).
 
@@ -51,7 +72,7 @@ Under same-family subagent examination, **48/48 essays (100%)** scored ≥90/100
 
 ---
 
-## 3. Evaluation Methodology: Isolation, Calibration & Dual-Gate Certification
+## 4. Evaluation Methodology: Isolation, Calibration & Dual-Gate Certification
 
 To test whether the 48/48 pass rate reflected genuine quality or intra-family echo-chamber effects, we executed a three-act cross-model experiment using **100% pure `claude-fable-5-2`** (`--effort high`) for all blind grading, paired with live `WebSearch` tool execution (`claude-haiku-5-5`).
 
@@ -80,9 +101,9 @@ Enforcing the **Standalone Completeness Invariant** (every active essay must sta
 
 ---
 
-## 4. Empirical Results
+## 5. Empirical Results
 
-### 4.1 Severe Intra-Family vs. Cross-Family Divergence (RQ1)
+### 5.1 Severe Intra-Family vs. Cross-Family Divergence (RQ1)
 
 Table 1 reports complete cohort trajectories from commit `3be6602` through final Dual-Gate certification (all values computed directly from [benchmark/results.json](benchmark/results.json) and [benchmark/results_v2_calibrated.json](benchmark/results_v2_calibrated.json)):
 
@@ -98,14 +119,14 @@ Three empirical patterns stand out immediately:
 2. **The Specialist Gap-Filler Trap:** Phase 4 expansion variants were rated *best* by the same-family judge (**93.85**) yet *worst* by the blind judge (**83.23**, a **−10.62** drop). Because Phase 4 prompts explicitly chased missing historiographical sub-schools, they systematically produced narrow monograph essays that failed prompt-breadth requirements when graded standalone—leading to a **76.9%** archive rate (only `q4-d` [93], `q8-c` [93], and `q11-d` [90] survived, though those three proved genuinely elite).
 3. **Real Factual & Cartographic Errors Caught:** Blind web-verified auditing caught concrete errors missed across multiple same-family passes, including erroneous battle participants (`q2-d` Marignano), misdrawn Swiss map adjacencies (`q3-b`), anachronistic attributions (`q9-b` Zulfiqar Khan; `q11-a` Borromini/Bernini phrasing; `q11-c` Lilius; `q12-d` *fermiers*), and scope drift.
 
-### 4.2 Canary Calibration Unlocked the Ceiling Without Leniency (RQ2)
+### 5.2 Canary Calibration Unlocked the Ceiling Without Leniency (RQ2)
 
 The 12-essay canary probe (`17` web searches, **USD 2.35**) cleanly verified both validity criteria before full re-scoring:
 * **Ceiling Unlocked on Strong Anchors:** Genuine top-tier scripts broke past the old 91 cap (`q12-a` **93**, `q8-a` **92**, `q4-b` **92**, `q6-b` **90**, `q11-d` **90**).
 * **Negative Controls Decisively Suppressed:** Both known-fail canaries scored *lower* than in Round 1—`q2-d` dropped from 83 to **74 (`SUBSTANTIVE_ERROR`)** and `q9-d` dropped from 80 to **77**.
 * **High Discriminative Power in Pre-Fix Re-Scoring:** Across the 40 active scripts re-scored pre-fix (`67` total searches, **USD 9.03**), **10/12 baselines (83.3%)** immediately passed ≥90 with zero rewrites, whereas only **4/23 initial variants (17.4%)** and **1/7 unarchived expansion variants (14.3%)** cleared ≥90—proving the calibrated harness lifted genuine breadth without inflating thin or error-prone variants.
 
-### 4.3 Final Certified Corpus & Residual Component Bottlenecks
+### 5.3 Final Certified Corpus & Residual Component Bottlenecks
 
 After bounded revision and archiving, **35 / 35 active essays (100.0%)** cleared both Stage A (blind `claude-fable-5-2` ≥90 PASS, range **90–93**, mean **91.37**, **26 `CLEAN`**, **9 `MINOR_NUANCE`**, **0 `SUBSTANTIVE_ERROR`**) and Stage B (**23/23 active variants PASS**).
 
@@ -123,7 +144,7 @@ A subtle behavioral insight emerges directly from Table 2: **`exam_craft_and_pac
 
 Equally important, **adaptive portfolio depth (`k_i`) emerged organically** once Dual-Gate standards replaced artificial quotas: 3 questions settled at `k = 2` (Q1, Q9, Q10), 7 questions at `k = 3` (Q2, Q3, Q5, Q6, Q7, Q8, Q12), and 2 high-pluralism questions at `k = 4` (Q4 Luther, Q11 Counter-Reformation Italy).
 
-### 4.4 Stage B Catches: Empirical Proof of the Convergence Trap
+### 5.4 Stage B Catches: Empirical Proof of the Convergence Trap
 
 The Stage B sibling-aware read-only audit (`gemini-4-neon-xhigh`) exposed four critical failure modes that single-script blind grading structurally cannot detect:
 1. **Visual/Spatial Inversion (`q3-c`):** Although `q3-c` cleared Stage A, sibling comparison caught `(Leventina subjs.)` drawn north of `~Alpine Crest~` and `Valais` south—fixed and re-certified blind at **91 `CLEAN`**.
@@ -131,7 +152,7 @@ The Stage B sibling-aware read-only audit (`gemini-4-neon-xhigh`) exposed four c
 3. **The Irreconcilable Dual-Gate Boundary (`q9-c`):** `q9-c` passed Stage A at 91 *only* when its balanced verdict converged on Baseline `q9-a`; when re-sharpened into a genuinely distinct economic-provisioning dichotomy, it fell to 88–89 blind. Retiring `q9-c` to `archive/` cleanly resolved the Pareto trade-off, leaving Q9 with two crisp opposite-pole essays (`q9-a` 90 vs. `q9-b` 91).
 4. **Structural & Rendering Hygiene:** Caught 4 CommonMark Setext heading traps (missing blank lines before `---` rules), 3 index-vs-body title mismatches, and minor cross-essay phrasing inconsistencies.
 
-### 4.5 Compute, Search & Cost Economics
+### 5.5 Compute, Search & Cost Economics
 
 | Phase | Blind Script Evals | Live Web Searches | Pure `claude-fable-5-2` Cost |
 | :--- | :---: | :---: | :---: |
@@ -145,7 +166,7 @@ Across the 35 final certified scripts, **14 (40%)** cleared V2 on Pass 1 (zero r
 
 ---
 
-## 5. Generalizing to a Six-Gate Content-CI Architecture (RQ3)
+## 6. Generalizing to a Six-Gate Content-CI Architecture (RQ3)
 
 The deeper architectural lesson of this study is that **"the exam" is not merely a humanities use case—it is a generalizable control-plane abstraction** for multi-agent knowledge engineering (specified in full in [ARCHITECTURE.md](ARCHITECTURE.md)):
 
@@ -166,7 +187,7 @@ Because Gate 3 is strictly cross-question sharded and standalone, this layer sup
 
 ---
 
-## 6. Practical Conclusions for Future Exercises
+## 7. Practical Conclusions for Future Exercises
 
 Teams applying multi-agent LLMs to generate and verify high-stakes analytical, academic, legal, policy, or engineering corpora should adopt seven concrete practices immediately:
 
@@ -180,20 +201,68 @@ Teams applying multi-agent LLMs to generate and verify high-stakes analytical, a
 
 ---
 
-## 7. Limitations & Future Work
+## 8. Limitations, Future Directions & Research Roadmap
 
-* **Single Pair of Model Families:** This study tested one authoring family (`gemini-4-neon-xhigh`) against one blind judging family (`claude-fable-5-2`). Reversing roles and expanding to a three-family jury panel would further quantify family-specific stylistic bias.
-* **Human Expert Anchor Calibration:** While live web verification anchored factual precision objectively, adding a blinded human domain-expert calibration sample (e.g., 10–12 scripts) would establish external human-to-judge agreement alongside cross-model consistency.
-* **Automated Pre-Stage-B Overlap & Adaptive Scheduling:** Future iterations can add embedding/N-gram overlap alarms inside Gate 1 to catch baseline drift at USD 0 before Stage A, and formalize Gate 5 as a budgeted expected-lift scheduler prioritizing rewrites by `(threshold − score) × P(fixable)`.
+*(For the complete operational specification of scaling tiers and persuasive-synthesis verification gates, see [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).)*
+
+### 8.1 Current Experimental Limitations
+* **Single Author–Judge Pair (`1 × 1`):** This study tested one authoring model family (`gemini-4-neon-xhigh`) against one blind judging model family (`claude-fable-5-2`). While this exposed severe intra-family blindness (`r = −0.305`), it cannot fully separate true quality from residual family-pair affinity.
+* **No Human Expert Calibration Panel:** Live web retrieval objectively grounded factual precision and citations, but no blinded panel of human historians graded the essays to establish external human-to-judge agreement.
+* **Shared Coarse Rubric & Ad-Hoc Search Coverage:** Our `5 × 20` sliders were shared across all 12 prompts rather than instantiated as prompt-specific binary checklists (Gunjal et al., 2025), and web verification was judge-initiated rather than preceded by exhaustive atomic claim extraction (Metropolitansky & Larson, 2025).
+
+### 8.2 Scaling Experiments Up (500–5,000+ Prompts Across Domains)
+To test statistical properties inaccessible at `N = 12`, future work should scale along five dimensions:
+1. **Full `M × M` Author-by-Judge Matrix + PoLL Juries:** Author and blind-judge across `M ≥ 4` disjoint model families plus multi-family **PoLL juries** (Verga et al., 2024) to disentangle intrinsic quality, self-preference, and cross-family bias while reducing per-eval cost.
+2. **Human-Anchored Statistical Calibration (`Calibrated PPI` + `AltRA-Test`):** Grade a stratified 2–5% gold subsample with blinded human domain experts, applying **Calibrated PPI** (Angelopoulos et al., 2023) to obtain debiased population estimates with valid confidence intervals, and **AltRA-Test** (Omar et al., 2026) to certify which dimensions can safely be judged without humans.
+3. **Four-Tier Verification Funnel & IRT Adaptive Pruning:** Combine USD 0 deterministic linters and embedding-overlap drift alarms (Tier 0), fast distilled verifiers like **VeriFastScore** (Rajendhran et al., 2025) + PoLL juries (Tier 1), targeted frontier escalation on uncertain items (Tier 2), and **ATLAS** IRT adaptive testing (Li et al.) to prune low-discrimination prompts by up to 90%.
+4. **Prompt-Specific Checklists & Perturbation Factories:** Adopt human-audited, instance-specific binary rubrics with isolated negative constraints (Gunjal et al., 2025; Zhang et al., 2026; Pombal et al.), continuously stress-tested via automated single-variable perturbations (*verbosity padding*, *single-fact corruption*, *style swaps*) in the spirit of **JudgeBench** (Tan et al., 2024).
+5. **Multi-Axis Quality–Diversity Archives & Expected-Lift Scheduling:** Formalize Stage B into explicit **MAP-Elites / QDAIF** behavior grids (Bradley et al., 2024) and replace static rewrite caps (`R_max`) with an expected-lift budget scheduler prioritizing `(threshold − score) × P(fixable) / cost`.
+
+### 8.3 Extending Verification to Persuasive Knowledge Synthesis
+Many high-value real-world tasks—executive strategy memos, legal briefs, policy proposals, investment theses, and architecture RFCs—must both **synthesize complex evidence accurately** and **persuade a specific stakeholder audience**. Extending our Six-Gate Content-CI layer to persuasive synthesis requires verifying three new families of dimensions:
+* **Speaker Voice, Style Fidelity & Anti-"AI Slop":** Verify register and rhetorical *ethos* against Golden Style Reference banks, zero-cost stylometrics (burstiness, lexical diversity, banned cliché filters, parenthetical-density caps), blind editing-friction tests (**WritingBench**, Wu et al., 2025), and fact-preserving style-transfer checks ensuring voice rewrites preserve 100% of verified atomic claims.
+* **Reader Persona, Incentives & Skeptical Stakeholder Simulation:** Replace naive demographic prompts—which induce unrealistic "yes-man" compliance (**Beyond Cooperative Simulators**, `arXiv:2605.12894`)—with structured psychological/incentive schemas (**SPIRIT**, 2026) capturing KPIs, veto triggers, and loss aversion. Test outputs against competing skeptical stakeholders measuring *decision shifts* rather than surface praise, backed by hostile follow-up cross-examination and mandatory human calibration given weak automated persuasion agreement (`ρ = 0.25`, `arXiv:2610.10232`).
+* **Seven High-Leverage Persuasive-Integrity Dimensions:** *(1)* **Epistemic Calibration vs. Assertiveness** (**KalshiBench**, `arXiv:2512.16030`) matching linguistic confidence to evidence strength; *(2)* **Evidence Proportionality (Anti-Cherry-Picking)** via an adversarial retrieval agent searching for omitted base rates and counter-evidence; *(3)* **Sycophancy vs. Productive Pushback** testing retention of uncomfortable truths under biased stakeholder prompts; *(4)* **Rhetorical Integrity** via isolated negative-constraint checks blocking strawmen and buried downsides; *(5)* **Decision Utility & Falsification Triggers** (explicit recommendation, costs, reversibility, and "what would change our mind" criteria); *(6)* **Cognitive Load & Progressive Disclosure (BLUF)**; and *(7)* **Two-Hop Multi-Turn Belief Durability** (**Belief Cascades**, `arXiv:2608.25152`) verifying whether persuaded readers can defend the brief's reasoning against a skeptical peer.
 
 ---
 
-## 8. Reproducibility & Repository Artifacts
+## 9. Reproducibility & Repository Artifacts
 
 Every empirical claim, score, component mean, search count, and cost figure in this paper can be verified directly from the committed artifacts in this repository:
 * **Generalized Systems Blueprint:** [ARCHITECTURE.md](ARCHITECTURE.md)
+* **Literature Comparison, Scaling Blueprint & Persuasive-Synthesis Roadmap:** [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md)
+* **Plain-English Overview:** [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md)
 * **Detailed 3-Act Empirical Benchmark & 48-Essay Trajectory Table:** [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)
 * **Raw Structured Evaluation Datasets:** [benchmark/results.json](benchmark/results.json) (Act I) and [benchmark/results_v2_calibrated.json](benchmark/results_v2_calibrated.json) (Acts II–III)
 * **Executable Blind Harnesses:** [benchmark/build_blind_packets.py](benchmark/build_blind_packets.py), [benchmark/run_blind_eval.sh](benchmark/run_blind_eval.sh), [benchmark/run_calibrated_eval.sh](benchmark/run_calibrated_eval.sh)
 * **Dual-Certified Corpus & Archive:** [general_modern_history_period_iii_answers.md](general_modern_history_period_iii_answers.md) (12 Baselines), [general_modern_history_period_iii_variants.md](general_modern_history_period_iii_variants.md) (23 Variants), [archive/archived_specialist_variants.md](archive/archived_specialist_variants.md) (13 Archived Probes), and [historiography/index.md](historiography/index.md) (12 Verified Literature Guides)
 * **Step-by-Step Replication Runbook:** [REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)
+
+---
+
+## 10. References
+
+* Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I., & Zrnic, T. (2023). *Prediction-powered inference*. **Science**, 382(6671), 669–674.
+* *Beyond Cooperative Simulators: Generating Realistic User Personas for Robust Evaluation of LLM Agents* (2026). [arXiv:2605.12894](https://arxiv.org/abs/2605.12894).
+* *Belief Cascades Drive Persuasion in LLM Agent Networks* (2026). [arXiv:2608.25152](https://arxiv.org/abs/2608.25152).
+* Bradley, H., et al. (2024). *Quality-Diversity through AI Feedback* (QDAIF). **ICLR 2024**, [arXiv:2310.12103](https://arxiv.org/abs/2310.12103).
+* Calderon, N., Reichart, R., & Dror, R. *The Alternative Annotator Test for LLM-as-a-Judge: How to Statistically Justify Replacing Human Annotators with LLMs* (Alt-Test). **ACL**.
+* *Do Large Language Models Know What They Don't Know? Kalshibench: A New Benchmark for Evaluating Epistemic Calibration via Prediction Markets* (2025). [arXiv:2512.16030](https://arxiv.org/abs/2512.16030).
+* Gunjal, A., et al. (2025). *Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains* (RaR). Scale AI, [arXiv:2507.17746](https://arxiv.org/abs/2507.17746).
+* Li, P., et al. *Adaptive Testing for LLM Evaluation: A Psychometric Alternative to Static Benchmarks* (ATLAS). **ICML**.
+* *LLM Persuasion Is in the Eye of the Evaluation* (2026). [arXiv:2610.10232](https://arxiv.org/abs/2610.10232).
+* Metropolitansky, D., & Larson, J. (2025). *Towards Effective Extraction and Evaluation of Factual Claims* (Claimify). Microsoft Research, **ACL 2025**.
+* Min, S., et al. (2023). *FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation*. **EMNLP 2023**.
+* Omar, N., Dror, R., Gueta, A., Gal, A., Reichart, R., & Calderon, N. (2026). *AltRA-Test: An Alternative Annotator Test for LLM Judges Without Shared Annotators*. arXiv.
+* Panickssery, A., Bowman, S. R., & Feng, S. (2024). *LLM Evaluators Recognize and Favor Their Own Generations*. **NeurIPS 2024**.
+* *Persona-Based Simulation of Human Opinion at Population Scale* (SPIRIT: Semi-structured Persona Inference and Reasoning for Individualized Trajectories) (2026). arXiv.
+* Pombal, J., Rei, R., & Martins, A. F. T. *Self-Preference Bias in Rubric-Based Evaluation of Large Language Models*. arXiv.
+* Rajendhran, R., et al. (2025). *VeriFastScore: Speeding up long-form factuality evaluation*. [arXiv:2505.16973](https://arxiv.org/abs/2505.16973).
+* Song, Y., Kim, Y., & Iyyer, M. (2024). *VeriScore: Evaluating the factuality of verifiable claims in long-form text generation*. **EMNLP 2024**.
+* Tan, S., et al. (2024). *JudgeBench: A Benchmark for Evaluating LLM-based Judges*. [arXiv:2410.12784](https://arxiv.org/abs/2410.12784).
+* Verga, P., et al. (2024). *Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models* (PoLL). [arXiv:2404.18796](https://arxiv.org/abs/2404.18796).
+* Wei, J., Yang, C., Le, Q. V., et al. (2024). *Long-form factuality in large language models* (SAFE / LongFact). **NeurIPS 2024**.
+* Wu, Y., et al. (2025). *WritingBench: A Comprehensive Benchmark for Generative Writing*. arXiv.
+* Wynn, A., Satija, H., & Hadfield, G. (2025). *Talk Isn't Always Cheap: Understanding Failure Modes in Multi-Agent Debate*. [arXiv:2509.05396](https://arxiv.org/abs/2509.05396).
+* Yao, B., et al. (2025). *Peacemaker or Troublemaker: How Sycophancy Shapes Multi-Agent Debate*. [arXiv:2509.23055](https://arxiv.org/abs/2509.23055).
+* Zhang, et al. (2026). *RubricBench: Aligning Model-Generated Rubrics with Human Standards*. [arXiv:2603.01562](https://arxiv.org/abs/2603.01562).

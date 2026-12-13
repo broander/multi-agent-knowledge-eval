@@ -6,7 +6,7 @@
 
 ### Quick Navigation
 * **Want the 2-Minute Plain-English Summary?** Start with [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md) (jargon-free overview of what we built, what went wrong, what fixed it, and why it generalizes).
-* **Here for Applied AI / Evaluation Research?** Read the short paper ([PAPER.md](PAPER.md)), the generalized **Six-Gate Content-CI** blueprint ([ARCHITECTURE.md](ARCHITECTURE.md)), the full 3-Act empirical report ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)), and the runnable harnesses & JSON datasets in `benchmark/`.
+* **Here for Applied AI / Evaluation Research?** Read the short paper ([PAPER.md](PAPER.md)), the generalized **Six-Gate Content-CI** blueprint ([ARCHITECTURE.md](ARCHITECTURE.md)), the literature comparison & scaling/persuasion roadmap ([RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md)), the full 3-Act empirical report ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)), and the runnable harnesses & JSON datasets in `benchmark/`.
 * **Here for Early Modern European History?** Start with the 12 baseline essays ([answers](general_modern_history_period_iii_answers.md)), 23 distinct variant essays ([variants](general_modern_history_period_iii_variants.md)), 12 per-question historiographical guides ([historiography/index.md](historiography/index.md)), or the general-reader book guide ([READING_GUIDE.md](READING_GUIDE.md)).
 
 ---
@@ -24,7 +24,8 @@ Starting from 48 multi-agent generated essays that scored 100% First-Class (90�
 * **Rubric Calibration via Decomposed Scoring & Canary Controls:** Diagnoses and resolves **holistic ceiling compression** (an artificial 91/100 cap from scale collision) using a deterministic **`5 × 20` decomposed additive rubric**, a hard tool-verified **`fact_gate`**, a fair-play `unconfirmed_by_search` buffer, and **stratified canary validation** (positive anchors + negative controls) before scaling re-evaluation ([run_calibrated_eval.sh](benchmark/run_calibrated_eval.sh)).
 * **Quality–Diversity Dual-Gate Optimization (Preventing Mode Collapse):** Iterative rewriting against a blind standalone judge pulls variants toward baseline paraphrases (**the Convergence Trap**). Pairing **Stage A (blind standalone quality & factual gating)** with **Stage B (sibling-aware distinctiveness & cross-corpus consistency auditing)**—plus stop-loss rewrite caps and principled archiving of Pareto-dominated probes—balances both objectives cleanly.
 * **Generalized Six-Gate Content-CI Architecture:** Abstracts the exam paper, prompt/variant selection, adaptive compute budgeting, and decoupled scoring passes into a reusable **Content-CI verification middleware** applicable across humanities, law, economics, policy, and engineering RFCs ([ARCHITECTURE.md](ARCHITECTURE.md)).
-* **Reproducible Research Artifacts:** Full short technical paper ([PAPER.md](PAPER.md)), immutable JSON score trajectories ([results.json](benchmark/results.json), [results_v2_calibrated.json](benchmark/results_v2_calibrated.json)), anonymization keys, runnable evaluation harnesses, and a step-by-step replication runbook ([REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)).
+* **Reproducible Research Artifacts:** Full short technical paper with cited literature review ([PAPER.md](PAPER.md)), scaling & persuasive-synthesis roadmap ([RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md)), immutable JSON score trajectories ([results.json](benchmark/results.json), [results_v2_calibrated.json](benchmark/results_v2_calibrated.json)), anonymization keys, runnable evaluation harnesses, and a step-by-step replication runbook ([REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)).
+* **What Comes Next (Scaling & Persuasive Synthesis):** [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md) maps this work against 2023–2026 evaluation literature—identifying next-step upgrades for 10–100× scale (multi-family **PoLL** juries, **Claimify**/**VeriFastScore** claim extraction, **Calibrated PPI** + **AltRA-Test** human anchoring, and **ATLAS** IRT adaptive pruning) and concrete verification gates for **persuasive knowledge synthesis** (speaker voice & anti-"AI slop", incentive-grounded skeptical stakeholder panels, epistemic calibration, anti-cherry-picking, and multi-turn belief durability).
 
 ### Scope, Provenance & Limitations
 To represent this work fairly and transparently:
@@ -51,8 +52,9 @@ Using the 12-prompt examination paper (*General Modern History (1.), Period III.
 civil-service-history-exam/
 ├── README.md                                       # This overview
 ├── EXECUTIVE_SUMMARY.md                            # Plain-English, jargon-free 2-minute executive summary
-├── PAPER.md                                        # Short applied AI research paper: results, generalization & playbook
+├── PAPER.md                                        # Short applied AI research paper: literature, results & roadmap
 ├── ARCHITECTURE.md                                 # Generalized Six-Gate Content-CI architecture for other fields
+├── RESEARCH_ROADMAP.md                             # 2023–2026 literature gaps, large-scale design & persuasion gates
 ├── CROSS_MODEL_BENCHMARK.md                        # 3-Act blind Claude vs. Neon benchmark & certification report
 ├── REPLICATION_BRIEF.md                            # Step-by-step dual-model multi-agent workflow & verification runbook
 ├── READING_GUIDE.md                                # General-reader & topic-by-topic reading roadmap
