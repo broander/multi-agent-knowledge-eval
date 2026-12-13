@@ -17,10 +17,10 @@ In the original build of this corpus, every essay was authored and independently
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **All Essays** | **48** | **92.58** (90–96, σ 1.40) | **86.38** (80–91, σ 3.32) | **−6.21** | **11 / 48 (22.9%)** |
 | Baselines (Phase 1, Line A) | 12 | 92.58 | 88.50 | −4.08 | 4 / 12 (33.3%) |
-| Initial Variants (Phase 2) | 23 | 91.91 | 87.09 | −4.83 | 5 / 23 (21.7%) |
-| Expansion Variants (Phase 4) | 13 | **93.77** | **83.15** | **−10.62** | 2 / 13 (15.4%) |
+| Initial Variants (Phase 2) | 23 | 91.87 | 87.04 | −4.83 | 5 / 23 (21.7%) |
+| Expansion Variants (Phase 4) | 13 | **93.85** | **83.23** | **−10.62** | 2 / 13 (15.4%) |
 
-* **Negative Cross-Model Rank Correlation:** Pearson **`r = −0.305`**, Spearman **`ρ = −0.338`** (top-essay agreement on only 1 of 12 questions, `q11-d`). Neon’s non-blind Criterion-6 rubric gave its *highest* marks to narrow Phase 4 specialist lenses (93.77 mean), while Blind Claude penalized those exact essays for omitting core clauses of the printed prompt (83.15 mean).
+* **Negative Cross-Model Rank Correlation:** Pearson **`r = −0.305`**, Spearman **`ρ = −0.338`** (top-essay agreement on only 1 of 12 questions, `q11-d`). Neon’s non-blind Criterion-6 rubric gave its *highest* marks to narrow Phase 4 specialist lenses (93.85 mean), while Blind Claude penalized those exact essays for omitting core clauses of the printed prompt (83.23 mean).
 * **Genuine Objective Errors Caught by Cross-Model Blinding:** Independent of scope disagreements, Round 1 Blind Claude caught concrete verifiable errors missed by five rounds of same-model examination:
   * `q2-d` (Neon 93): credited Francis I’s 1515 victory at Marignano to *"hired Swiss pikemen"* (the Swiss were his enemy).
   * `q3-b` (Neon 93) & Q3 maps: claimed the 1481 Covenant of Stans locked membership at 13 cantons (Basel, Schaffhausen, and Appenzell joined 1501–1513); drew Valais touching Lake Geneva in 1521 (Savoyard Chablais until 1536) and collided Neuchâtel’s `*` with the foreign-powers key.

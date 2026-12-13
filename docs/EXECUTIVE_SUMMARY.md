@@ -1,53 +1,40 @@
 # Executive Summary
 
-## What We Built
-
-Starting from a real 12-question British Civil Service history exam covering early modern Europe (1521–1715), we used AI agents to build a complete study companion: a set of main answers, multiple distinct alternative viewpoints for each question, source-checked topic guides, and a reading list starting with approachable books for general readers.
+Using a 12-question historical British Civil Service exam paper (1521–1715), we built an AI study companion under human direction: main answers, viewpoints, topic guides, and a reading guide.
 
 ---
 
-## The Surprising Discovery
+## The Surprise
 
-Our first AI model (`gemini-4-neon-xhigh`) wrote 48 essays and checked its own work through separate sub-agents, giving every single essay a top grade (90 or above).
-
-When we tested those exact same 48 essays **blindly** with a completely different AI model (`claude-fable-5-2`) using live web search to verify facts, **only 11 of 48 passed**. Worse, the two models didn't just disagree on strictness—they often disagreed on *which* essays were best. The outside model caught real factual and map mistakes that the first model had overlooked, and it penalized overly narrow "specialist" essays that made clever points without actually answering the whole question.
+A Google model wrote 48 essays (12 main answers, 36 viewpoints) and graded itself in separate sessions, passing **48 of 48** at 90+. When an Anthropic model graded them alongside same-question essays—without labels or prior scores, using web searches—**only 11 of 48 passed**. The two models agreed on the best essay for only 1 of 12 questions; the outside model caught factual and map errors and penalized narrow viewpoints.
 
 ---
 
-## Three Practical Lessons That Fixed It
+## What Changed
 
-1. **Test your grader before rewriting your work.** Part of the low pass rate came from our grading setup, not the essays: asking the outside model to grade all answers to the same question side-by-side made it compare them against each other and cap top scores around 91. We redesigned the grading sheet into five clear 20-point categories, separated answers so no two essays for the same question were graded together, and tested the new rules on a small sample of strong and known-weak essays first. The new grader still gave low scores to the weak essays—and immediately passed **10 of 12 main answers** with zero rewrites.
-2. **Check quality and originality separately.** Once we began revising essays to please the blind outside grader, a second problem appeared: alternative viewpoints started pulling in the same standard material until they sounded too much like the main answers. Adding a second review pass that compared all answers for a question side-by-side caught those look-alikes, along with a subtle map mistake that the blind grader had missed.
-3. **Know when to archive instead of forcing a rewrite.** Some interesting specialist angles simply cannot carry a full 30-minute exam answer on their own without becoming thin or repetitive. Rather than burning time and money trying to force them, we moved **13** narrow drafts cleanly into an archive while keeping their ideas and references inside the topic guides.
-
----
-
-## Final Results
-
-* **35 active essays** ([12 main answers](../corpus/general_modern_history_period_iii_answers.md) + [23 distinct alternative viewpoints](../corpus/general_modern_history_period_iii_variants.md)) passed every blind quality check (averaging **91.4/100**), passed originality checks, and had **zero confirmed factual errors**.
-* **13 narrow drafts** are preserved transparently in an [archive](../corpus/archive/archived_specialist_variants.md), alongside [12 verified topic guides](../corpus/historiography/index.md) and a [curated reading guide](../corpus/READING_GUIDE.md).
-* **Total outside verification cost:** **USD 30.93** across **224 live web fact-checks**—about **USD 0.88 per finished essay**.
-* *(Honest caveat: Everything was written and checked by two AI model families under human direction; no panel of human historians has graded the final essays yet.)*
+1. **Test rules first.** No essay scored above 91 when same-question essays were graded together. We switched to judging each essay alone on a five-part, 100-point rubric and tested those rules on a 12-essay sample including two known-flawed essays; both still failed (74 and 77). On re-grading, **10 of 12 main answers passed before any edits**, while only **5 of 28 viewpoints** did (20 essays needed rewrites).
+2. **Use two checks:** a **standalone quality-and-fact check** on each essay alone, followed by a **side-by-side originality check**. Revising for the outside grader nudged viewpoints toward main-answer phrasing; the side-by-side originality check caught that overlap and a missed map error.
+3. **Cap rewrites and archive.** Six narrow viewpoints were archived straight after the first outside review; seven more were retired after failing re-review, including the two known-flawed essays. Their sources stay in the topic guides.
 
 ---
 
-## Why This Matters Beyond History
+## Final Results & Caveat
 
-The real takeaway isn't about 16th-century Europe—it's a reusable playbook for getting trustworthy, high-craft work out of AI in **any field with judgment calls and real facts** (law, public policy, business strategy, economics, or software design):
-
-* **Don't let an AI model be its own only judge**—use an outside model with live fact-checking.
-* **Calibrate your grading rules on a small test batch first** so you don't waste effort fixing a broken yardstick.
-* **Keep quality checks and originality checks separate** so competing perspectives stay genuinely different.
-* **Set clear stop-rules** so weak or narrow ideas get archived early instead of draining budget.
+* **Count:** **35 essays** (12 main answers, 23 viewpoints) passed the standalone quality-and-fact check—all 23 viewpoints cleared the side-by-side originality check—and **13 viewpoints** were archived.
+* **Scores & facts:** Final essays averaged **91.4/100**, with **no substantive factual errors** (**9 of 35** carry minor nuance notes).
+* **Read:** [main answers](../corpus/general_modern_history_period_iii_answers.md), [viewpoints](../corpus/general_modern_history_period_iii_variants.md), [archive](../corpus/archive/archived_specialist_variants.md), [topic guides](../corpus/historiography/index.md), [reading guide](../corpus/READING_GUIDE.md).
+* **Cost of outside checking (drafting, rewrites, and human time excluded):** **USD 30.93** across **148 outside reviews** using **224 web searches**—about **USD 0.88 per finished essay**.
+* **Caveat:** No human historians graded them. Up to four rewrite rounds for the outside grader clustered scores at 90–93—satisfying that grader, not proving perfection.
 
 ---
 
-## Where to Go Deeper
+## Lessons
 
-* **Full Technical Paper:** [PAPER.md](PAPER.md)
-* **Reusable Architecture Blueprint (for Other Fields):** [ARCHITECTURE.md](ARCHITECTURE.md)
-* **Practical Process Outline & Checklist (for New Projects):** [PLAYBOOK_CHECKLIST.md](PLAYBOOK_CHECKLIST.md)
-* **Literature Gaps, Scaling Up & Persuasive Synthesis Roadmap:** [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md)
-* **Complete Benchmark Numbers & 48-Essay Trajectories:** [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)
-* **Step-by-Step Replication Runbook:** [REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)
-* **Repository Overview:** [README.md](../README.md)
+* **Observed here (one project; alternatives not tested side by side):** Draft from the model's own knowledge, then spot-check risky dates, names, and maps by web search; test grading rules on strong and known-flawed essays first; pair standalone quality-and-fact checks with side-by-side originality checks; cap rewrites and archive stalled viewpoints. We rewrote essays against a rubric that included writing flow, and writing flow still finished weakest of the five categories; next time treat style scores as diagnostic warnings, not rewrite targets.
+* **Outside research (not tested here):** On private or large document sets, read small sets directly or search and summarize large ones. Separate facts from persuasion: a 2025 human study found evidence beat tailoring (though tailoring helped in a smaller interactive debate study), and higher persuasiveness lowered accuracy. Use simulated skeptical readers to brainstorm objections, not judge persuasion.
+
+---
+
+## Go Deeper
+
+[Playbook](PLAYBOOK_CHECKLIST.md), [Paper](PAPER.md), [Benchmark](CROSS_MODEL_BENCHMARK.md), [README](../README.md).

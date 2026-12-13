@@ -1,163 +1,101 @@
-# Process Outline & Operational Checklist: AI Knowledge Synthesis & Persuasive Generation for Human Consumption
+# Operational Playbook: AI Knowledge Synthesis & Persuasive Generation
 
-A practical, copy-paste-ready engineering playbook for building any new project where AI systems must **synthesize complex knowledge accurately** *and* **craft persuasive, high-trust outputs for real human decision-makers** (e.g., strategy memos, policy briefs, legal analyses, investment theses, op-eds, architecture RFCs, or educational corpora).
+Executable checklist for accurate AI synthesis and high-trust deliverables, grounded in [GROUNDING_PRINCIPLES.md](GROUNDING_PRINCIPLES.md) and [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md).
 
-Grounded in the empirical lessons of this repository ([PAPER.md](PAPER.md), [ARCHITECTURE.md](ARCHITECTURE.md), [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md)) and 2023–2026 evaluation research, every phase explicitly flags the **commonly missed failure modes** that silently break real-world pipelines.
+**Epistemic Tags:** **`[REPO]`** Practiced here (12-question, 48-essay history testbed; `1×1` pair `gemini-4-neon` [xhigh] × `claude-fable-5-2`; no human ground truth or `pass^k`). **`[EXT]`** External research/production finding (cited in [GROUNDING_PRINCIPLES.md](GROUNDING_PRINCIPLES.md) or inline); untested here. **`[HEURISTIC]`** Author operational rule of thumb; unvalidated.
 
 ---
 
-## Quick Process Map (6 Phases)
+## Process Map
 
 ```text
-Phase 0: Scope, Personas, Voice Bank & Stop-Loss Rules
-   ↓
-Phase 1: Grounded Evidence Ledger & Adversarial Counter-Evidence (Separate from Writing)
-   ↓
-Phase 2: Baseline + Orthogonal Drafting, BLUF Structure & Fact-Preserving Voice Shaping
-   ↓
-Phase 3: Build & Unit-Test the Verification Layer (Linters + Canary-Calibrated Cross-Family Judges)
-   ↓
-Phase 4: Multi-Gate Verification (Facts, Proportionality, Voice, Skeptical Stakeholders, Diversity)
-   ↓
-Phase 5: Bounded Rewrites, Stop-Loss Archiving & Human Gold Calibration (PPI / AltRA-Test)
-   ↓
-Phase 6: Release Hygiene, Immutable Provenance & Real-World Feedback Back Into Canaries
+Stage 1: Scope, Constraints & Grounding Mode
+ -> Stage 2: Minimal Workflow, Pilot & Manual Coding
+ -> Stage 3: Narrow Automated Floor Gates
+ -> Stage 4: Separate AI Red-Teaming From Human Judgment
+ -> Stage 5: Production CI Regression & Reliability
 ```
 
 ---
 
-## Phase 0: Problem Definition, Audience & Governance *(Before Writing Any Prompt)*
+## Stage 1: Scope, Constraints & Grounding Mode
 
-### Core Steps
-* [ ] **Define the concrete decision objective:** State explicitly what belief update, choice, or action the output is meant to inform—and draw a hard line separating legitimate persuasion from manipulation.
-* [ ] **Lock the Deliverable Constraint Envelope:** Specify target length/reading time, format, required structured artifacts (tables, diagrams, executive summary, citations), and explicit scope boundaries.
-* [ ] **Build Incentive-Grounded Reader Personas (Not Demographic Stereotypes):** For every target stakeholder (e.g., *Sponsor*, *Skeptical CFO*, *Legal/Risk*, *Technical Reviewer*), specify:
-  * Prior beliefs & mental models
-  * Concrete KPIs, incentives & career/budget stakes
-  * Veto criteria & loss-aversion triggers
-  * Attention budget (e.g., 2 minutes vs. 20 minutes) & likely killer objections
-* [ ] **Assemble a Golden Style & Voice Bank:** Collect 10–50 real human exemplars of the desired speaker voice, define register/authority (*ethos*), and compile an explicit **banned cliché / "AI slop" list**.
-* [ ] **Set Portfolio & Stop-Loss Rules Up Front:** Define expected branch depth (`k_i`—allowing variable depth by topic pluralism rather than forced quotas), rewrite cap (`R_max`, typically 2–3 rounds), per-item budget cap (`B_max`), and clear retirement criteria (when to archive vs. rewrite).
+* [ ] **Lock bounds, variable depth, and stop-loss caps.** `[REPO]` *(Caps `[HEURISTIC]`)*: Fix length/artifact limits; let pluralism set branch depth `k_i` (`k=2–4` here). Pre-commit `B_max` (anchor: this run spent `USD 0.88`/certified essay on judging alone) and `R_max = 2–3` `[HEURISTIC]`; at `R_max`, archive or escalate to a human.
+* [ ] **Define decision, binary bans, falsification triggers, and privacy boundary.** `[HEURISTIC]`: List forbidden claims, reversal triggers, and vendor privacy clearance *before* cross-vendor judging (if cross-vendor clearance is denied, fall back to a separate model/prompt within the approved vendor plus human fact checking).
+* [ ] **Select one primary grounding mode per source class (real briefs often mix private docs with public knowledge):**
 
-### Commonly Missed in Phase 0
-* [ ] **Isolating negative constraints:** Listing *only* what you want and forgetting to write explicit binary rules for what the output must **never** claim, imply, omit, or sound like.
-* [ ] **Pre-committing falsification triggers:** Forgetting to require *"what evidence would change this recommendation?"*—without falsification criteria, persuasive writing reads like advocacy rather than decision support.
-* [ ] **Designing for a single idealized reader:** Real persuasion usually fails because it convinces the friendly sponsor while triggering an avoidable veto from finance, legal, or technical reviewers.
+| Corpus Geometry | Grounding Mode | Guardrail | Tag |
+| :--- | :--- | :--- | :--- |
+| **1. Bounded (<200k tokens)** | Direct Long Context | No chunkers/vector DBs; verify key figures deterministically. | `[EXT]` |
+| **2. Private/dynamic/huge** | Search + Isolated Compression *(STORM/Co-STORM/Anthropic)* | Filter SEO content farms; multi-agent search runs ~15× chat tokens—cap recursion/tokens and isolate state against context clutter. | `[EXT]` |
+| **3. Static huge archive** | GraphRAG | High indexing cost; smooths outlier detail. | `[EXT]` |
+| **4. Broad public knowledge** *(here)* | Parametric-First + Post-Hoc Oracle | Target live lookup at dates, names, maps, and citations. | `[REPO]` |
 
 ---
 
-## Phase 1: Grounded Knowledge Intake & Evidence Discipline *(Synthesis Layer)*
+## Stage 2: Minimal Workflow, Pilot & Manual Coding
 
-### Core Steps
-* [ ] **Decouple research from persuasive drafting:** Build a structured **Evidence Ledger** first; never let a persuasive writer invent, remember, or cherry-pick its own supporting evidence on the fly.
-* [ ] **Tag every factual item with an epistemic confidence tier:** Categorize claims as *Verified Fact / Primary Data*, *Strong Consensus*, *Contested Estimate*, or *Speculative Forecast*.
-* [ ] **Run an Adversarial Counter-Evidence Search before drafting:** Actively retrieve base rates, failed precedents, and the strongest arguments *against* the emerging thesis so the draft addresses them honestly.
-* [ ] **Verify every citation against live external sources:** Confirm exact author names, titles, publication years, editions, statutes, case holdings, or URLs before drafting begins.
-
-### Commonly Missed in Phase 1
-* [ ] **100%-true cherry-picking:** Every cited fact passes fact-checking cleanly, yet the synthesis misleads by omitting the base rate or ignoring 10 contrary studies.
-* [ ] **Silent confidence inflation:** Allowing cautious source language (*"one pilot suggests…"*) to silently harden into unqualified certainty (*"evidence proves…"*) during summarization.
-* [ ] **Unverified bibliography drift:** Trusting frontier LLMs to recall exact dates, page numbers, subtitles, or attributions from pretraining memory.
+* [ ] **Ship the simplest deterministic workflow first.** `[EXT]` *(Baselines first `[REPO]`)*: Skip agent hierarchies/judges until one prompt works; draft baselines first on corpora.
+* [ ] **Run a pilot and read raw outputs yourself.** `[EXT]` *(Single-brief `[HEURISTIC]`)*: Read `15–30` corpus outputs (`30–100` at high volume) `[EXT]` or all `12` baselines `[REPO]`; on a single brief, inspect `3–5` prototypes line-by-line `[HEURISTIC]` (skip corpus clustering). Never delegate to LLM summaries `[EXT]`.
+* [ ] **Code defects into `4–8` localized failure modes.** `[EXT]` *(Count `[HEURISTIC]`)*: Criteria drift emerges while reading outputs `[EXT]`: axial-code pilots (or list prototype defects `[HEURISTIC]`) and gate observed failures, not generic "coherence."
+* [ ] **Prune narrow lenses at the outline stage.** `[EXT]` *(Archive rate `[REPO]`)*: Unscreened expansion variants scored highest same-family (`93.85`) yet worst blind cross-family (`83.23`), sending **10/13 (`76.9%`)** to [archived_specialist_variants.md](../corpus/archive/archived_specialist_variants.md).
 
 ---
 
-## Phase 2: Architecture, Drafting & Voice Shaping *(Generation Layer)*
+## Stage 3: Narrow Automated Floor Gates
 
-### Core Steps
-* [ ] **Draft the Canonical Baseline first:** Produce one balanced, complete standalone version covering every clause of the prompt before branching into alternative viewpoints or stakeholder framings.
-* [ ] **Enforce the Standalone Completeness Invariant on variants:** If generating multiple angles, require every active variant to stand completely on its own while retaining a majority distinct thesis and evidentiary spine.
-* [ ] **Design for Cognitive Load & Progressive Disclosure (BLUF):** Put the core recommendation, stakes, and bottom line unmistakably in the first 60 seconds; layer supporting depth progressively so busy readers can scan without losing nuance.
-* [ ] **Steelman objections & deliver productive pushback:** Address the strongest version of counter-arguments, and preserve uncomfortable truths even when they challenge the stakeholder's initial preference.
-* [ ] **Apply Fact-Preserving Voice Polishing (*Transsuasion*):** Refine cadence, diction, and authority against the Golden Style Bank as a separate pass—explicitly forbidding new unsupported facts or inflated certainty tags.
+*Definitions:* **Stage A** (blind standalone judge); **Stage B** (optional side-by-side diversity audit, multi-variant corpora only).
 
-### Commonly Missed in Phase 2
-* [ ] **The Over-Stuffing Reflex:** Under tight length caps, LLM editors cram parenthetical dates, caveats, and lists into dense sentences, wrecking readability and pacing.
-* [ ] **Sycophantic framing:** Softening or burying inconvenient evidence to match an opinionated user or stakeholder prompt.
-* [ ] **Strawmanning counter-arguments:** Dismissing weak caricatures in a throwaway sentence instead of honestly weighing the strongest counter-case.
-* [ ] **Style edits mutating facts:** Letting a "make this punchier" polish pass quietly strip qualifiers or exaggerate causal claims.
+*Goodhart note:* In our run, `exam_craft_and_pacing` finished lowest (`17.43`; `17.50` unedited `n=14` vs. `17.38` rewritten `n=21`—a negligible `0.12` gap) and `10/35` certified scripts sat on the `90` bar (`10/9/9/7` distribution): consistent with, not proof of, threshold-chasing `[REPO]`. Recommend gating on `fact_gate` and hard defect floors while reporting craft diagnostically `[EXT]`.
 
----
+* [ ] **Gate 1—Run `USD 0` deterministic linters first.** `[REPO]` *(Unified pre-flight `[HEURISTIC]`; stylometrics `[EXT]`)*: Check length, maps/tables, links, arithmetic, JSON schemas, and blank lines before `---` (Setext `<h2>` traps); optionally flag clichés/overlap.
+* [ ] **Gate 2—Calibrate an isolated cross-family Stage A judge via canaries *before* editing.** `[REPO]`
+  * *Isolate & shard:* Stateless `/tmp` run (zero repo access), strip metadata/scores, shard cross-question (`≤1`/prompt/call) `[REPO]`, enforce vendor privacy `[EXT]`.
+  * *Corpus probe:* Score positive/negative canaries first (`12/48` = `25%`, `USD 2.35`, `17` searches `[REPO]`; `~10–15%` on larger corpora `[HEURISTIC]`).
+  * *Single-brief micro-canary:* Seed `2–3` known errors into a copy of the brief (negative controls) + `1` human-approved prior memo (positive control) `[HEURISTIC]`.
+  * *Evidence `[REPO]`:* Same-family passed `48/48` vs. blind V1 `11/48` (`r = −0.305`; V1 ceiling `91`). In the 12-essay canary probe, `5/12` scored `90–93`, `5/12` scored `84–89` (`q1-a` 89, `q5-c` 89, `q7-b` 88, `q3-b` 87, `q10-c` 84), and both known-flawed negatives fell (`q2-d` `83 → 74` `SUBSTANTIVE_ERROR`, `q9-d` `80 → 77`). Full V2 pre-fix (`42` scripts, `USD 9.03`, `67` searches) lifted baselines `4/12 → 10/12` while initial variants stayed flat (`5/23 → 4/23`); see [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md).
+* [ ] **Gate 3 (Stage A)—Enforce oracle `fact_gate`, neutral `unconfirmed_by_search`, and decoupled framing.** `[REPO]` *(Private oracle `[HEURISTIC]`; decoupling `[EXT]`)*
+  * Auto-fail `SUBSTANTIVE_ERROR`; log inconclusive lookups neutrally `[REPO]`. On private briefs, verify `fact_gate` against the **private source pack**, not public web `[HEURISTIC]`.
+  * Decouple factual grounding from persuasive framing—persuasion pressure lowers factual accuracy (Hackenburg et al., *Science*, 2025) `[EXT]`. Audit atomic facts, counter-evidence, and epistemic certainty separately; forbid framing passes from adding unverified claims.
+* [ ] **Gate 4 (Stage B)—Run side-by-side diversity auditing *only* on multi-variant corpora.** `[REPO]`: Skip on baselines/single briefs. Caught cloning (`q5-c`, `q7-b`), a trade-off (`q9-c`), a map inversion (`q3-c`), and `4` `---` traps. *Limitation:* ran on authoring family `gemini-4-neon`, not an independent vendor.
+* [ ] **Keep judges isolated (no unconstrained Multi-Agent Debate).** `[EXT]`: Peer debate collapses under sycophancy; keep verification passes independent.
+* [ ] **Enforce defect-only rewrites, stop-loss caps, and clean archiving.** `[HEURISTIC]` *(Archiving `[REPO]`)*: Pass verified defects only and cap at `R_max = 2–3` `[HEURISTIC]` (our run archived `13` probes across four waves: `6` post-V1, `2` negative canaries, `2` after Round 1, and `3`—`q1-c`, `q9-c`, `q10-b`—after `6` V2 evaluations each `[REPO]`).
 
-## Phase 3: Build & Unit-Test Your Verification Layer *(Content CI — Before Judging Content)*
-
-### Core Steps
-* [ ] **Gate 1 — Deterministic Linter (USD 0):** Automate zero-cost checks before any LLM judge runs:
-  * Word/token budgets & required artifact presence (tables, diagrams, falsification triggers)
-  * Link, anchor, schema, and Markdown rendering hygiene (e.g., blank lines before `---` rules)
-  * Embedding/N-gram overlap alarms (catching baseline drift early)
-  * Stylometric anti-slop checks (banned phrases, sentence-length variance, parenthetical density)
-* [ ] **Build Decomposed, Prompt-Specific Rubrics (Human-Reviewed):** Replace holistic 1–5 or 0–100 marks with explicit **additive components** or **atomic binary Pass/Fail checklists**, adding an explicit **length-neutrality clause** and **isolating negative constraints separately**. *Always have a human inspect LLM-drafted rubrics before deploying them.*
-* [ ] **Enforce Zero-Leakage Judge Isolation:**
-  * Run judges in stateless, sandboxed subprocesses outside the authoring context and repository tree.
-  * Strip all cohort tags (`Baseline`, `Variant`, `Revision 3`), author names, and prior scores.
-  * **Shard cross-question (`≤1` draft per prompt per judge call)** to eliminate sibling-contrast bias.
-  * Use a **cross-family judge** or a **3+ family Jury (PoLL)**—never rely solely on the authoring model family.
-* [ ] **Gate 2 — Canary Calibration & Perturbation Suite (Unit-Test the Judge First):** Before editing *any* content, validate the judge on a small mixed set containing:
-  * Known-good positive anchors (must clear the top band without artificial ceiling compression)
-  * Known-bad negative canaries (subtle factual error, cherry-picking, narrow scope, sycophancy—must decisively fail)
-  * Controlled single-variable perturbations (*+30% verbosity padding*, *1 subtle factual inversion*, *cross-family style rewrite* to measure self-preference delta)
-
-### Commonly Missed in Phase 3
-* [ ] **Rewriting content before calibrating the judge:** Fixing essays to beat a broken scoring ceiling degrades strong work and wastes compute.
-* [ ] **Grouping sibling drafts in one judge call:** Induces artificial relative ranking and winner-take-all bias.
-* [ ] **Same-family echo chambers:** Same-family subagents can pass 100% of drafts while correlating negatively with blind cross-family ground truth.
-* [ ] **Omitting an `unconfirmed_by_search` fair-play buffer:** Without it, strict search-grounded judges unfairly dock valid niche claims when quick lookup is inconclusive.
-* [ ] **Forcing chain-of-thought *after* the verdict:** Always require step-by-step verification rationale *before* emitting the score or binary Pass/Fail token.
+> **What this run produced (`[REPO]`):** **Result:** `35/35` certified (`91.37` mean; `26 CLEAN`, `9 MINOR_NUANCE`, `0 SUBSTANTIVE_ERROR`)—selection-conditioned after archiving `13` probes and rewriting `21` survivors against the certifying judge. **Spend scope:** `USD 30.93` (`USD 0.88`/certified essay; `224` searches = `20` V1 + `204` V2) covers blind Claude judging only—including `USD 1.28` for Claude `stage_b_recheck` inside V2's `USD 24.52`, excluding Gemini Stage B auditing, drafting, rewrites, and human time. **Limits:** Single `1×1` pair, no human historian ground truth, no repeat-run `pass^k`.
 
 ---
 
-## Phase 4: Multi-Gate Content Verification *(Decoupled Quality-Check Middleware)*
+## Stage 4: Separate AI Red-Teaming From Human Judgment
 
-### Core Steps
-* [ ] **Gate 3A — Atomic Factuality & Epistemic Calibration Gate:**
-  * Extract verifiable atomic claims separately from interpretive prose.
-  * Verify against live external oracles (web search, databases, code/calculations); enforce a hard `fact_gate` where **any verified substantive error fails automatically** regardless of prose quality.
-  * Audit **linguistic assertiveness vs. evidence strength**—penalize confident overclaiming on estimates and timid hedging on settled facts.
-* [ ] **Gate 3B — Evidence Proportionality, Rhetorical Integrity & Decision Utility Gate:**
-  * Run an **Adversarial Evidence-Completeness check** searching for omitted base rates or stronger counter-evidence.
-  * Run the isolated negative-constraint checklist for strawmanning, buried downsides, and logical fallacies.
-  * Verify concrete decision utility: clear recommendation, bounded costs/risks, reversibility, and explicit falsification triggers.
-* [ ] **Gate 3C — Voice Fidelity & Transsuasion Gate:** Check alignment with the Golden Style Bank, confirm zero slop regressions, and confirm 100% factual claim preservation after voice editing.
-* [ ] **Gate 3D — Skeptical Stakeholder & Two-Hop Durability Gate:**
-  * Run drafts past **incentive-grounded, skeptical stakeholder personas** (measuring actual *decision/vote shifts*, not polite praise).
-  * Run 2–3 rounds of hostile cross-examination to see if killer objections were preempted.
-  * Run a **Two-Hop Durability Test:** check whether a reader convinced by the brief can defend its logic against a skeptical peer one turn later.
-* [ ] **Gate 4 — Sibling-Aware Distinctiveness & Cross-Corpus Consistency Gate (Read-Only):** Inspect all active drafts for the same prompt *side by side* to catch **baseline convergence (mode collapse)**, cross-document factual contradictions, and diagram/formatting mismatches.
-
-### Commonly Missed in Phase 4
-* [ ] **Unconstrained Multi-Agent Debate (MAD):** Letting agents freely debate drafts causes **inter-agent sycophancy** and **consensus collapse**, where smooth rhetoric overrides truth. Keep judges isolated and evidence-gated.
-* [ ] **Cooperative "yes-man" persona simulators:** Generic persona prompts politely agree with almost anything unless explicitly engineered with realistic friction, veto criteria, and skepticism.
-* [ ] **Trusting blind standalone grading to preserve diversity:** Optimizing solely for a blind single-draft judge pulls every variant into a paraphrase of the baseline unless paired with Stage B side-by-side audits.
-* [ ] **Checking truth without checking durability:** Flashy pitches that persuade on first read but collapse under one colleague's question fail in real organizations.
+* [ ] **Use skeptical LLM personas as brainstormers only—never pass/fail graders.** `[EXT]` *(Count `[HEURISTIC]`)*: Prompt `2–3` incentive-framed roles `[HEURISTIC]` for missed objections; never gate shipping on simulated approval (social sycophancy `[EXT]`).
+* [ ] **Prioritize verified information density over microtargeting.** `[EXT]`: Lead with stakes, concrete verified evidence, strongest counter-arguments, and falsification triggers.
+* [ ] **Judge voice via human editing friction.** `[EXT]`: Heavy editorial cuts on floor-passing drafts signal drafting or Goodharting flaws, not a missing LLM style judge.
+* [ ] **Validate persuasion on target humans.** `[EXT]` *(Batch `[HEURISTIC]`)*: Test small batches with `2–5` stakeholders `[HEURISTIC]` or real decisions; reserve PPI / Alt-Test (`≥3` human raters) for statistically justifying automated replacement at scale `[EXT]`.
 
 ---
 
-## Phase 5: Adaptive Routing, Stop-Loss & Human Calibration
+## Stage 5: Production CI Regression & Reliability
 
-### Core Steps
-* [ ] **Gate 5 — Deterministic Routing (`PROMOTE` / `REVISE` / `ARCHIVE` / `ESCALATE`):**
-  * Pass rewriters *only* the specific verified defect list (never vague *"make this better"* prompts).
-  * Enforce hard rewrite (`R_max`) and spend (`B_max`) caps.
-  * **Clean Retirement Rule:** Immediately archive any candidate that fails core scope, fails to improve across consecutive passes, or hits an irreconcilable quality-vs.-distinctiveness trade-off; preserve its text in an Archive Layer and distill its core insight into a synthesis guide.
-* [ ] **Run Blinded Human Gold Calibration (2–5% Stratified Sample):** Have real target readers or domain experts blindly grade a small stratified sample—**mandatory for persuasion, voice, and editing friction**, where automated LLM evaluators still fail human-replacement tests far more often than on factual accuracy.
-* [ ] **Statistically Debias Corpus Metrics:** Use **Calibrated Prediction-Powered Inference (PPI)** on the human gold sample to compute unbiased corpus-level confidence intervals, and run an **Alt-Test / AltRA-Test** to certify which evaluation dimensions can safely run without human review.
+*Skip rule `[HEURISTIC]`:* **Exempt one-off briefs from CI regression and `pass^k`**—keep only end-state artifact checks and provenance logs.
 
-### Commonly Missed in Phase 5
-* [ ] **Sunk-cost thrashing:** Burning 5+ rewrite rounds trying to rescue a narrow angle that should have been archived after Round 2.
-* [ ] **Trusting automated persuasion scores blindly:** Automated persuasion evaluators correlate weakly across methods and conflate persuasion capability with model safety refusals—never skip human target-reader checks on persuasive deliverables.
-* [ ] **Silently deleting failed drafts:** Losing provenance, failure diagnostics, and valuable specialist threads instead of archiving them cleanly.
+* [ ] **Separate Capability Evals from Regression Evals.** `[EXT]`: Keep exploratory tasks apart from solved floor invariants targeting ~100% pass.
+* [ ] **Track `pass@k` for drafting and `pass^k` for verification gates.** `[EXT]`: Require multi-trial consistency on high-stakes fact/compliance gates.
+* [ ] **Grade end-state artifacts on disk, never agent self-reports.** `[REPO]`: Check rendered Markdown, arithmetic, links, schemas, and maps on committed files.
+* [ ] **Pin model IDs, log immutable JSON provenance, and convert edits into canaries.** `[REPO]` *(Feedback `[EXT]`)*: Record `model_id`, rubric version, searches, and cost; re-run Gate 2 canaries on judge/prompt changes and turn recurring human cuts into negative canaries.
 
 ---
 
-## Phase 6: Release Hygiene, Provenance & Continuous Learning
+## Operational Realism Check: Where Two Tracks Diverge
 
-### Core Steps
-* [ ] **Run Final Automated Release Audits:** Verify 100% link/anchor integrity, component-sum arithmetic, schema validity, zero leaked local paths/prompts, and consistent metadata across every file.
-* [ ] **Persist Immutable Provenance Logs:** Save structured JSON evaluation histories (`model_id`, pinned model versions, component scores, `fact_gate`, search counts, costs, human calibration scores). **Never silently mix model tiers inside a single benchmark table.**
-* [ ] **Measure Real-World Downstream Outcomes:** Track actual human **editing friction** before publication, reader comprehension/time-to-decision, real objections raised in meetings, and downstream decision outcomes.
-* [ ] **Close the Loop Into Gate 2 Canaries:** Convert every real-world mistake, editorial rewrite, or unexpected stakeholder objection into a new **Canary Test Case** so the verification layer gets sharper on every future project.
+Shared invariants (`USD 0` linters, defect-only patches, diagnostic craft, `R_max = 2–3`, end-state checks, JSON logs) apply to both tracks; rows show only divergences. *Repo departure:* we gated on composite `≥90` including craft, ran `4` recert rounds (`6` V2 evaluations each on archived `q1-c`, `q9-c`, `q10-b`), and set no pre-committed caps.
 
-### Commonly Missed in Phase 6
-* [ ] **Silently changing judge models or prompts mid-run** without re-running Gate 2 Canary Calibration.
-* [ ] **Forgetting to log editing friction:** How heavily a human editor rewrites an "AI-approved" draft is the single clearest real-world ground truth for voice and persuasion quality.
-* [ ] **Static canary suites:** Never updating your Gate 2 canary tests with real production failures lets old blind spots creep back in on the next project.
+| Stage | Recommended for a Repo-Like Corpus | Private-Data Persuasive Brief *(Memo/RFC/Policy)* |
+| :--- | :--- | :--- |
+| **1. Grounding & Privacy** | **Mode 4:** Parametric-first + web oracle; variable depth `k_i`. | **Mode 1** (`<200k` Long Context) or **Mode 2** (Search + Compression); privacy clearance first. |
+| **2. Pilot & Canaries** | `15–30` pilot outputs (or `12` baselines) + `~10–15%` canary probe `[HEURISTIC]`. | `3–5` prototypes line-by-line + micro-canary (`2–3` seeded errors + `1` prior memo) `[HEURISTIC]`. |
+| **3. Stage A/B & Oracle** | Stage A `fact_gate` via web oracle + **Stage B ON** + archive. | Stage A `fact_gate` vs. **private source pack**, decoupled from framing + **Stage B OFF**. |
+| **4. Humans & CI** | Domain-expert voice/accuracy review; canary re-runs on rubric edits. | `2–3` personas `[HEURISTIC]`, editor **editing friction**, `2–5` stakeholders `[HEURISTIC]`; **one-offs skip CI/`pass^k`**. |
+
+---
+
+*Full citations live in [GROUNDING_PRINCIPLES.md](GROUNDING_PRINCIPLES.md) and [PAPER.md](PAPER.md).*

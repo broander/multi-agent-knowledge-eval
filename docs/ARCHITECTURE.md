@@ -1,147 +1,132 @@
-# Generalized Architecture: Six-Gate Content-CI & Dual-Gate Cross-Model Certification
+# Generalized Architecture: Six-Gate Content-CI
 
-This document abstracts the multi-agent workflow, blind cross-model evaluation harness, and empirical lessons validated in this repository into a **domain-agnostic systems blueprint**. While this reference implementation uses an early modern European history examination (*General Modern History, Period III, 1521–1715*) as its testbed, the architecture generalizes to **any interpretive, essay-based, or multi-perspective knowledge domain**—including Philosophy, Law, Economics, Political Science, International Relations, Literary Criticism, Sociology, Public Policy, Bioethics, and Systems/Software Architecture Design Reviews (RFCs/ADRs).
+This blueprint abstracts our workflow, blind cross-model harness, and empirical lessons into a **domain-agnostic six-gate architecture** grounded in [GROUNDING_PRINCIPLES.md](GROUNDING_PRINCIPLES.md). Companion docs: [PLAYBOOK_CHECKLIST.md](PLAYBOOK_CHECKLIST.md), [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md), [PAPER.md](PAPER.md), [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
+
+> **Epistemic Scope & Status Tags:** Only **Mode 4** (12-question, 48-essay history testbed; `1×1` pair `gemini-4-neon-xhigh` × `claude-fable-5-2`; no human panel; no `pass^k`) ran here. Controls are tagged **`RAN`** (executed here), **`HINDSIGHT`** (motivated by failures here, not enforced pre-run), or **`EXTENSION`** (literature-derived target-state, untested here).
 
 ---
 
-## 1. Generalizing the Exercise: From "Exam Paper" to a Six-Gate Control Plane
+## 1. Upstream Grounding Router & Six-Gate Control Plane
 
-Strip away historical subject matter, and an examination paper is a **formal task-and-verification specification**. Every element of the exercise maps directly onto a reusable systems primitive:
+Route grounding upstream by **corpus geometry** rather than upfront ingestion or mega-context dumps:
 
-| Examination Primitive | Generalized Systems Primitive | Cross-Domain Equivalents |
-| :--- | :--- | :--- |
-| **The Exam Paper** | **Canonical Prompt Portfolio** (`N` bounded problems defining a domain surface) | Appellate issue docket, RFC backlog, policy memo slate, curriculum test bank |
-| **30-min / ~600-word / Rough Map Rule** | **Deliverable Constraint Envelope** (length, time budget, format, required structured artifacts) | Page cap, latency/cost SLA table, topology diagram, formal citation rules |
-| **"Answer 6 of 12" & Variant Count** | **Portfolio Selection & Adaptive Branch-Depth Policy** (which prompts to tackle and how many orthogonal lenses `k_i` each warrants) | Prioritizing high-impact RFCs; assigning 3–4 competing analyses to contested policy questions and 2 to binary-axis questions |
-| **Examiner Marking Passes** | **Decoupled Verification Middleware ("Content CI")** (declarative scoring passes acting as automated QA gates over content diffs) | Unit tests + linters + static analysis + peer review, generalized to long-form reasoning |
+1. **Mode 1—Direct Long Context (`<200k` tokens) `[EXTENSION]`:** Bounded packs (deal rooms, RFCs); pass files directly and verify key figures deterministically.
+2. **Mode 2—Search + Isolated Compression `[EXTENSION]`:** Private, dynamic, or huge corpora (STORM/Co-STORM; Anthropic multi-agent pattern, ~15× chat tokens). Sub-agents compress hits under **source-quality filters against SEO content farms**, state separation, and recursion/token caps against context clutter.
+3. **Mode 3—GraphRAG `[EXTENSION]`:** Static huge archives needing global themes (high indexing cost; smooths outlier detail).
+4. **Mode 4—Parametric-First + Post-Hoc Oracle `[RAN]`:** Broad public knowledge; focus live checks on dates, names, maps, and citations.
 
 ### End-to-End Gated Control Plane
 
 ```mermaid
 flowchart TD
-    PORT["Canonical Prompt Portfolio & Deliverable Constraint Envelope"] --> G0["Gate 0: Portfolio Selection & Triage (Coverage, Novelty, Standalone Viability)"]
-    G0 -->|"Defer Narrow Scope"| META["Layer 4: Meta-Analysis & Synthesis Layer"]
-    G0 -->|"Admit Active Slot"| GEN["Content Generation (Model Family A: Baselines + Orthogonal Lenses)"]
-    GEN --> G1["Gate 1: Deterministic Linter (USD 0 — Length, Schema, Links, Formatting)"]
-    G1 -->|"Syntax / Budget Violation"| GEN
-    G1 -->|"Clean"| PACK["Double-Blind Anonymizer & Cross-Question Sharder (<= 1/Prompt/Call)"]
-    G2["Gate 2: Judge Calibration Meta-Gate (Stratified Positive + Negative Canaries)"] -->|"Rubric Validated"| G3
-    G2 -->|"Scale Drift / Leniency"| FIXR["Recalibrate Decomposed Rubric"] --> G2
-    PACK --> G3["Gate 3 (Stage A): Blind Standalone Quality & Oracle Gate (Model Family B + Live Verification)"]
-    G3 -->|"Pass (Score >= T & Zero Substantive Errors)"| G4["Gate 4 (Stage B): Sibling-Aware Diversity & Cross-Corpus Consistency Gate (Read-Only)"]
-    G3 -->|"Fail"| G5["Gate 5: Adaptive Compute & Stop-Loss Routing Gate"]
-    G4 -->|"Distinct + Consistent"| CERT["Dual-Certified Active Corpus (Layers 1 & 2)"]
-    G4 -->|"Baseline Convergence / Cross-Item Defect"| G5
-    G5 -->|"Fixable & Within R_max / B_max"| REWRITE["Targeted Revision (Defect List Only)"] --> G1
-    G5 -->|"Irreconcilable Trade-Off or Cap Hit"| ARCH["Layer 3: Preserved Archive (Verbatim + Rationale)"]
-    G5 -->|"High-Stakes Ambiguity"| HUMAN["Human Domain Escalation"]
-    CERT --> SYNC["Immutable Provenance JSON + Sync Meta-Analysis & Reading Layer"]
+    PORT["Prompt Portfolio"] --> ROUTER["Grounding Router (Modes 1-4)"]
+    ROUTER --> G0["Gate 0: Scope Triage"]
+    G0 -->|"Drop"| DROP["Dropped"]
+    G0 -->|"Defer"| META["Layer 4: Meta-Analysis"]
+    G0 -->|"Admit"| GEN["Drafting (Family A)"]
+    GEN --> PILOT["Pilot Coding (15-30; 3-5 Brief)"]
+    PILOT -->|"Taxonomy"| G2["Gate 2: Canary Suite"]
+    GEN --> G1["Gate 1: Linter (USD 0)"]
+    G1 -->|"Fail"| GEN
+    G1 -->|"Clean"| PACK["Blind Sharder"]
+    G2 -->|"Calibrated"| G3
+    G2 -->|"Drift"| FIXR["Recalibrate Rubric"] --> G2
+    PACK --> G3["Gate 3 (Stage A): Blind Floor"]
+    G3 -->|"Fail"| G5["Gate 5: Stop-Loss Router"]
+    G3 -->|"Baseline or Brief"| SAMPLE{"Human Sample or Full Review?"}
+    G3 -->|"Layer 2 Variant"| G4["Gate 4 (Stage B): Diversity Audit"]
+    G4 -->|"Distinct"| SAMPLE
+    G4 -->|"Defect"| G5
+    SAMPLE -->|"Sampled / Single Brief"| HUMAN["Human Review and Friction"]
+    SAMPLE -->|"Unsampled Corpus Remainder"| CERT["Certified (Layers 1-2)"]
+    G5 -->|"Within Caps"| REWRITE["Defect-Only Revision"] --> G1
+    G5 -->|"Cap or Conflict"| ARCH["Layer 3: Archive"]
+    G5 -->|"Ambiguous"| HUMAN
+    HUMAN -->|"Rejected (Capped)"| G5
+    HUMAN -->|"Approved"| CERT
+    CERT --> SYNC["Provenance and CI"]
     ARCH --> SYNC
+    META --> SYNC
 ```
 
-### The Six Gates Defined
+### Control Plane Gates & Epistemic Status
 
-| Gate | Control Objective | Mechanism / Signal | Routing Outputs |
+| Stage / Gate | Status | Mechanism & Guardrails | Routing |
 | :--- | :--- | :--- | :--- |
-| **Gate 0: Portfolio Selection & Triage** | *What questions to answer & initial branch budget* | Scores candidate prompts and perspective slots on domain coverage, marginal novelty, and **predicted standalone viability** before investing drafting compute. | `ADMIT_ACTIVE`, `DEFER_TO_META_NOTE`, `DROP` |
-| **Gate 1: Deterministic Linter** | *Zero-cost structural & rendering hygiene* | Automated checks on word/token bounds, required structured artifacts (maps/tables/code), schema conformance, relative links/anchors, and Markdown rendering traps. | `PASS` → Gate 3; `FAIL` → immediate automated/author fix |
-| **Gate 2: Judge Calibration Meta-Gate** | *Unit-testing the scorer itself* | Runs a stratified **Canary Suite** (~10–15% sample: positive anchors + borderline probes + known-fail negative controls) before any judge/rubric change gates production content. | `CALIBRATED` → unlock Gate 3; `MISCALIBRATED` → recalibrate rubric first |
-| **Gate 3: Stage A — Blind Standalone Gate** | *Intrinsic quality & grounded accuracy* | Cross-family judge in an isolated sandbox (`/tmp`), double-blind, **cross-question sharded (`≤1` item/prompt/call)**, decomposed `K × M` additive rubric + hard external-oracle `fact_gate` + fair-play `unconfirmed` buffer. | `PASS` (`score ≥ T` & `fact_gate ≠ SUBSTANTIVE_ERROR`) → Gate 4; `FAIL` → Gate 5 |
-| **Gate 4: Stage B — Portfolio Diversity & Consistency Gate** | *Preventing mode collapse & cross-item contradictions* | Sibling-aware read-only auditor inspecting all active variants for a prompt side by side to detect **baseline convergence**, diagram/fact inconsistencies, and metadata drift. | `PROMOTE` → Active Corpus; `DEFECT` → Gate 5 |
-| **Gate 5: Adaptive Compute & Stop-Loss Gate** | *Resource allocation & bounded convergence* | Deterministic state machine reading `(defect_class, score_gap, rewrite_round, spend_so_far, Stage A/B conflict)` against explicit caps `R_max` and `B_max`. | `REVISE` (targeted patch), `ARCHIVE` (preserve verbatim + distill to synthesis), `ESCALATE` (human review) |
+| **Gate 0: Triage** | `HINDSIGHT` | Pre-draft screen on coverage, novelty, and standalone viability. | `ADMIT`, `DEFER`, `DROP` |
+| **Pilot Coding** | `EXTENSION` | Open/axial-code `15–30` corpus outputs (`30–100` high-volume) to curb criteria drift; single briefs use `3–5` prototypes. | Taxonomy → Gate 2 |
+| **Gate 1: Linter (`USD 0`)** | `RAN` *(unified pre-flight `HINDSIGHT`)* | Deterministic length, map, link, arithmetic, schema, and blank-line-before-`---` checks (word counts/schemas ran; unified linting motivated after `4` late `---` traps). | `PASS` → Pack; `FAIL` → Author |
+| **Gate 2: Canary Suite** | `RAN` *(sizing `EXTENSION`)* | Positive + negative canaries verifying known-strong drafts clear the pass floor and known-flawed negatives fail. Repo probed `12/48` (`25%`; `USD 2.35`; `5/12` cleared `≥90` on composite, `q1-a` fell `91→89`, both negatives failed at `74` and `77`); `~10–15%` corpus sizing is an unvalidated rule of thumb. | `CALIBRATED` → Gate 3; `DRIFT` → Recalibrate |
+| **Gate 3 (Stage A): Blind Floor** | `RAN` *(floor rule `HINDSIGHT`; private pack `EXTENSION`)* | Stateless cross-family judge (`/tmp`, zero repo access), double-blind, cross-question sharded (`≤1`/prompt/call), oracle `fact_gate` + neutral `unconfirmed_by_search`. **Recommended pass rule:** `fact_gate != SUBSTANTIVE_ERROR` AND **`prompt_coverage ≥ 18/20`** (failing off-prompt `q9-d` at `13/20` despite `MINOR_NUANCE`); remaining components diagnostic *(repo as run gated on composite `≥90` + `fact_gate`)*. | Baselines/briefs → Sample/Human; Layer 2 → Gate 4; `FAIL` → Gate 5 |
+| **Gate 4 (Stage B, Optional)** | `RAN` *(independent family `EXTENSION`)* | Layer 2 multi-variant only (skip baselines/briefs). Read-only sibling audit catching cloning and cross-item defects. *Limitation:* ran on authoring family `gemini-4-neon`, not an independent model family (target-state requires independent family or canary calibration). | `PROMOTE` → Sample/Human; `DEFECT` → Gate 5 |
+| **Gate 5: Stop-Loss Caps** | `HINDSIGHT` | Routes on failed Gate 3/4 checks, rounds, spend, and Stage A/B conflict against `R_max = 2–3` (unvalidated heuristic) and `B_max`. | `REVISE` (defects), `ARCHIVE`, `ESCALATE` |
+| **Incremental CI Diff Re-Runs** | `EXTENSION` | Versioned rubric scripts trigger Gate 1 + Gate 3 on edited files (plus Gate 4 on siblings), with capability/regression splits and `pass^k`. | `PASS` → Commit; `FAIL` → Block |
+
+**Single-Brief Scale-Down (`EXTENSION`):** One-off briefs replace `15–30` pilot outputs and corpus canaries with **`3–5` human-reviewed draft prototypes + `1–2` seeded error controls on a copy of the brief**, check `fact_gate` against the private source pack, skip Gate 4, apply `100%` human review, and skip CI regression/`pass^k`.
 
 ---
 
-## 2. Adaptive Resource Allocation & Stop-Loss Governance
+## 2. Pass Rule, Human Bottleneck & Persuasive Boundary
 
-Rather than allocating uniform compute across every prompt and variant, Gate 0 and Gate 5 govern spend dynamically:
+### Concrete Gate 3 Pass Rule & Anti-Goodhart Constraint
+Gate 3 should pass strictly on **`fact_gate != SUBSTANTIVE_ERROR` plus `prompt_coverage ≥ 18/20`** (or an equivalent task-specific required-clause checklist), reporting the remaining components and craft diagnostically. Defining the coverage floor concretely matters: negative control `q9-d` (`77`) cleared `fact_gate` as `MINOR_NUANCE` and fails only on `prompt_coverage = 13/20`. Our repo *as run* gated on composite `≥90` + `fact_gate` over up to 4 recert rounds: `exam_craft_and_pacing` finished lowest at `17.43/20` (`17.50` unedited `n=14` vs. `17.38` rewritten `n=21`—a confounded `0.12` gap), and `10/35` certified scripts sat on `90` (`10/9/9/7` distribution)—consistent with, not proof of, threshold-chasing.
 
-1. **Variable Portfolio Depth (`k_i`):** Avoid rigid per-prompt quotas (e.g., forcing 4 variants on every question). Let empirically validated pluralism set branch depth—high-debate topics sustain 3–4 dual-certified standalone lenses (e.g., Q4 and Q11 in our reference run), while tighter structural or binary-axis prompts settle cleanly at 2 opposite poles (e.g., Q1, Q9, Q10).
-2. **Staged Compute Funnel:** Escalate verification spend strictly from cheapest to most expensive:
-   * Zero-cost deterministic linters (Gate 1) → small `~10–15%` Canary Probe (Gate 2) → single-pass blind cross-family audit (Gate 3) → targeted rewrite loops *only* for candidates with high expected marginal lift (narrow gap to threshold and concrete, localized defects).
-3. **Hard Stop-Loss & Pareto Retirement:** Enforce explicit per-item rewrite caps (`R_max`, typically 2–3 rounds) and spend caps (`B_max`). Halt compute immediately and route to the **Archive Layer** whenever an item:
-   * Fails core prompt scope (`prompt_coverage` well below threshold) rather than localized detail;
-   * Exhibits non-monotonic score progress across consecutive passes; or
-   * Hits an **irreconcilable Dual-Gate trade-off** (passing Gate 3 only when collapsing into a paraphrase of the baseline, and falling below threshold when sharpened to satisfy Gate 4).
+### Human Bottleneck, Editing Friction & Corpus Sampling (`EXTENSION`)
+Define **editing friction** concretely (*minutes to publishable* or *`%` tokens edited* on floor-passing drafts); heavy cuts signal drafting or Goodharting flaws, not a missing LLM style judge. Scale human review by corpus size: **`100%` review on single high-stakes briefs** and small corpora (`<50` items), a **stratified `50`-item calibration sample on mid-size corpora (`50–500` items)**, and **`max(50, 2–5%)` on large corpora (`>500`)**—with unsampled items certified conditionally once the sampled gold set passes replacement thresholds. Rejected drafts return to Gate 5 (capped at `R_max`); recurring cuts become Gate 2 negative canaries.
 
----
-
-## 3. Scoring Passes as a Decoupled Quality-Check Layer ("Content CI")
-
-A central architectural insight of this design is **decoupling scoring passes completely from content generation** so verification functions as reusable CI/CD middleware over a knowledge repository:
-
-* **Declarative Rubric-as-Code:** Component definitions (`prompt_coverage`, `thesis_and_analysis`, `factual_and_technical_precision`, `evidence_and_balance`, `craft_and_pacing`), pass thresholds, hard `fact_gate` rules, and JSON output schemas live in version-controlled scripts (`benchmark/run_calibrated_eval.sh`), independent of the authoring agent.
-* **Meta-Testing the Judge (Gate 2):** Any prompt edit, rubric tweak, or judge-model upgrade must pass the stratified Canary Suite before gating content—preventing silent regressions in judge strictness or scale calibration.
-* **Incremental Diff Re-Certification:** Because Gate 3 is strictly standalone and cross-question sharded, modifying *one* document requires re-running Gate 1 + Gate 3 only on the edited artifact(s) and Gate 4 only on that prompt's sibling set—never re-scoring the entire corpus from scratch.
-* **Immutable Provenance Ledger:** Every scoring pass appends structured JSON (`components`, `fact_gate`, `verified_errors`, `unconfirmed_by_search`, `model_id`, `tool_calls`, `cost_usd`) rather than overwriting prior evaluations, enabling longitudinal audits and cross-model regression benchmarks.
+### Persuasive-Synthesis Boundary (`EXTENSION` — Untested Here)
+* **Decouple factuality from framing:** Hackenburg et al. (*Science*, 2025) showed methods boosting persuasiveness systematically lower factual accuracy. Audit atomic claims, counter-evidence, and claim-to-evidence certainty separately; forbid framing passes from adding unverified claims.
+* **Red-team vs. oracle split:** Use skeptical LLM personas strictly as objection brainstormers—**never** pass/fail oracles (social sycophancy in ELEPHANT; LLM human-replacement eligibility must be validated per task via Alt-Test [Calderon et al., ACL 2025], where passing is task- and model-dependent). Validate persuasion on target humans (editing friction, panels, or decisions; optionally scaled via PPI).
 
 ---
 
-## 4. The Four-Layer Corpus Data Model
+## 3. Lifecycle, Four-Layer Model & Archive Reconciliation
 
-Partition generated knowledge into four cross-linked layers with strict inclusion invariants:
+Ship the simplest deterministic workflow first; **reject unconstrained Multi-Agent Debate (MAD)**, which degrades under inter-agent sycophancy.
 
-| Layer | Role | Inclusion Invariant | Reference Implementation |
+1. **Baselines → Variants → Meta-Analysis:** Lock bounds, draft Layer 1 baselines, add orthogonal Layer 2 variants only where pluralism warrants (`k = 2–4` here), and audit Layer 4 citations.
+2. **Expansion Variants (Skip Without Gate 0):** Unscreened expansion additions fell from `93.85` same-family to `83.23` blind cross-family with a **`10/13` (`76.9%`) archive rate** (vs. `0/12` baselines and `3/23 = 13.0%` initial variants).
+3. **Stop-Loss & Archive Timeline (`13` Archived = `6 + 2 + 5`):** Cap retries at `R_max = 2–3` (`HINDSIGHT`—our run took `4` recert rounds, including `6` V2 passes each on archived `q1-c`, `q9-c`, `q10-b`).
+
+| Archive Wave | Count | Scripts | Context |
+| :--- | :---: | :--- | :--- |
+| Post-V1 (no V2 eval) | 6 | `q5-d`, `q6-d`, `q7-d`, `q7-e`, `q10-d`, `q12-d` | Retired after V1 uncalibrated audit |
+| V2 negative canaries | 2 | `q2-d` (74 `SUBSTANTIVE_ERROR`), `q9-d` (77) | Pre-archived; scored in 42-script pre-fix pass (`15/42` total; `15/40` remaining) |
+| Post-Round 1 | 2 | `q1-d`, `q8-d` | Retired after 2 V2 evals |
+| Late recert / Stage B | 3 | `q1-c`, `q9-c`, `q10-b` | Retired after 6 V2 evals each (leaving `35/35` certified) |
+
+| Layer | Role | Inclusion Invariant | Reference Artifact |
 | :--- | :--- | :--- | :--- |
-| **1. Canonical Baselines** | One balanced, authoritative response per prompt covering the full prompt scope. | Must pass Gate 1 + Gate 3 standalone under authentic format/length constraints. | [general_modern_history_period_iii_answers.md](../corpus/general_modern_history_period_iii_answers.md) |
-| **2. Orthogonal Variants** | Substantively distinct analytical frameworks ("schools of thought") for each prompt. | **Standalone Completeness Invariant:** Must pass Gate 3 standalone *and* Gate 4 distinctiveness (majority distinct thesis and evidentiary spine). | [general_modern_history_period_iii_variants.md](../corpus/general_modern_history_period_iii_variants.md) |
-| **3. Preserved Archive** | Specialist, narrow, or Pareto-dominated probes that add intellectual value but fail standalone/distinctiveness jointly. | Retired unmodified with archival rationale and score trajectory; never silently deleted, never polluting the active corpus. | [archive/archived_specialist_variants.md](../corpus/archive/archived_specialist_variants.md) |
-| **4. Meta-Analysis & Reading Layer** | Field map explaining *why* every active and archived line is valid, backed by audited authorities, plus a tiered reading guide. | Covers **100% of active + archived lines** with independently verified primary and secondary citations. | [historiography/index.md](../corpus/historiography/index.md), [READING_GUIDE.md](../corpus/READING_GUIDE.md) |
-
-### The Standalone Completeness Invariant
-In multi-perspective corpora, two competing philosophies exist: *(a)* treat variants as complementary supplements to a baseline, or *(b)* require every active answer to stand completely on its own. Requiring **(b) Standalone Completeness**—allowing enough shared core material to satisfy every clause of the prompt while preserving a majority distinct thesis—produces far more durable primary artifacts, while Layer 3 (`archive/`) and Layer 4 (`meta-analysis/`) preserve valuable narrow lenses that cannot survive standalone constraints.
+| **1. Canonical Baselines** | Authoritative answer | Gate 1 + Gate 3 + **Target-State: Human review** *(linked repo baselines cleared partial Gate 1 checks + Gate 3 only, no human panel; skips Gate 4)*. | [general_modern_history_period_iii_answers.md](../corpus/general_modern_history_period_iii_answers.md) |
+| **2. Orthogonal Variants** | Distinct frameworks | **Standalone Completeness:** Gate 3 standalone + optional Gate 4 (+ Target-State Human review). | [general_modern_history_period_iii_variants.md](../corpus/general_modern_history_period_iii_variants.md) |
+| **3. Preserved Archive** | Narrow/dominated probes | Retired verbatim with rationale and trajectory; never deleted. | [archived_specialist_variants.md](../corpus/archive/archived_specialist_variants.md) |
+| **4. Meta-Analysis & Guide** | Field map + bibliography | Covers 100% of active and archived lines with audited citations (logged to CI sync). | [historiography/index.md](../corpus/historiography/index.md), [READING_GUIDE.md](../corpus/READING_GUIDE.md) |
 
 ---
 
-## 5. Six-Phase Multi-Agent Production Lifecycle
+## 4. Content-CI, Reliability Evals & Isolation Controls
 
-1. **Phase 1 — Constraint Calibration & Canonical Baselines:** Define the Deliverable Constraint Envelope (length, time budget, required visual/structured artifacts). Draft baselines and pass them through independent review.
-2. **Phase 2 — Divergent Variant Generation:** Enumerate orthogonal analytical lenses per prompt (e.g., institutional, material/economic, intellectual/cultural, comparative/structural) and draft standalone candidates.
-3. **Phase 3 — Meta-Analytical Synthesis & Citation Grounding:** Map all lines to primary and secondary scholarship, audited by an independent, live-search-enabled verifier to eliminate hallucinated titles, years, editions, or attributions.
-4. **Phase 4 — Literature Gap-Filling:** Compare the corpus against the Phase 3 literature map to spot omitted major schools and draft targeted additions.
-   * *Empirical caution:* Phase 4 gap-fillers are the highest-risk cohort for narrow scope (in our reference run, **76.9%** of Phase 4 gap-fillers were ultimately retired to the Archive Layer, versus **0%** of baselines and **13.0%** of initial variants). Apply Gate 0 standalone triage rigorously here.
-5. **Phase 5 — Blind Cross-Model Stress Testing (Gates 2 & 3):** Calibrate the cross-family judge via Canary Probe, then audit the full corpus under zero-leakage isolation.
-6. **Phase 6 — Dual-Gate Refinement & Certification (Gates 3, 4 & 5):** Run bounded revision loops alternating between blind standalone grading (Stage A) and sibling-aware distinctiveness/consistency auditing (Stage B), routing irreconcilable probes cleanly to the Archive Layer and syncing Layers 3–4.
+* **Rubric-as-Code & Incremental Diff Re-Runs (`EXTENSION`):** Rules, `fact_gate`, and schemas live in versioned scripts ([run_calibrated_eval.sh](../benchmark/run_calibrated_eval.sh)); target-state CI re-runs Gate 1 + Gate 3 on edited files (and Gate 4 on siblings).
+* **Capability vs. Regression & `pass@k` / `pass^k` (`EXTENSION`):** Split Capability Evals from ~100%-pass Regression Evals; track `pass@k` for drafting and `pass^k` for verification gates (single-pass ran here; one-off briefs skip CI regression).
+* **Immutable End-State Provenance (`RAN`):** Grade committed files on disk, never self-reports, logging JSON (`model_id`, components, `fact_gate`, searches, cost) to [results.json](../benchmark/results.json) and [results_v2_calibrated.json](../benchmark/results_v2_calibrated.json).
+* **Isolation & Calibration (`RAN`; private-pack oracle `EXTENSION`):** Stateless `/tmp` judges (zero repo access), metadata stripping ([build_blind_packets.py](../benchmark/build_blind_packets.py)), and cross-question sharding (`≤1`/prompt/call). On composite `≥90`, `5/12` canaries cleared (`90–93`, `q1-a` fell `91→89`) while negatives failed (`74`, `77`). Private corpora additionally require vendor privacy approval and source-chunk `fact_gate` checks (`EXTENSION`).
 
 ---
 
-## 6. Anti-Contamination & Psychometric Calibration Standards
+## 5. Domain Adaptation Matrix & Risk Register
 
-### Four Isolation Barriers (Gate 3)
-1. **Process & Workspace Isolation:** Run judges as stateless, zero-persistence subprocesses (`--no-session-persistence`, read-only verification tools only) launched outside the repository tree (`/tmp`). Zero access to git history, author transcripts, filenames, or sibling files.
-2. **Double-Blind Anonymization:** Strip cohort tags (`Baseline`, `Variant B`, `Phase 4`), thesis titles, prior scores, and telltale subheadings via deterministic packet generation ([build_blind_packets.py](../benchmark/build_blind_packets.py)), keeping ID mappings solely in `blind_key.json`.
-3. **Cross-Question Sharding (`≤1` Script per Prompt per Call):** Never place multiple answers to the same prompt inside a single judge prompt; doing so induces listwise sibling-contrast bias and winner-take-all quotas.
-4. **Cross-Family Diversity + External Verification Oracle:** Pair Model Family A authoring with Model Family B blind auditing equipped with live external verification (web search, statutory DB, compiler, or solver).
-
-### Four Calibration Controls (Gate 2)
-1. **Deterministic Decomposed Additive Rubric (`K × M`):** Replace holistic 0–100 marks (prone to scale collision and ceiling aversion) with `K` orthogonal integer components (e.g., `5 × 20 = 100`) summed deterministically, with explicit top-band anchors (`18–20 = solid-to-outstanding top tier`).
-2. **Hard Categorical Verification Gate (`fact_gate`):** Enforce `CLEAN` / `MINOR_NUANCE` / `SUBSTANTIVE_ERROR` backed by `verified_errors`; any `SUBSTANTIVE_ERROR` fails automatically regardless of numeric total.
-3. **Fair-Play `unconfirmed_by_search` Buffer:** Log esoteric claims that quick lookup neither confirms nor refutes neutrally without point deductions unless counter-evidence contradicts them.
-4. **Stratified Canary Validation:** Verify that positive anchors break the old ceiling **while negative known-fail canaries remain decisively suppressed** before running a full corpus evaluation.
-
----
-
-## 7. Domain Adaptation Matrix
-
-Keep Gates 0–5, the Four-Layer Model, and the Content-CI verification layer intact; swap only four domain-specific slots:
-
-| Knowledge Domain | Prompt Portfolio Unit | Orthogonal Variant Lenses (Examples) | External Verification Oracle | Domain-Specific Precision Artifacts |
+| Domain | Portfolio Unit | Orthogonal Lenses | External Oracle | Precision Artifacts |
 | :--- | :--- | :--- | :--- | :--- |
-| **History & Humanities** | Exam essays / historiography prompts | Institutional, economic/material, cultural/intellectual, social/bottom-up, comparative | Live web search over academic monographs & encyclopedias | Rough maps, chronologies, primary-source attributions |
-| **Philosophy & Ethics** | Normative or conceptual prompts | Deontological, consequentialist, virtue-ethical, pragmatist, critical | Stanford Encyclopedia of Philosophy / primary-text lookup | Formal argument validity, textual citations, counterexample rigor |
-| **Law & Constitutional Analysis** | Issue-spotter or appellate prompts | Originalist/textualist, doctrinal/precedential, purposivist, law-and-economics, comparative | Case-law / statutory lookup (exact holdings, citations, years) | Case holdings, statutory text accuracy, procedural posture |
-| **Economics & Public Policy** | Policy evaluation / macro-micro prompts | Neoclassical/market, institutional/political-economy, Keynesian/fiscal, behavioral, empirical-causal | Economic data & peer-reviewed empirical literature search | Quantitative magnitudes, identification assumptions, counterfactuals |
-| **Political Science / IR / Sociology** | Structural or explanatory essays | Realist, liberal-institutionalist, constructivist, world-systems, bureaucratic-politics | Treaties, historical events, empirical datasets | Causal mechanism clarity, case-selection validity |
-| **Systems & Software Architecture** | Architecture Decision Records / RFCs | Consistency-first, availability/eventual-consistency, serverless/managed, edge-first, cost-optimized | Official technical docs, benchmarks, RFC specs, prototype tests | Topology diagrams, failure-mode tables, latency/throughput bounds |
+| **History & Humanities *(Tested Here)*** | Exam / historiography prompts | Institutional, material, cultural, social, comparative | Monographs & encyclopedias | Rough maps, chronologies, attributions |
+| **Law & Policy *(Illustrative — Untested)*** | Appellate / policy briefs | Textualist, doctrinal, purposivist, law-and-economics | Case-law, statutes, datasets | Holdings, citations, base rates |
+| **Systems / RFCs *(Illustrative — Untested)*** | ADRs / design reviews | Consistency-first, availability-first, managed, edge | Specs, benchmarks, tests | Topologies, SLAs, failure tables |
 
----
+### Observed in This Repo
+1. **Cross-Family Disagreement & Miscalibration:** Same-family passed `48/48` vs. blind V1 `11/48` (`r = −0.305`, `ρ = −0.338`); calibrated pre-fix (`42` scripts, `USD 9.03`) passed `15/42` (`15/40` remaining): baselines jumped `4/12 → 10/12`, initial variants stayed flat (`5/23 → 4/23`). One `1×1` pair cannot separate self-preference from severity/blinding.
+2. **Unscreened Expansion & Uncapped Retries:** `10/13` (`76.9%`) expansion archival and `6` V2 passes each on `q1-c`/`q9-c`/`q10-b` (Section 3).
+3. **Stage A False Negative & Anecdotal Convergence:** Blind Stage A missed `q3-c`'s map inversion (caught by Stage B), and Stage B flagged 3 baseline-overlap variants (`q5-c`, `q7-b`, `q9-c`; anecdotal, uncontrolled, authoring-family auditor).
+4. **Possible Craft Threshold-Chasing:** Lowest craft mean (`17.43`) and `10/35` scripts on `90`—consistent with, not proof of, Goodharting (Section 2).
 
-## 8. Key Failure Modes & Anti-Patterns (Empirical Checklist)
-
-1. **Same-Family Echo Chamber:** Relying solely on subagents from the authoring model family yields inflated pass rates and misses shared blind spots (`r = −0.305` against blind cross-family scores in our testbed).
-2. **Sibling-Grouped Grading:** Placing multiple candidates for the same prompt in one judge call creates artificial spread and hidden-reference anchoring. Always shard cross-question (`≤1` per prompt/call).
-3. **Rewriting Before Calibrating:** Editing content to overcome an uncalibrated grader's scale ceiling degrades strong artifacts. Always pass Gate 2 (Canary Suite) before Gate 3 re-scoring.
-4. **The Over-Stuffing Reflex:** When patching missing scope under strict length limits, LLM rewriters pack dense parenthetical lists into cramped prose, dragging down craft/pacing (the lowest-scoring final component in our testbed at `17.43/20`).
-5. **The Convergence Trap (Mode Collapse):** Optimizing variants solely against a blind standalone judge pulls them toward baseline paraphrases. Always pair Gate 3 (blind standalone) with Gate 4 (sibling-aware distinctiveness).
-6. **Sunk-Cost Thrashing:** Forcing a narrow specialist lens through unbounded rewrites wastes compute and produces muddled hybrids. Enforce Gate 5 caps (`R_max`, `B_max`) and archive cleanly.
-7. **Unverified Bibliography Drift:** Even frontier models subtly hallucinate publication years, subtitles, or translators when synthesizing reading lists. Ground every citation against live external lookup.
+### Literature-Derived / Unvalidated Risks
+1. **Unconstrained MAD & Synthetic Persona Oracles *(Untested)*:** Peer debate collapses via sycophancy; simulated personas fail as persuasion graders (Section 2).
+2. **Persuasion–Accuracy Erosion & Context Clutter *(Untested)*:** Persuasive optimization erodes factuality and multi-agent search runs ~15× chat tokens—decouple fact checks and cap tokens/state.
