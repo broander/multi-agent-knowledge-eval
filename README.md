@@ -4,39 +4,43 @@
 
 > **Origin:** Inspired by [this post on X by @henrydodds](https://x.com/henrydodds/status/2131727662599360937) sharing a photograph of an original late-nineteenth/early-twentieth-century examination paper, used here as a demanding, high-precision testbed for multi-agent generation and blind LLM evaluation.
 
+### Quick Navigation
+* **Here for Applied AI / Evaluation Research?** Start with the short paper ([PAPER.md](PAPER.md)), the generalized **Six-Gate Content-CI** blueprint ([ARCHITECTURE.md](ARCHITECTURE.md)), the full 3-Act empirical report ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)), and the runnable harnesses & JSON datasets in `benchmark/`.
+* **Here for Early Modern European History?** Start with the 12 baseline essays ([answers](general_modern_history_period_iii_answers.md)), 23 distinct variant essays ([variants](general_modern_history_period_iii_variants.md)), 12 per-question historiographical guides ([historiography/index.md](historiography/index.md)), or the general-reader book guide ([READING_GUIDE.md](READING_GUIDE.md)).
+
 ---
 
 ## Applied AI Research Overview
 
-This repository is an end-to-end applied AI research experiment investigating a core problem in **multi-agent synthetic knowledge generation** and **LLM-as-a-Judge evaluation**:
+This repository is an empirical applied AI research case study investigating a core challenge in **multi-agent synthetic knowledge generation** and **LLM-as-a-Judge evaluation**:
 
-> *How can an agentic pipeline generate a diverse, multi-perspective corpus of expert-level long-form answers—where every output is factually grounded, genuinely distinct, and standalone top-tier—without succumbing to self-preference bias, judge scale compression, hallucinated citations, or mode collapse during iterative refinement?*
+> *How can an agentic workflow produce a diverse, multi-perspective corpus of expert-level long-form answers—where every active item is factually grounded, genuinely distinct, and standalone top-tier—without falling prey to self-preference bias, judge scale compression, hallucinated citations, or mode collapse during iterative refinement?*
 
-Across 48 initial generated essays, 224 live tool-augmented verification searches, and multi-round cross-family auditing (`gemini-4-neon-xhigh` authoring + `claude-fable-5-2` blind judging), this repo documents, implements, and benchmarks six standard applied AI techniques:
+Starting from 48 multi-agent generated essays that scored 100% First-Class (90–96/100) under same-family evaluation (`gemini-4-neon-xhigh`), we ran 148 blind cross-family evaluations (`claude-fable-5-2`), 224 live tool-augmented verification searches (`claude-haiku-5-5`), psychometric rubric calibration, bounded iterative refinement, and sibling-aware distinctiveness auditing. The repository documents and implements six standard applied AI research methods:
 
-* **Cross-Family LLM-as-a-Judge & Self-Preference Bias:** Quantifies intra-family evaluation failure—same-family subagent scores correlated negatively (`r = −0.305`) with blind cross-family scores, exposing hidden factual slips, cartographic errors, and rubric drift ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)).
-* **Judge Isolation & Debiasing (Zero-Leakage Evaluation):** Eliminates prompt-context contamination and listwise **sibling-contrast bias** using stateless, sandboxed CLI subprocesses outside the repository tree (`/tmp`), double-blind anonymization ([build_blind_packets.py](benchmark/build_blind_packets.py)), and **cross-question sharding** (`≤1` candidate per prompt per judge call).
-* **Rubric Calibration via Decomposed Scoring & Canary Controls:** Diagnoses and resolves **holistic ceiling compression** (an artificial 91/100 cap caused by scale collision) by replacing single-integer grading with a deterministic **`5 × 20` decomposed additive rubric**, a hard tool-verified **`fact_gate`**, a fair-play `unconfirmed_by_search` rule, and **stratified canary validation** (positive anchors + negative controls) before scaling re-evaluation ([run_calibrated_eval.sh](benchmark/run_calibrated_eval.sh)).
-* **Quality–Diversity Dual-Gate Optimization (Preventing Mode Collapse):** Iterative refinement against a blind standalone reward/judge model induces **baseline convergence** (diverse variants drifting into paraphrases of the canonical answer). Pairing **Stage A (blind standalone quality & factual gating)** with **Stage B (sibling-aware semantic distinctiveness & cross-corpus consistency auditing)**—plus bounded rewrite caps and principled archiving of Pareto-dominated probes—solves the trade-off cleanly ([ARCHITECTURE.md](ARCHITECTURE.md)).
-* **Tool-Augmented Verification & Citation Grounding:** Integrates live web retrieval into both blind evaluation (`fact_gate`) and bibliographic auditing, catching subtle date, attribution, and edition hallucinations across primary and secondary sources.
-* **Reproducible Evaluation Provenance:** Publishes a concise technical paper ([PAPER.md](PAPER.md)), complete machine-readable score trajectories ([results.json](benchmark/results.json), [results_v2_calibrated.json](benchmark/results_v2_calibrated.json)), anonymization keys, runnable evaluation harnesses, a generalized **Six-Gate Content-CI** systems blueprint ([ARCHITECTURE.md](ARCHITECTURE.md)), and a step-by-step replication protocol ([REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)).
+* **Cross-Family LLM-as-a-Judge & Self-Preference Bias:** Measures intra-family evaluation failure—initial same-family subagent scores correlated **negatively** (`Pearson r = −0.305`, `Spearman ρ = −0.338`, `1/12` top-essay agreement) with blind cross-family scores, exposing real factual/cartographic errors and showing that narrow Phase 4 gap-fillers scored *highest* intra-family (**93.85**) yet *lowest* blind (**83.23**) ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)).
+* **Zero-Leakage Judge Isolation & Debiasing:** Eliminates context contamination and listwise **sibling-contrast bias** using stateless, sandboxed CLI subprocesses outside the repository tree (`/tmp`), double-blind anonymization ([build_blind_packets.py](benchmark/build_blind_packets.py)), and **cross-question sharding** (`≤1` script per prompt per judge call).
+* **Rubric Calibration via Decomposed Scoring & Canary Controls:** Diagnoses and resolves **holistic ceiling compression** (an artificial 91/100 cap from scale collision) using a deterministic **`5 × 20` decomposed additive rubric**, a hard tool-verified **`fact_gate`**, a fair-play `unconfirmed_by_search` buffer, and **stratified canary validation** (positive anchors + negative controls) before scaling re-evaluation ([run_calibrated_eval.sh](benchmark/run_calibrated_eval.sh)).
+* **Quality–Diversity Dual-Gate Optimization (Preventing Mode Collapse):** Iterative rewriting against a blind standalone judge pulls variants toward baseline paraphrases (**the Convergence Trap**). Pairing **Stage A (blind standalone quality & factual gating)** with **Stage B (sibling-aware distinctiveness & cross-corpus consistency auditing)**—plus stop-loss rewrite caps and principled archiving of Pareto-dominated probes—balances both objectives cleanly.
+* **Generalized Six-Gate Content-CI Architecture:** Abstracts the exam paper, prompt/variant selection, adaptive compute budgeting, and decoupled scoring passes into a reusable **Content-CI verification middleware** applicable across humanities, law, economics, policy, and engineering RFCs ([ARCHITECTURE.md](ARCHITECTURE.md)).
+* **Reproducible Research Artifacts:** Full short technical paper ([PAPER.md](PAPER.md)), immutable JSON score trajectories ([results.json](benchmark/results.json), [results_v2_calibrated.json](benchmark/results_v2_calibrated.json)), anonymization keys, runnable evaluation harnesses, and a step-by-step replication runbook ([REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)).
+
+### Scope, Provenance & Limitations
+To represent this work fairly and transparently:
+* **AI-Authored & AI-Evaluated Under Human Direction:** All essays, historiographical guides, and blind grades were produced by LLMs (`gemini-4-neon-xhigh` for authoring, bibliographic auditing, and Stage B distinctiveness/consistency audits; `claude-fable-5-2` + `claude-haiku-5-5` `WebSearch` for all blind standalone evaluations) under human experimental design, rubric governance, and oversight. **No external human historian grading panel has evaluated the corpus.**
+* **What "Dual-Model Certified" Means:** Every one of the **35 active essays** cleared both **(Stage A)** calibrated blind `claude-fable-5-2` evaluation (`≥90/100`, `0` verifiable `SUBSTANTIVE_ERROR` across 224 live web searches) and **(Stage B)** read-only sibling-aware `gemini-4-neon-xhigh` distinctiveness & consistency auditing—after **13** narrow or overlapping specialist probes were retired unmodified to `archive/` rather than forced through endless rewrites.
+* **Experimental Boundaries:** This study evaluates one authoring-vs.-judging model pair across **148** blind script evaluations (**USD 30.93** total cross-model API spend, or **USD 0.88** per final dual-certified essay). Expanding to a multi-family jury panel and blinded human-expert calibration anchors is noted as future work in [PAPER.md](PAPER.md).
 
 ---
 
-## Domain Testbed: Civil Service History Corpus at a Glance
+## Domain Testbed: Civil Service History Corpus
 
-Using the 12-prompt examination paper (*Period III.—A.D. 1521–1715*; original sitting: 3 hours, 6 questions at ~30 minutes each) as our concrete evaluation testbed, the pipeline produced:
+Using the 12-prompt examination paper (*General Modern History (1.), Period III.—A.D. 1521–1715*; original human sitting: 3 hours, 6 of 12 questions at ~30 minutes each) as a concrete testbed, the pipeline produced a four-layer scholarly corpus:
 
-* **35 Dual-Model Certified Standalone First-Class Essays** (**100% ≥90/100 PASS** on calibrated blind **`claude-fable-5-2`**, mean **91.37/100**, range **90–93**, **0 substantive errors**, and **100% Stage B `gemini-4-neon-xhigh` distinctiveness & consistency PASS**):
-  * **12 Baseline Essays** ([general_modern_history_period_iii_answers.md](general_modern_history_period_iii_answers.md)) — classic balanced syntheses calibrated to 30-minute handwritten exam length (574–678 prose words; Q3: 431 words + regional political rough map; blind `claude-fable-5-2` scores **90–93/100**, mean **91.83**).
-  * **23 Active Substantive Variant Essays** ([general_modern_history_period_iii_variants.md](general_modern_history_period_iii_variants.md)) — genuinely distinct historiographical theses capable of standing completely on their own as 30-minute exam answers, plus two additional custom rough maps for Question 3 (blind `claude-fable-5-2` scores **90–93/100**, mean **91.13**).
-* **13 Archived Specialist Probes** ([archive/archived_specialist_variants.md](archive/archived_specialist_variants.md)) — unmodified commit-`3be6602` specialist essays retired from the active exam corpus after blind cross-model review showed their lenses were too narrow or overlapping to stand alone as 30-minute exam scripts, preserved for methodological transparency alongside full scholarly coverage in `historiography/`.
-* **12 Per-Question Historiographical Guides + Master Index** ([historiography/index.md](historiography/index.md)) — mapping all **48 scholarly approaches** (35 active standalone essays + 13 archived specialist threads), explaining validity and exam trade-offs, tracing scholarly genealogies, and providing independently verified **primary and secondary** citations.
-* **Cross-Model Blind Benchmark & Calibration Report** ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)) — full 3-Act empirical record documenting Round 1 blind cross-model failure analysis (`r = −0.305`), psychometric rubric calibration via canary probes, targeted rewrites/archiving, Stage B distinctiveness catches, and final 35/35 certification, backed by raw JSON datasets and harnesses in `benchmark/`.
-* **Recommended Reading Guide** ([READING_GUIDE.md](READING_GUIDE.md)) — curated directly from the corpus, starting with six high-craft general-reader panoramic histories and progressing topic by topic (Q1–Q12) from accessible overviews to classic monographs and lively primary sources.
-* **Multi-Agent Replication Runbook** ([REPLICATION_BRIEF.md](REPLICATION_BRIEF.md)) — full dual-model methodology, calibrated 5×20 standalone grading rubric, Stage B distinctiveness protocol, failure-mode checklist, and automated verification scripts.
-* **Short Applied AI Research Paper** ([PAPER.md](PAPER.md)) — concise technical report synthesizing our experimental design, empirical cohort/component/cost results, Six-Gate Content-CI generalization, and seven actionable recommendations for future exercises.
-* **Generalized Domain-Agnostic Architecture** ([ARCHITECTURE.md](ARCHITECTURE.md)) — reusable systems blueprint generalizing the exam, prompt selection, adaptive compute budgeting, and decoupled scoring passes into a **Six-Gate Content-CI Control Plane** applicable across academic, legal, policy, and engineering domains.
+* **Layer 1 — 12 Canonical Baseline Essays** ([general_modern_history_period_iii_answers.md](general_modern_history_period_iii_answers.md)): Balanced standalone syntheses calibrated to 30-minute handwritten exam length (574–678 prose words; Q3: 440 prose words + regional political ASCII rough map; blind `claude-fable-5-2` **90–93/100**, mean **91.83**).
+* **Layer 2 — 23 Active Substantive Variant Essays** ([general_modern_history_period_iii_variants.md](general_modern_history_period_iii_variants.md)): Distinct historiographical frameworks capable of standing on their own as complete 30-minute exam scripts (524–651 prose words; Q3 variants: 445 and 432 prose words + two additional custom ASCII rough maps; blind `claude-fable-5-2` **90–93/100**, mean **91.13**; **100%** Stage B distinctiveness PASS).
+* **Layer 3 — 13 Archived Specialist Probes** ([archive/archived_specialist_variants.md](archive/archived_specialist_variants.md)): Unmodified commit-`3be6602` drafts retired from the active exam corpus after blind cross-model and Dual-Gate review showed their specialist angles were too narrow or overlapping to stand alone, preserved with score histories and archival rationale.
+* **Layer 4 — 12 Historiographical Guides & Curated Reading Roadmap** ([historiography/index.md](historiography/index.md), [READING_GUIDE.md](READING_GUIDE.md)): Per-question guides mapping all **48 scholarly approaches** (35 active + 13 archived) to independently web-verified **primary and secondary** authorities, paired with a general-reader-first book guide.
 
 ---
 
@@ -48,8 +52,8 @@ civil-service-history-exam/
 ├── PAPER.md                                        # Short applied AI research paper: results, generalization & playbook
 ├── ARCHITECTURE.md                                 # Generalized Six-Gate Content-CI architecture for other fields
 ├── CROSS_MODEL_BENCHMARK.md                        # 3-Act blind Claude vs. Neon benchmark & certification report
+├── REPLICATION_BRIEF.md                            # Step-by-step dual-model multi-agent workflow & verification runbook
 ├── READING_GUIDE.md                                # General-reader & topic-by-topic reading roadmap
-├── REPLICATION_BRIEF.md                            # Complete dual-model multi-agent workflow & verification runbook
 ├── general_modern_history_period_iii_answers.md    # 12 dual-certified First-Class baseline essays (indexed)
 ├── general_modern_history_period_iii_variants.md   # 23 dual-certified First-Class variant essays (indexed)
 ├── archive/
@@ -58,7 +62,7 @@ civil-service-history-exam/
 │   ├── results.json                                # Act I: Round 1 uncalibrated 48-essay blind dataset
 │   ├── results_v2_calibrated.json                  # Acts II–III: Canary probe, calibrated re-score & 35/35 ledger
 │   ├── blind_key.json                              # Act I Script X.Y -> essay ID anonymization key
-│   ├── build_blind_packets.py                      # Reproducible anonymized packet generator
+│   ├── build_blind_packets.py                      # Reproducible anonymized packet generator (V2 cross-question & V1)
 │   ├── run_blind_eval.sh                           # Act I isolated /tmp Claude CLI blind runner
 │   └── run_calibrated_eval.sh                      # Acts II–III calibrated cross-question 5x20 blind runner
 └── historiography/
@@ -111,16 +115,15 @@ Drawn directly from the corpus's verified bibliography, these six readable, high
 
 ---
 
-## How This Corpus Was Built, Audited & Dual-Model Certified
+## Experimental Summary: Build, Calibration & Dual-Model Certification
 
-### Phase 1–4 Initial Build (`gemini-4-neon-xhigh`)
-All initial drafting, examination, and multi-round bibliographic auditing ran inside **Google Antigravity** using **`gemini-4-neon-xhigh`** across 1 coordinator and 7 read-only subagents (`Model: inherit`, `EnableWriteTools: false`, independent live web search), certifying 48 initial essays and 12 historiographical guides (**100% bibliographically audited CLEAN**).
+### Phases 1–4 — Initial Multi-Agent Corpus Build (`gemini-4-neon-xhigh`)
+Initial drafting, same-family examination, and multi-round bibliographic auditing ran inside **Google Antigravity** using **`gemini-4-neon-xhigh`** across 1 coordinator and 7 read-only subagents (`Model: inherit`, `EnableWriteTools: false`, live web search), certifying 48 initial essays (12 baselines, 23 initial variants, 13 expansion variants; mean **92.58**) and 12 bibliographically audited historiographical guides.
 
-### Cross-Model Blind Testing, Calibration & Final Dual-Model Certification (`claude-fable-5-2` + `gemini-4-neon-xhigh`)
-To eliminate same-model priors, non-blind Criterion-6 variant inflation, and re-submission anchoring, we subjected the corpus to a three-act cross-model experiment (full details, canary probes, and 48-essay trajectories in [CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md) and [benchmark/results_v2_calibrated.json](benchmark/results_v2_calibrated.json)):
+### Acts I–III — Blind Cross-Model Audit, Calibration & Dual-Gate Certification (`claude-fable-5-2` + `gemini-4-neon-xhigh`)
 
 | Stage | Model & Isolation | Key Empirical Result |
 | :--- | :--- | :--- |
-| **Act I: Round 1 Blind Benchmark** (Commit `3be6602`, 48 essays) | `claude-fable-5-2` (`--effort high`, `/tmp` `--safe-mode`, 0 file tools, 20 `WebSearch` checks via `claude-haiku-5-5`) | **11/48 PASS** (`r = −0.305`); uncovered real factual/map slips (`q2-d` Marignano, `q3-b` Stans, `q9-b` Zulfiqar Khan, `q11-a` Borromini/Bernini, `q11-c` Lilius, `q12-d` *fermiers*) AND exposed our harness’s UK-70/sibling-contrast 91 ceiling. |
-| **Act II: Calibration Probe & 40-Essay Re-Score** | `claude-fable-5-2` (`--effort high`, cross-question sharding = 0 siblings/prompt, additive 5×20 rubric, explicit `fact_gate`, fair-play `unconfirmed_by_search`) | Unlocked ceiling (`q12-a` 93, `q8-a` 92, `q4-b` 92) while crushing both known-fail canaries (`q2-d` 74, `q9-d` 77); **10/12 baselines** immediately passed ≥90 with zero rewrites. |
-| **Act III: Rewrites, Archiving & Stage B Audit** | **Stage A:** Blind `claude-fable-5-2` (204 V2 `WebSearch` checks, total V1+V2 cost USD 30.93) + **Stage B:** 2 read-only `gemini-4-neon-xhigh` distinctiveness/consistency auditors | Retired **13** non-standalone/overlapping probes to [archive/archived_specialist_variants.md](archive/archived_specialist_variants.md); fixed Stage B catches (`q3-c` Leventina map, `q5-c`/`q7-b` distinctiveness upgrades, `q9-c` Dual-Gate retirement); finalized **35 / 35 active essays at 100% ≥90 Blind PASS** (**mean 91.37**, **26 `CLEAN`**, **9 `MINOR_NUANCE`**, **0 `SUBSTANTIVE_ERROR`**). |
+| **Act I: Round 1 Blind Benchmark** (Commit `3be6602`, 48 essays) | `claude-fable-5-2` (`--effort high`, `/tmp` `--safe-mode`, 0 file tools, 20 `WebSearch` checks via `claude-haiku-5-5`, USD 6.41) | **11/48 PASS (22.9%)**, `r = −0.305` (`ρ = −0.338`); caught real factual/map slips (`q2-d`, `q3-b`, `q9-b`, `q11-a`, `q11-c`, `q12-d`) AND exposed a harness-induced UK-70/sibling-contrast 91 ceiling. |
+| **Act II: Canary Probe & 40-Essay Calibrated Re-Score** | `claude-fable-5-2` (`--effort high`, cross-question sharding = 0 siblings/call, `5 × 20` additive rubric, hard `fact_gate`, fair-play `unconfirmed_by_search`; 67 searches, USD 9.03) | Canary probe unlocked strong anchors (`q12-a` 93, `q8-a` 92, `q4-b` 92) while crushing both known-fail canaries (`q2-d` 74, `q9-d` 77); **10/12 baselines** immediately passed ≥90 with zero rewrites. |
+| **Act III: Rewrites, Archiving & Stage B Distinctiveness Audit** | **Stage A:** Blind `claude-fable-5-2` (204 total V2 searches; total V1+V2 cost USD 30.93) + **Stage B:** 2 read-only `gemini-4-neon-xhigh` sibling-aware auditors | Retired **13** narrow/overlapping probes (10 of 13 Phase 4 expansion variants + 3 initial variants) to [archive/archived_specialist_variants.md](archive/archived_specialist_variants.md); fixed Stage B catches (`q3-c` map, `q5-c`/`q7-b` overlap, `q9-c` Dual-Gate retirement); finalized **35 / 35 active essays at 100% ≥90 Blind PASS** (**mean 91.37**, **26 `CLEAN`**, **9 `MINOR_NUANCE`**, **0 `SUBSTANTIVE_ERROR`**). |
