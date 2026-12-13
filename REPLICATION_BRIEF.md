@@ -7,7 +7,7 @@
 
 ## 1. What We Built (Verified Inventory & Metrics)
 
-Starting from a photograph of a late-nineteenth/early-twentieth-century **British Civil Service Open Competitive Examination** paper—***General Modern History (1.), Period III.—A.D. 1521–1715*** (*"[Six questions and six questions only should be answered.]"*, 12 prompts, 3-hour sitting), originally shared in [this post by @henrydodds on X](https://x.com/henrydodds/status/2131727662599360937)—we produced a complete, independently certified scholarly corpus in `civil-service-history-exam/`:
+Starting from a photograph of a late-nineteenth/early-twentieth-century **British Civil Service Open Competitive Examination** paper—***General Modern History (1.), Period III.—A.D. 1521–1715*** (*"[Six questions and six questions only should be answered.]"*, 12 prompts, 3-hour sitting), originally shared in [this post by @henrydodds on X](https://x.com/henrydodds/status/2131727662599360937)—we produced a complete, independently certified scholarly corpus in `multi-agent-knowledge-eval/`:
 
 | Artifact | Path | Size / Scope | Certification Status |
 | :--- | :--- | :--- | :--- |

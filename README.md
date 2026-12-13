@@ -50,7 +50,7 @@ Using the 12-prompt examination paper (*General Modern History (1.), Period III.
 ## Directory Structure
 
 ```text
-civil-service-history-exam/
+multi-agent-knowledge-eval/
 ├── README.md                                       # This overview
 ├── EXECUTIVE_SUMMARY.md                            # Plain-English, jargon-free 2-minute executive summary
 ├── PAPER.md                                        # Short applied AI research paper: literature, results & roadmap
