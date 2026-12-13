@@ -5,7 +5,8 @@
 > **Origin:** Inspired by [this post on X by @henrydodds](https://x.com/henrydodds/status/2131727662599360937) sharing a photograph of an original late-nineteenth/early-twentieth-century examination paper, used here as a demanding, high-precision testbed for multi-agent generation and blind LLM evaluation.
 
 ### Quick Navigation
-* **Here for Applied AI / Evaluation Research?** Start with the short paper ([PAPER.md](PAPER.md)), the generalized **Six-Gate Content-CI** blueprint ([ARCHITECTURE.md](ARCHITECTURE.md)), the full 3-Act empirical report ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)), and the runnable harnesses & JSON datasets in `benchmark/`.
+* **Want the 2-Minute Plain-English Summary?** Start with [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md) (jargon-free overview of what we built, what went wrong, what fixed it, and why it generalizes).
+* **Here for Applied AI / Evaluation Research?** Read the short paper ([PAPER.md](PAPER.md)), the generalized **Six-Gate Content-CI** blueprint ([ARCHITECTURE.md](ARCHITECTURE.md)), the full 3-Act empirical report ([CROSS_MODEL_BENCHMARK.md](CROSS_MODEL_BENCHMARK.md)), and the runnable harnesses & JSON datasets in `benchmark/`.
 * **Here for Early Modern European History?** Start with the 12 baseline essays ([answers](general_modern_history_period_iii_answers.md)), 23 distinct variant essays ([variants](general_modern_history_period_iii_variants.md)), 12 per-question historiographical guides ([historiography/index.md](historiography/index.md)), or the general-reader book guide ([READING_GUIDE.md](READING_GUIDE.md)).
 
 ---
@@ -49,6 +50,7 @@ Using the 12-prompt examination paper (*General Modern History (1.), Period III.
 ```text
 civil-service-history-exam/
 ├── README.md                                       # This overview
+├── EXECUTIVE_SUMMARY.md                            # Plain-English, jargon-free 2-minute executive summary
 ├── PAPER.md                                        # Short applied AI research paper: results, generalization & playbook
 ├── ARCHITECTURE.md                                 # Generalized Six-Gate Content-CI architecture for other fields
 ├── CROSS_MODEL_BENCHMARK.md                        # 3-Act blind Claude vs. Neon benchmark & certification report
